@@ -443,7 +443,7 @@
   value: 7700
   unit: $/kW
   provenance:
-    citation: Удельный CAPEX АЭС (capexNuclear, лист «Допущения») — 7700 $/кВт — global, same as KZ
+    citation: Удельный CAPEX АЭС — 7700 $/кВт (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
 - id: ind_kz1_0_capex
@@ -453,7 +453,7 @@
   value: 500
   unit: $/kW
   provenance:
-    citation: Модернизация угольной ТЭЦ (capexCoalChpEfficiency, лист «Допущения») — 500 $/кВт — global, same as KZ
+    citation: Модернизация угольной ТЭЦ — 500 $/кВт (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
 - id: ind_kz3_0_solar
@@ -518,7 +518,7 @@
   value: 1000
   unit: $/кВт
   provenance:
-    citation: Уд. CAPEX газовый пикер CCGT/OCGT (MACC!E49) — global, same as KZ
+    citation: Уд. CAPEX газовый пикер CCGT/OCGT (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: expert_estimate
     geo_applicability: global
@@ -529,7 +529,7 @@
   value: 1000
   unit: $/кВт
   provenance:
-    citation: Уд. CAPEX модернизации угольной ТЭЦ — избегаемый (Расчёты in_4_1) — global, same as KZ
+    citation: Уд. CAPEX модернизации угольной ТЭЦ — избегаемый (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: expert_estimate
     geo_applicability: global
@@ -552,7 +552,7 @@
   value: 100
   unit: $/кВт(т)
   provenance:
-    citation: Уд. CAPEX переоборудования в котельную (Расчёты in_4_2) — global, same as KZ
+    citation: Уд. CAPEX переоборудования в котельную (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: expert_estimate
     geo_applicability: global
@@ -563,7 +563,7 @@
   value: 1750
   unit: $/кВт(э)
   provenance:
-    citation: Уд. CAPEX промышленного теплового насоса >1МВт (MACC!E51) — global, same as KZ
+    citation: Уд. CAPEX промышленного теплового насоса >1МВт (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: global
@@ -574,7 +574,7 @@
   value: 150
   unit: $/кВт
   provenance:
-    citation: Уд. CAPEX электрокотла (Euroheat & Power; MACC!E52) — global, same as KZ
+    citation: Уд. CAPEX электрокотла (Euroheat & Power) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: global
@@ -607,7 +607,7 @@
   value: 1000
   unit: $/кВт
   provenance:
-    citation: Уд. CAPEX газовый пикер (MACC!E49) — global, same as KZ
+    citation: Уд. CAPEX газовый пикер (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: expert_estimate
     geo_applicability: global
@@ -618,7 +618,7 @@
   value: 200
   unit: $/кВт(т)
   provenance:
-    citation: Уд. CAPEX электрокотельной (Расчёты in_8_3) — global, same as KZ
+    citation: Уд. CAPEX электрокотельной (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: expert_estimate
     geo_applicability: global
@@ -629,7 +629,7 @@
   value: 3000
   unit: $/кВт
   provenance:
-    citation: Уд. CAPEX избегаемой угольной ТЭЦ (Расчёты in_8_1) — global, same as KZ
+    citation: Уд. CAPEX избегаемой угольной ТЭЦ (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: expert_estimate
     geo_applicability: global
@@ -640,7 +640,7 @@
   value: 2500
   unit: $/кВт
   provenance:
-    citation: Уд. CAPEX генератора ВЭР, промышл. теплообменники (MACC!E53) — global, same as KZ
+    citation: Уд. CAPEX генератора ВЭР, промышл. теплообменники (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: global
@@ -651,7 +651,7 @@
   value: 5000
   unit: $/авто
   provenance:
-    citation: Разница CAPEX EV vs ДВС, IEA EV Outlook 2024 (MACC!E54) — global, same as KZ
+    citation: Разница CAPEX EV vs ДВС, IEA EV Outlook 2024 — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: global
@@ -662,7 +662,7 @@
   value: 100
   unit: $/м²
   provenance:
-    citation: Уд. CAPEX утепления (фасад+окна+кровля, MACC!E55) — global, same as KZ
+    citation: Уд. CAPEX утепления (фасад+окна+кровля; инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: kz_specific
@@ -673,7 +673,7 @@
   value: 0.5
   unit: mUSD/км
   provenance:
-    citation: Уд. CAPEX газопровода, программа газификации (Расчёты in_12_3) — global, same as KZ
+    citation: Уд. CAPEX газопровода, программа газификации (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: expert_estimate
     geo_applicability: kz_specific
@@ -684,7 +684,7 @@
   value: 2
   unit: тыс. $/шт
   provenance:
-    citation: Уд. CAPEX подключения потребителя (Расчёты in_12_5) — global, same as KZ
+    citation: Уд. CAPEX подключения потребителя (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: expert_estimate
     geo_applicability: kz_specific
@@ -695,7 +695,7 @@
   value: 150
   unit: $/кВт
   provenance:
-    citation: MACC!E52 — Euroheat & Power, уд. CAPEX электрокотла — global, same as KZ
+    citation: Euroheat & Power, уд. CAPEX электрокотла — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: global
@@ -706,7 +706,7 @@
   value: 8
   unit: тыс. $/объект
   provenance:
-    citation: EPA LDAR cost — обследование+ремонт (in_14_3) — global, same as KZ
+    citation: EPA LDAR cost — обследование+ремонт — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: global
@@ -717,7 +717,7 @@
   value: 3
   unit: тыс. $/объект
   provenance:
-    citation: FLIR GF320 OGI оборудование (in_14_4) — global, same as KZ
+    citation: FLIR GF320 OGI оборудование (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: global
@@ -728,7 +728,7 @@
   value: 500
   unit: $/(тыс. м³/год)
   provenance:
-    citation: Малые ГТУ — уд. CAPEX ГТЭС/компрессии (in_15_3) — global, same as KZ
+    citation: Малые ГТУ — уд. CAPEX ГТЭС/компрессии (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: global
@@ -739,7 +739,7 @@
   value: 0.1
   unit: mUSD/км
   provenance:
-    citation: Замена уплотнений, КС — уд. CAPEX модернизации (in_17_4) — global, same as KZ
+    citation: Замена уплотнений, КС — уд. CAPEX модернизации (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: kz_specific
@@ -750,7 +750,7 @@
   value: 50
   unit: mUSD/завод
   provenance:
-    citation: Помольные мощности, силосы — уд. CAPEX модернизации завода (in_18_3) — global, same as KZ
+    citation: Помольные мощности, силосы — уд. CAPEX модернизации завода (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: kz_specific
@@ -761,7 +761,7 @@
   value: 300
   unit: $/(т CO₂/год)
   provenance:
-    citation: MACC!E56 capexCcus — TRL 6-7, первые проекты — global, same as KZ
+    citation: TRL 6-7, первые проекты (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: low
     source_type: literature
     geo_applicability: global
@@ -772,7 +772,7 @@
   value: 0.5
   unit: mUSD/установку
   provenance:
-    citation: 500-1000 м³/сут — уд. CAPEX биогазовой установки (in_21_3) — global, same as KZ
+    citation: 500-1000 м³/сут — уд. CAPEX биогазовой установки (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: global
@@ -783,7 +783,7 @@
   value: 30
   unit: $/га
   provenance:
-    citation: Variable rate application — уд. CAPEX GPS/датчики (in_22_3) — global, same as KZ
+    citation: Variable rate application — уд. CAPEX GPS/датчики (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: global
@@ -794,7 +794,7 @@
   value: 20
   unit: $/га
   provenance:
-    citation: Подсев, огораживание — уд. CAPEX восстановления (in_23_3) — global, same as KZ
+    citation: Подсев, огораживание — уд. CAPEX восстановления (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: kz_specific
@@ -805,7 +805,7 @@
   value: 2000
   unit: $/га
   provenance:
-    citation: MACC!E57 capexAfforestation — FAO Forestry, адаптировано для КЗ + полив — global, same as KZ
+    citation: FAO Forestry, адаптировано для КЗ + полив — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: kz_specific
@@ -816,7 +816,7 @@
   value: 5
   unit: mUSD/полигон
   provenance:
-    citation: Крупные города — уд. CAPEX системы дегазации (in_25_3) — global, same as KZ
+    citation: Крупные города — уд. CAPEX системы дегазации (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: kz_specific
@@ -827,7 +827,7 @@
   value: 10
   unit: mUSD/шт
   provenance:
-    citation: Аэробная обработка + биогаз — уд. CAPEX модернизации КОС (in_26_3) — global, same as KZ
+    citation: Аэробная обработка + биогаз — уд. CAPEX модернизации КОС (инженерная оценка Koregen, 2026) — global, same as KZ
     confidence: medium
     source_type: literature
     geo_applicability: kz_specific
