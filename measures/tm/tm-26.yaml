@@ -130,3 +130,8 @@ created_technologies:
     capacity:
       ref: n_plants
     technology_ref: obj_kz26_0
+review:
+  status: needs_data
+  note: 'Источник отсутствует в кадастре: BTR1 не оценивает сточные воды, пул 0.52 Мт взят из EDGAR 2026 (4.D, 2021), оценка низкой надёжности (Climate TRACE 1.01 Мт). Мера 52 кт мала. Нужны: данные Минкоммунхоза о КОС (число и мощность) и метод кадастра. До этого не включать в кривую.'
+  date: '2026-12-17'
+  by: critic-tm

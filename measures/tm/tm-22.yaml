@@ -20,13 +20,13 @@ inputs:
       kz_reliability: transferred from KZ, not verified for tm
   area_kha:
     unit: тыс. га
-    value: 1410.78
-    provenance:
+    value: 570
+    provenance: &id001
       source_type: expert_estimate
-      citation: "KZ 5000 тыс. га × pool ratio 0.282155 (ind_ag_soils_emissions: tm 3.273 / kz 11.6 Мт CO₂eq/год) — KZ: Зерновой пояс — площадь под точное земледелие (in_22_2)"
+      citation: 'W6e critic-tm 2026-12-17: 30% от орошаемой пашни ТМ ≈1.9 млн га (FAO AQUASTAT, cultivated area 1.91 Mha в 2009; 1.3-2.0 Mha по разным источникам; https://www.fao.org/aquastat); доля 30% как в KZ (5 из ~16 Mha зернового пояса). KZ-пересчёт по пулу давал 1411 тыс. га, 74% всей пашни'
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ volume scaled to tm; not verified for tm
+      kz_reliability: replaced scaled KZ area
   lifetime:
     unit: лет
     value: 10
@@ -40,7 +40,7 @@ inputs:
     value: 3.273
     provenance:
       source_type: official_stat
-      citation: "sector baseline ind_ag_soils_emissions — Turkmenistan BTR1 (2025, inventory 2010-2021), Rus.; category 3.D agricultural soils + urea; Table 8 p.22 — year 2021 — method: official inventory — Urea 0.241 Mt included. Cross-check Climate TRACE 2022 (third-party): 4.85 Mt. — file /opt/energy-platform/data/raw-pilot/unfccc/tm/tm_btr1_2025_ru.pdf — sources/country-data/tm.yaml#ind_ag_soils_emissions"
+      citation: 'sector baseline ind_ag_soils_emissions — Turkmenistan BTR1 (2025, inventory 2010-2021), Rus.; category 3.D agricultural soils + urea; Table 8 p.22 — year 2021 — method: official inventory — Urea 0.241 Mt included. Cross-check Climate TRACE 2022 (third-party): 4.85 Mt. — file /opt/energy-platform/data/raw-pilot/unfccc/tm/tm_btr1_2025_ru.pdf — sources/country-data/tm.yaml#ind_ag_soils_emissions'
       confidence: medium
       geo_applicability: kz_specific
   training_capex:
@@ -48,13 +48,13 @@ inputs:
     value: 8.46466
     provenance:
       source_type: expert_estimate
-      citation: "KZ 30 mUSD × pool ratio 0.282155 (ind_ag_soils_emissions: tm 3.273 / kz 11.6 Мт CO₂eq/год) — KZ: Обучение и агрономическая поддержка (in_22_6)"
+      citation: 'KZ 30 mUSD × pool ratio 0.282155 (ind_ag_soils_emissions: tm 3.273 / kz 11.6 Мт CO₂eq/год) — KZ: Обучение и агрономическая поддержка (in_22_6)'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
 sectors:
-  - sector_ref: "3"
-    subsector_ref: 3.soils
+- sector_ref: '3'
+  subsector_ref: 3.soils
 sources:
   inputs.share:
     provenance:
@@ -64,36 +64,31 @@ sources:
       geo_applicability: other_country
       kz_reliability: transferred from KZ, not verified for tm
   inputs.area_kha:
-    provenance:
-      source_type: expert_estimate
-      citation: "KZ 5000 тыс. га × pool ratio 0.282155 (ind_ag_soils_emissions: tm 3.273 / kz 11.6 Мт CO₂eq/год) — KZ: Зерновой пояс — площадь под точное земледелие (in_22_2)"
-      confidence: low
-      geo_applicability: other_country
-      kz_reliability: KZ volume scaled to tm; not verified for tm
+    provenance: *id001
   inputs.base_emissions:
     provenance:
       source_type: official_stat
-      citation: "sector baseline ind_ag_soils_emissions — Turkmenistan BTR1 (2025, inventory 2010-2021), Rus.; category 3.D agricultural soils + urea; Table 8 p.22 — year 2021 — method: official inventory — Urea 0.241 Mt included. Cross-check Climate TRACE 2022 (third-party): 4.85 Mt. — file /opt/energy-platform/data/raw-pilot/unfccc/tm/tm_btr1_2025_ru.pdf — sources/country-data/tm.yaml#ind_ag_soils_emissions"
+      citation: 'sector baseline ind_ag_soils_emissions — Turkmenistan BTR1 (2025, inventory 2010-2021), Rus.; category 3.D agricultural soils + urea; Table 8 p.22 — year 2021 — method: official inventory — Urea 0.241 Mt included. Cross-check Climate TRACE 2022 (third-party): 4.85 Mt. — file /opt/energy-platform/data/raw-pilot/unfccc/tm/tm_btr1_2025_ru.pdf — sources/country-data/tm.yaml#ind_ag_soils_emissions'
       confidence: medium
       geo_applicability: kz_specific
   inputs.training_capex:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 30 mUSD × pool ratio 0.282155 (ind_ag_soils_emissions: tm 3.273 / kz 11.6 Мт CO₂eq/год) — KZ: Обучение и агрономическая поддержка (in_22_6)"
+      citation: 'KZ 30 mUSD × pool ratio 0.282155 (ind_ag_soils_emissions: tm 3.273 / kz 11.6 Мт CO₂eq/год) — KZ: Обучение и агрономическая поддержка (in_22_6)'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 9 × pool ratio 0.282155 (ind_ag_soils_emissions: tm 3.273 / kz 11.6 Мт CO₂eq/год); KZ prices and costs"
+      citation: 'KZ 9 × pool ratio 0.282155 (ind_ag_soils_emissions: tm 3.273 / kz 11.6 Мт CO₂eq/год); KZ prices and costs'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to tm; not verified for tm
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -75 × pool ratio 0.282155 (ind_ag_soils_emissions: tm 3.273 / kz 11.6 Мт CO₂eq/год); KZ prices and costs"
+      citation: 'KZ -75 × pool ratio 0.282155 (ind_ag_soils_emissions: tm 3.273 / kz 11.6 Мт CO₂eq/год); KZ prices and costs'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to tm; not verified for tm
@@ -115,29 +110,29 @@ computed:
     formula:
       op: div
       args:
-        - op: mul
-          args:
-            - ref: area_kha
-            - ref: obj:obj_kz22_0#capex_ud
-            - 1000
-        - 1000000
+      - op: mul
+        args:
+        - ref: area_kha
+        - ref: obj:obj_kz22_0#capex_ud
+        - 1000
+      - 1000000
 abatement:
   formula:
     op: mul
     args:
-      - ref: base_emissions
-      - ref: share
-      - 1000
+    - ref: base_emissions
+    - ref: share
+    - 1000
   formula_label:
     en: sector baseline × share × 1000
     ru: выбросы сектора × доля × 1000
 materials:
-  - side: new
-    cost_musd: 2.5394
-    resource_ref: res_kz22_0
-  - side: new
-    cost_musd: -21.1616
-    resource_ref: res_kz22_1
+- side: new
+  cost_musd: 2.5394
+  resource_ref: res_kz22_0
+- side: new
+  cost_musd: -21.1616
+  resource_ref: res_kz22_1
 mechanism: reduction
 potential:
   limit:
@@ -145,16 +140,21 @@ potential:
     consumption_ref: base_emissions
   pool_ref: sub:3.soils#max_emissions
   ceiling_dim: activity
-sector_ref: "3"
+sector_ref: '3'
 baseline_basis: standalone
 maturity_stage: computed
 schema_version: 1
 mechanism_subtype: non_co2
 created_technologies:
-  - unit: тыс. га
-    capacity:
-      ref: area_kha
-    technology_ref: obj_kz22_0
-  - capex_musd:
-      ref: training_capex
-    technology_ref: obj_kz22_1
+- unit: тыс. га
+  capacity:
+    ref: area_kha
+  technology_ref: obj_kz22_0
+- capex_musd:
+    ref: training_capex
+  technology_ref: obj_kz22_1
+review:
+  status: reviewed
+  note: 'Проверено: пул почв 3.273 Мт (BTR1, вкл. мочевину 0.241), азотные удобрения применяются на орошаемых хлопке и пшенице. Изменено: площадь 1411 -> 570 тыс. га (30% орошаемой пашни ~1.9 млн га, FAO AQUASTAT; KZ-пересчёт давал 74% пашни), CAPEX по площади 51 -> 26 мУСД, MAC -29 -> -43 $/т. Стоимость оборудования - KZ/глобальная, цена удобрений не проверена для ТМ.'
+  date: '2026-12-17'
+  by: critic-tm

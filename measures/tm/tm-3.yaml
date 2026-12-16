@@ -4,33 +4,32 @@ id: tm-3
 country: tm
 derived_from: kz-3
 name:
-  en: "Renewables: solar and wind power plants"
-  ru: "ВИЭ: солнечные и ветровые станции"
+  en: 'Renewables: solar and wind power plants'
+  ru: 'ВИЭ: солнечные и ветровые станции'
 scope: draft
 horizon_year: 2035
 see_also:
-  - site: koregen
-    path: /briefs/ca-capacity
-    label:
-      ru: Развитие энергомощностей в Центральной Азии
-      en: Power capacity development in Central Asia
+- site: koregen
+  path: /briefs/ca-capacity
+  label:
+    ru: Развитие энергомощностей в Центральной Азии
+    en: Power capacity development in Central Asia
 inputs:
   cf:
     unit: доля
-    value: 0.35
-    provenance:
-      url: https://en.wikipedia.org/wiki/Renewable_energy_in_Kazakhstan
-      citation: Средневзвешенный КИУМ ВИЭ РК (микс ВЭС~0.4/СЭС~0.17) ≈0.35
-      confidence: low
+    value: 0.28
+    provenance: &id001
       source_type: expert_estimate
+      citation: 'W6e critic-tm 2026-12-17: КИУМ микса ВЭС 75% / СЭС 25% для Туркменистана ≈0.28: СЭС ≈0.23 (инсоляция ≈2000 кВт·ч/кВтп), ВЭС ≈0.30 (допущение, ветровой кадастр ТМ не найден); KZ 0.35 был миксом с КИУМ ВЭС 0.4'
+      confidence: low
       geo_applicability: other_country
-      kz_reliability: transferred from KZ, not verified for tm
+      kz_reliability: replaced KZ value; wind CF for tm not verified
   cap_mw:
     unit: МВт
     value: 1351.15
     provenance:
       source_type: expert_estimate
-      citation: "KZ 10000 МВт × pool ratio 0.135115 (ind_gas_power_emissions: tm 18.281 / kz ind_coal_fleet_emissions 135.3 Мт CO₂eq/год) — KZ: Вводимая мощность ВИЭ РК (сценарный объём); план ≈12,9 ГВт к 2035, потенциал кратно выше"
+      citation: 'KZ 10000 МВт × pool ratio 0.135115 (ind_gas_power_emissions: tm 18.281 / kz ind_coal_fleet_emissions 135.3 Мт CO₂eq/год) — KZ: Вводимая мощность ВИЭ РК (сценарный объём); план ≈12,9 ГВт к 2035, потенциал кратно выше'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
@@ -70,21 +69,15 @@ inputs:
       geo_applicability: other_country
       kz_reliability: transferred from KZ, not verified for tm
 sectors:
-  - sector_ref: 1.A.1
-    subsector_ref: 1.A.1.res_power
+- sector_ref: 1.A.1
+  subsector_ref: 1.A.1.res_power
 sources:
   inputs.cf:
-    provenance:
-      url: https://en.wikipedia.org/wiki/Renewable_energy_in_Kazakhstan
-      citation: Средневзвешенный КИУМ ВИЭ РК (микс ВЭС~0.4/СЭС~0.17) ≈0.35
-      confidence: low
-      source_type: expert_estimate
-      geo_applicability: other_country
-      kz_reliability: transferred from KZ, not verified for tm
+    provenance: *id001
   inputs.cap_mw:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 10000 МВт × pool ratio 0.135115 (ind_gas_power_emissions: tm 18.281 / kz ind_coal_fleet_emissions 135.3 Мт CO₂eq/год) — KZ: Вводимая мощность ВИЭ РК (сценарный объём); план ≈12,9 ГВт к 2035, потенциал кратно выше"
+      citation: 'KZ 10000 МВт × pool ratio 0.135115 (ind_gas_power_emissions: tm 18.281 / kz ind_coal_fleet_emissions 135.3 Мт CO₂eq/год) — KZ: Вводимая мощность ВИЭ РК (сценарный объём); план ≈12,9 ГВт к 2035, потенциал кратно выше'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
@@ -112,14 +105,14 @@ sources:
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 138 × pool ratio 0.135115 (ind_gas_power_emissions: tm 18.281 / kz ind_coal_fleet_emissions 135.3 Мт CO₂eq/год); KZ prices and costs"
+      citation: 'KZ 138 × pool ratio 0.135115 (ind_gas_power_emissions: tm 18.281 / kz ind_coal_fleet_emissions 135.3 Мт CO₂eq/год); KZ prices and costs'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to tm; not verified for tm
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -282.2113636363636 (coal saved) × displaced-emissions ratio 0.0608016 × fuel cost ratio 11.0214 (tm power fuel: gas 215 $/thousand m³, 112.719 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.135115 (ind_gas_power_emissions: tm 18.281 / kz ind_coal_fleet_emissions 135.3 Мт CO₂eq/год)"
+      citation: 'KZ -282.2113636363636 (coal saved) × displaced-emissions ratio 0.0608016 × fuel cost ratio 11.0214 (tm power fuel: gas 215 $/thousand m³, 112.719 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.135115 (ind_gas_power_emissions: tm 18.281 / kz ind_coal_fleet_emissions 135.3 Мт CO₂eq/год) ; W6e critic-tm: × 0.8000 (fuel saving follows generation: CF 0.28 vs 0.35)'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ fuel saving repriced to the marginal power fuel of tm; not verified for tm
@@ -153,15 +146,15 @@ computed:
     formula:
       op: mul
       args:
-        - ref: cap_mw
-        - 8760
-        - ref: cf
-        - op: sub
-          args:
-            - 1
-            - ref: curtailment
-        - ref: kgn:tm#grid_ef_avg
-        - 0.001
+      - ref: cap_mw
+      - 8760
+      - ref: cf
+      - op: sub
+        args:
+        - 1
+        - ref: curtailment
+      - ref: kgn:tm#grid_ef_avg
+      - 0.001
   blended_capex_ud:
     label:
       en: Blended renewables capex/kW
@@ -169,17 +162,17 @@ computed:
     formula:
       op: add
       args:
-        - op: mul
+      - op: mul
+        args:
+        - ref: obj:obj_kz3_0#capex_ud_wind
+        - op: sub
           args:
-            - ref: obj:obj_kz3_0#capex_ud_wind
-            - op: sub
-              args:
-                - 1
-                - ref: solar_share
-        - op: mul
-          args:
-            - ref: obj:obj_kz3_0#capex_ud_solar
-            - ref: solar_share
+          - 1
+          - ref: solar_share
+      - op: mul
+        args:
+        - ref: obj:obj_kz3_0#capex_ud_solar
+        - ref: solar_share
   created_technologies[0].capex_musd:
     label:
       en: Renewables generation CAPEX
@@ -187,11 +180,11 @@ computed:
     formula:
       op: div
       args:
-        - op: mul
-          args:
-            - ref: blended_capex_ud
-            - ref: cap_mw
-        - 1000
+      - op: mul
+        args:
+        - ref: blended_capex_ud
+        - ref: cap_mw
+      - 1000
   created_technologies[1].capex_musd:
     label:
       en: Grid & connection CAPEX
@@ -199,8 +192,8 @@ computed:
     formula:
       op: mul
       args:
-        - ref: created_technologies[0].capex_musd
-        - ref: grid_factor
+      - ref: created_technologies[0].capex_musd
+      - ref: grid_factor
 abatement:
   formula:
     ref: abatement_kt
@@ -208,12 +201,12 @@ abatement:
     en: capacity × 8760 × CF × (1−curtailment) × EF_grid × 10⁻³
     ru: мощность × 8760 × КИУМ × (1−curtailment) × EF_сети × 10⁻³
 materials:
-  - side: new
-    cost_musd: 18.6458
-    resource_ref: res_kz3_0
-  - side: new
-    cost_musd: -189.115
-    resource_ref: res_kz3_1
+- side: new
+  cost_musd: 18.6458
+  resource_ref: res_kz3_0
+- side: new
+  cost_musd: -151.292
+  resource_ref: res_kz3_1
 mechanism: reduction
 potential:
   limit:
@@ -230,8 +223,13 @@ maturity_stage: computed
 schema_version: 1
 mechanism_subtype: fuel_switch
 created_technologies:
-  - unit: МВт
-    capacity:
-      ref: cap_mw
-    technology_ref: obj_kz3_0
-  - technology_ref: obj_kz3_1
+- unit: МВт
+  capacity:
+    ref: cap_mw
+  technology_ref: obj_kz3_0
+- technology_ref: obj_kz3_1
+review:
+  status: reviewed
+  note: 'Проверено: источник реален (газовая генерация 18.28 Мт по BTR1 Табл.3, 2021), вытесняется газ (EF сети 0.557). Изменено: пул газовой генерации 20.8 (Climate TRACE) -> 18.281 Мт (BTR1, официально), объёмы и экономия пересчитаны генератором; КИУМ 0.35 (микс KZ) -> 0.28 (СЭС ~0.23, ВЭС ~0.30, допущение), экономия топлива масштабирована на выработку. Мощность 1537 МВт - сценарий, в программе страны 10 МВт гибрид (выполнено 2023) + 100 МВт СЭС к 2028 (BTR1 Табл.5). Цена газа = экспортный нетбэк 215 $/тыс.м3 (решение 29.09.2026): при внутреннем тарифе ~6 $/тыс.м3 (20 манат/тыс.м3, https://www.turkmenistan.gov.tm/en/post/9220) MAC ~+104 вместо +16 - спорный случай для Николая. Удельный CAPEX и curtailment - глобальные/KZ, не проверены для ТМ.'
+  date: '2026-12-17'
+  by: critic-tm

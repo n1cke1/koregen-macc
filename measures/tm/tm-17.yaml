@@ -28,19 +28,19 @@ inputs:
       geo_applicability: global
   pipeline_km:
     unit: км
-    value: 25163.7
+    value: 20557.2751
     provenance:
       source_type: expert_estimate
-      citation: "KZ 20000 км × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: КазТрансГаз — протяжённость газопроводов (in_17_2)"
+      citation: 'KZ 20000 км × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: КазТрансГаз — протяжённость газопроводов (in_17_2) ; W6e critic-tm: × 0.8169 (gas share of 1.B.2)'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
   base_emissions:
     unit: Мт CO₂eq/год
-    value: 43.03
-    provenance:
+    value: 35.153
+    provenance: &id001
       source_type: official_stat
-      citation: "sector baseline ind_og_methane_emissions — Turkmenistan BTR1 (2025, inventory 2010-2021), Rus.; category 1.B.2 fugitive (gas 35.153 + oil 7.878; CH4 part 36.427); Table 4 p.15-16; key-category table p.25 — year 2021 — method: official inventory — Official inventory is far below satellite estimates: IEA Methane Tracker 5.5 Mt CH4 (2024) = 154 Mt CO2eq AR5; Climate TRACE 2022 bottom-up 92 Mt. Use sensitivity. — file /opt/energy-platform/data/raw-pilot/unfccc/tm/tm_btr1_2025_ru.pdf — sources/country-data/tm.yaml#ind_og_methane_emissions"
+      citation: 'Turkmenistan BTR1 (2025), Table 4 p.15-16: 1.B.2 fugitive 2021 = gas 35.153 + oil 7.878 Mt CO2eq; gas-system part only (transmission leaks belong to gas, not oil); W6e critic-tm 2026-12-17'
       confidence: medium
       geo_applicability: kz_specific
   retrofit_share:
@@ -54,16 +54,16 @@ inputs:
       kz_reliability: transferred from KZ, not verified for tm
   satellite_capex:
     unit: mUSD
-    value: 37.7456
+    value: 30.836
     provenance:
       source_type: expert_estimate
-      citation: "KZ 30 mUSD × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: Спутниковый мониторинг (in_17_7)"
+      citation: 'KZ 30 mUSD × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: Спутниковый мониторинг (in_17_7) ; W6e critic-tm: × 0.8169 (gas share of 1.B.2)'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
 sectors:
-  - sector_ref: 1.B
-    subsector_ref: 1.B.og_methane
+- sector_ref: 1.B
+  subsector_ref: 1.B.og_methane
 sources:
   inputs.share:
     provenance:
@@ -75,16 +75,12 @@ sources:
   inputs.pipeline_km:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 20000 км × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: КазТрансГаз — протяжённость газопроводов (in_17_2)"
+      citation: 'KZ 20000 км × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: КазТрансГаз — протяжённость газопроводов (in_17_2) ; W6e critic-tm: × 0.8169 (gas share of 1.B.2)'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
   inputs.base_emissions:
-    provenance:
-      source_type: official_stat
-      citation: "sector baseline ind_og_methane_emissions — Turkmenistan BTR1 (2025, inventory 2010-2021), Rus.; category 1.B.2 fugitive (gas 35.153 + oil 7.878; CH4 part 36.427); Table 4 p.15-16; key-category table p.25 — year 2021 — method: official inventory — Official inventory is far below satellite estimates: IEA Methane Tracker 5.5 Mt CH4 (2024) = 154 Mt CO2eq AR5; Climate TRACE 2022 bottom-up 92 Mt. Use sensitivity. — file /opt/energy-platform/data/raw-pilot/unfccc/tm/tm_btr1_2025_ru.pdf — sources/country-data/tm.yaml#ind_og_methane_emissions"
-      confidence: medium
-      geo_applicability: kz_specific
+    provenance: *id001
   inputs.retrofit_share:
     provenance:
       citation: Доля подлежащих модернизации (in_17_3)
@@ -95,21 +91,21 @@ sources:
   inputs.satellite_capex:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 30 mUSD × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: Спутниковый мониторинг (in_17_7)"
+      citation: 'KZ 30 mUSD × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: Спутниковый мониторинг (in_17_7) ; W6e critic-tm: × 0.8169 (gas share of 1.B.2)'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 18.9 × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год); KZ prices and costs"
+      citation: 'KZ 18.9 × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год); KZ prices and costs ; W6e critic-tm: × 0.8169 (gas share of 1.B.2)'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to tm; not verified for tm
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 335.78181818181815 × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год); KZ prices and costs"
+      citation: 'KZ 335.78181818181815 × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год); KZ prices and costs ; W6e critic-tm: × 0.8169 (gas share of 1.B.2)'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to tm; not verified for tm
@@ -131,26 +127,26 @@ computed:
     formula:
       op: mul
       args:
-        - ref: pipeline_km
-        - ref: retrofit_share
-        - ref: obj:obj_kz17_0#capex_ud
+      - ref: pipeline_km
+      - ref: retrofit_share
+      - ref: obj:obj_kz17_0#capex_ud
 abatement:
   formula:
     op: mul
     args:
-      - ref: base_emissions
-      - ref: share
-      - 1000
+    - ref: base_emissions
+    - ref: share
+    - 1000
   formula_label:
     en: sector baseline × share × 1000
     ru: выбросы сектора × доля × 1000
 materials:
-  - side: new
-    cost_musd: 23.7797
-    resource_ref: res_kz17_0
-  - side: new
-    cost_musd: 422.476
-    resource_ref: res_kz17_1
+- side: new
+  cost_musd: 19.4266
+  resource_ref: res_kz17_0
+- side: new
+  cost_musd: 345.1382
+  resource_ref: res_kz17_1
 mechanism: reduction
 potential:
   limit:
@@ -164,10 +160,15 @@ maturity_stage: computed
 schema_version: 1
 mechanism_subtype: non_co2
 created_technologies:
-  - unit: км
-    capacity:
-      ref: pipeline_km
-    technology_ref: obj_kz17_0
-  - capex_musd:
-      ref: satellite_capex
-    technology_ref: obj_kz17_1
+- unit: км
+  capacity:
+    ref: pipeline_km
+  technology_ref: obj_kz17_0
+- capex_musd:
+    ref: satellite_capex
+  technology_ref: obj_kz17_1
+review:
+  status: reviewed
+  note: 'Проверено: газотранспортная система ТМ крупная (экспорт ~40 млрд м3, Туркменгаз; entities/tm/gas_pipelines.yaml), утечки на магистралях релевантны. Изменено: базовый пул = газовая часть 1.B.2 35.153 Мт (BTR1 Табл.4), а не весь 43.03 Мт; км труб, мониторинг и литералы стоимости x0.817. Результат 6455 -> 5273 кт, MAC без изменений ~86. Протяжённость сети 20.6 тыс. км - масштаб KZ, не проверена (в реестре есть длины отдельных магистралей).'
+  date: '2026-12-17'
+  by: critic-tm
