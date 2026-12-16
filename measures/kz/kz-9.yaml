@@ -91,11 +91,11 @@ abatement:
       - ref: cap_mw
       - 8760
       - ref: cf
-      - ref: res:coal#ef
+      - ref: kgn:kz#grid_ef_avg
       - 0.001
   formula_label:
-    en: capacity × 8760 × CF × EF_coal × 10⁻³
-    ru: мощность × 8760 × КИУМ × EF_угля × 10⁻³
+    en: capacity × 8760 × CF × EF_grid × 10⁻³
+    ru: мощность × 8760 × КИУМ × EF_сети × 10⁻³
 materials:
   - side: new
     cost_musd: 187.5

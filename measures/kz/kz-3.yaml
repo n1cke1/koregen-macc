@@ -133,7 +133,7 @@ computed:
           args:
             - 1
             - ref: curtailment
-        - ref: res:coal#ef
+        - ref: kgn:kz#grid_ef_avg
         - 0.001
   blended_capex_ud:
     label:
@@ -178,8 +178,8 @@ abatement:
   formula:
     ref: abatement_kt
   formula_label:
-    en: capacity × 8760 × CF × (1−curtailment) × EF_coal × 10⁻³
-    ru: мощность × 8760 × КИУМ × (1−curtailment) × EF_угля × 10⁻³
+    en: capacity × 8760 × CF × (1−curtailment) × EF_grid × 10⁻³
+    ru: мощность × 8760 × КИУМ × (1−curtailment) × EF_сети × 10⁻³
 materials:
   - side: new
     cost_musd: 138
