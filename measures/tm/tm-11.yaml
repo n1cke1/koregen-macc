@@ -36,13 +36,13 @@ inputs:
       geo_applicability: global
   ef_boiler:
     unit: тCO₂/Гкал
-    value: 0.55
+    value: 0.261
     provenance:
-      citation: Emission factor (workbook globals, MACC sheet)
+      source_type: expert_estimate
+      citation: gas boiler EF 0.261 tCO2/Gcal (KZ coal boiler 0.55); no 1.A.1 district-heat pool for TM in the data (heat is gas-based, residential 1.A.4 is in the inventory); measures on a heat pool are n/a
       confidence: low
-      source_type: standard
       geo_applicability: other_country
-      kz_reliability: transferred from KZ, not verified for tm
+      kz_reliability: marginal heat fuel of tm is gas
   window_factor:
     unit: доля
     value: 0.2
@@ -72,28 +72,28 @@ inputs:
       kz_reliability: transferred from KZ, not verified for tm
   num_buildings_k:
     unit: тыс. шт
-    value: 33.9785
+    value: 71.6022
     provenance:
       source_type: expert_estimate
-      citation: "KZ 50 тыс. шт × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) — KZ: Кол-во зданий, жилфонд сов. постройки (Расчёты in_11_1)"
+      citation: "KZ 50 тыс. шт × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis) — KZ: Кол-во зданий, жилфонд сов. постройки (Расчёты in_11_1)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
   heat_after_kgcal:
     unit: тыс. Гкал/год
-    value: 14235.8
+    value: 29998.8
     provenance:
       source_type: expert_estimate
-      citation: "KZ 20948.275862069 тыс. Гкал/год × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) — KZ: Engineering premise (workbook «Расчёты»)"
+      citation: "KZ 20948.275862069 тыс. Гкал/год × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis) — KZ: Engineering premise (workbook «Расчёты»)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
   heat_before_kgcal:
     unit: тыс. Гкал/год
-    value: 28471.6
+    value: 59997.7
     provenance:
       source_type: expert_estimate
-      citation: "KZ 41896.5517241379 тыс. Гкал/год × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) — KZ: Engineering premise (workbook «Расчёты»)"
+      citation: "KZ 41896.5517241379 тыс. Гкал/год × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis) — KZ: Engineering premise (workbook «Расчёты»)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
@@ -116,11 +116,11 @@ sources:
       geo_applicability: global
   inputs.ef_boiler:
     provenance:
-      citation: Emission factor (workbook globals, MACC sheet)
+      source_type: expert_estimate
+      citation: gas boiler EF 0.261 tCO2/Gcal (KZ coal boiler 0.55); no 1.A.1 district-heat pool for TM in the data (heat is gas-based, residential 1.A.4 is in the inventory); measures on a heat pool are n/a
       confidence: low
-      source_type: standard
       geo_applicability: other_country
-      kz_reliability: transferred from KZ, not verified for tm
+      kz_reliability: marginal heat fuel of tm is gas
   inputs.window_factor:
     provenance:
       citation: Замена окон/дверей, 20% от утепления (Расчёты in_11_11)
@@ -145,42 +145,42 @@ sources:
   inputs.num_buildings_k:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 50 тыс. шт × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) — KZ: Кол-во зданий, жилфонд сов. постройки (Расчёты in_11_1)"
+      citation: "KZ 50 тыс. шт × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis) — KZ: Кол-во зданий, жилфонд сов. постройки (Расчёты in_11_1)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 54 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ 54 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to tm; not verified for tm
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -729 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -729 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to tm; not verified for tm
   materials[2].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -94.26724137931035 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -94.26724137931035 (coal saved) × displaced-emissions ratio 0.67957 × fuel cost ratio 11.0214 (tm heat fuel: gas 215 $/thousand m³, 112.719 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis)"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ amount scaled to tm; not verified for tm
+      kz_reliability: KZ fuel saving repriced to the marginal heat fuel of tm; not verified for tm
   inputs.heat_after_kgcal:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 20948.275862069 тыс. Гкал/год × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) — KZ: Engineering premise (workbook «Расчёты»)"
+      citation: "KZ 20948.275862069 тыс. Гкал/год × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis) — KZ: Engineering premise (workbook «Расчёты»)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
   inputs.heat_before_kgcal:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 41896.5517241379 тыс. Гкал/год × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) — KZ: Engineering premise (workbook «Расчёты»)"
+      citation: "KZ 41896.5517241379 тыс. Гкал/год × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis) — KZ: Engineering premise (workbook «Расчёты»)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
@@ -274,13 +274,13 @@ abatement:
     ru: (тепло_до − тепло_после) × EF_котельной × (1−просадка КПД ТЭЦ)
 materials:
   - side: new
-    cost_musd: 36.6968
+    cost_musd: 77.3304
     resource_ref: res_kz11_0
   - side: new
-    cost_musd: -495.406
+    cost_musd: -1043.96
     resource_ref: res_kz11_1
   - side: new
-    cost_musd: -64.0612
+    cost_musd: -706.044
     resource_ref: res_kz11_2
 mechanism: reduction
 potential:

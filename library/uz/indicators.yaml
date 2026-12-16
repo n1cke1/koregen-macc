@@ -888,3 +888,47 @@
     citation: "Uzbekistan BTR1 (submitted 28.12.2024, inventory 1990-2022, AR5); category 4 LULUCF total (net removals); Table 2.18, p.98-99 — year 2022 — method: official inventory — Net sink of the whole LULUCF sector; forest land not separated. KZ row is a 10 Mt placeholder of unclear sign - sign convention must be decided. — file /opt/energy-platform/data/raw-pilot/unfccc/uz/uz_btr1_en.pdf — sources/country-data/uz.yaml#ind_forestry_emissions"
     confidence: medium
     geo_applicability: kz_specific
+- id: ind_gas_power_emissions
+  key: max_emissions
+  owner_kind: subsector
+  owner_ref: 1.A.1.gas_power
+  value: 31.5
+  unit: Мт CO₂eq/год
+  provenance:
+    source_type: official_stat
+    citation: "UZ BTR1 1.A.1 power and heat 42.5 Mt (39.2% x 108.382 Mt, p.15; all fuels) split power : heat = CT electricity 42.3 : CT heat-plants 6.25 (uz.yaml#ind_coal_fleet_emissions, #ind_coal_heat_emissions notes) -> power 37.0 Mt, minus the coal estimate 5.5 Mt (ind_coal_fleet_emissions) = 31.5 Mt gas and other fuels — method: estimate from the inventory split (W6d) — file sources/country-data/marginal-fuel.yaml — sources/country-data/uz.yaml#ind_gas_power_emissions"
+    confidence: low
+    geo_applicability: kz_specific
+- id: ind_gas_generation
+  key: max_generation
+  owner_kind: subsector
+  owner_ref: 1.A.1.gas_power
+  value: 70000
+  unit: ГВт·ч/год
+  provenance:
+    source_type: official_stat
+    citation: "gas power pool 31.5 Mt / gas EF 0.45 tCO2/MWh; UZ BTR1 1.A.1 power and heat 42.5 Mt (39.2% x 108.382 Mt, p.15; all fuels) split power : heat = CT electricity 42.3 : CT heat-plants 6.25 (uz.yaml#ind_coal_fleet_emissions, #ind_coal_heat_emissions notes) -> power 37.0 Mt, minus the coal estimate 5.5 Mt (ind_coal_fleet_emissions) = 31.5 Mt gas and other fuels — method: estimate from the inventory split (W6d) — file sources/country-data/marginal-fuel.yaml — sources/country-data/uz.yaml#ind_gas_generation"
+    confidence: low
+    geo_applicability: kz_specific
+- id: ind_gas_heat_emissions
+  key: max_emissions
+  owner_kind: subsector
+  owner_ref: 1.A.1.gas_heat
+  value: 5.47
+  unit: Мт CO₂eq/год
+  provenance:
+    source_type: official_stat
+    citation: "UZ BTR1 1.A.1 42.5 Mt x 6.25 / (42.3 + 6.25) = 5.47 Mt (district heat plants, mostly gas); boiler EF 56.1 kg/GJ x 4.1868 GJ/Gcal / 0.90 — method: estimate from the inventory split (W6d) — file sources/country-data/marginal-fuel.yaml — sources/country-data/uz.yaml#ind_gas_heat_emissions"
+    confidence: low
+    geo_applicability: kz_specific
+- id: ind_gas_heat_supply
+  key: max_heat
+  owner_kind: subsector
+  owner_ref: 1.A.1.gas_heat
+  value: 20957.9
+  unit: тыс. Гкал/год
+  provenance:
+    source_type: official_stat
+    citation: "gas heat pool 5.47 Mt / boiler EF 0.261 tCO2/Gcal; UZ BTR1 1.A.1 42.5 Mt x 6.25 / (42.3 + 6.25) = 5.47 Mt (district heat plants, mostly gas); boiler EF 56.1 kg/GJ x 4.1868 GJ/Gcal / 0.90 — method: estimate from the inventory split (W6d) — file sources/country-data/marginal-fuel.yaml — sources/country-data/uz.yaml#ind_gas_heat_supply"
+    confidence: low
+    geo_applicability: kz_specific

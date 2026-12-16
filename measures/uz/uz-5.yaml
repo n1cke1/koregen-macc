@@ -19,13 +19,13 @@ inputs:
       geo_applicability: global
   cap_mw:
     unit: МВт
-    value: 146.341
+    value: 2000
     provenance:
       source_type: expert_estimate
-      citation: "KZ 3600 МВт × pool ratio 0.0406504 (ind_coal_fleet_emissions: uz 5.5 / kz 135.3 Мт CO₂eq/год) — KZ: Установленная мощность АЭС (Расчёты!C191)"
+      citation: "unit size 2000 MW: 2 x VVER-1000 units of the Rosatom project (Jizzakh); the plan of up to 17 TWh/yr by 2034-35 (uz.yaml#ind_nuclear_gen) is 2.3 GW at 85% load factor; the small-reactor part is not modelled; KZ 3600 MW"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ volume scaled to uz; not verified for uz
+      kz_reliability: uz nuclear project size, not the KZ programme scaled by the coal pool
   lifetime:
     unit: лет
     value: 60
@@ -50,24 +50,24 @@ sources:
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 402.084 × pool ratio 0.0406504 (ind_coal_fleet_emissions: uz 5.5 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
+      citation: KZ 402.084 × unit 2000 MW / KZ 3600 MW; KZ prices and costs
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to uz; not verified for uz
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 134.028 × pool ratio 0.0406504 (ind_coal_fleet_emissions: uz 5.5 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
+      citation: KZ 134.028 × unit 2000 MW / KZ 3600 MW; KZ prices and costs
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to uz; not verified for uz
   materials[2].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -274.14818181818185 × pool ratio 0.0406504 (ind_coal_fleet_emissions: uz 5.5 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -274.14818181818185 (coal saved) × displaced-emissions ratio 0.25 × fuel cost ratio 7.22799 (uz power fuel: gas 141 $/thousand m³, 73.9226 $/tCO2; KZ coal 10.2273 $/tCO2); unit 2000 MW / KZ 3600 MW"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ amount scaled to uz; not verified for uz
+      kz_reliability: KZ fuel saving repriced to the marginal power fuel of uz; not verified for uz
   created_technologies[0].capacity:
     binding:
       ref: in:cap_mw
@@ -105,27 +105,27 @@ abatement:
     op: mul
     args:
       - ref: gen_mwh
-      - ref: res:coal#ef
+      - ref: res:gas#ef
       - 0.001
   formula_label:
     en: nuclear generation × EF_coal × 10⁻³
     ru: выработка АЭС × EF_угля × 10⁻³
 materials:
   - side: new
-    cost_musd: 16.3449
+    cost_musd: 223.38
     resource_ref: res_kz5_0
   - side: new
-    cost_musd: 5.44829
+    cost_musd: 74.46
     resource_ref: res_kz5_1
   - side: new
-    cost_musd: -11.1442
+    cost_musd: -495.385
     resource_ref: res_kz5_2
 mechanism: reduction
 potential:
   limit:
     indicator_ref: ind_nuclear_gen
     consumption_ref: gen_mwh
-  pool_ref: sub:1.A.1.coal_power#max_emissions
+  pool_ref: sub:1.A.1.gas_power#max_emissions
   ceiling_dim: output_product
 comparison:
   service_unit_ref: prod_mwh

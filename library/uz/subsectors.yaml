@@ -68,6 +68,10 @@
     label:
       ru: Централизованное теплоснабжение на угле (ТЭЦ и котельные)
       en: Coal-based district heat (CHP + heat-only boilers)
+  - id: 1.A.1.gas_heat
+    label:
+      ru: Централизованное теплоснабжение на газе (ТЭЦ и котельные)
+      en: Gas-based district heat (CHP + heat-only boilers)
 1.B:
   - id: 1.B.coal_methane
     label:

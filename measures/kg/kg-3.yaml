@@ -27,10 +27,10 @@ inputs:
       kz_reliability: transferred from KZ, not verified for kg
   cap_mw:
     unit: МВт
-    value: 245.233
+    value: 144.124
     provenance:
       source_type: expert_estimate
-      citation: "KZ 10000 МВт × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год) — KZ: Вводимая мощность ВИЭ РК (сценарный объём); план ≈12,9 ГВт к 2035, потенциал кратно выше"
+      citation: "KZ 10000 МВт × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) — KZ: Вводимая мощность ВИЭ РК (сценарный объём); план ≈12,9 ГВт к 2035, потенциал кратно выше"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -84,7 +84,7 @@ sources:
   inputs.cap_mw:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 10000 МВт × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год) — KZ: Вводимая мощность ВИЭ РК (сценарный объём); план ≈12,9 ГВт к 2035, потенциал кратно выше"
+      citation: "KZ 10000 МВт × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) — KZ: Вводимая мощность ВИЭ РК (сценарный объём); план ≈12,9 ГВт к 2035, потенциал кратно выше"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -112,17 +112,17 @@ sources:
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 138 × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ 138 × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to kg; not verified for kg
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -282.2113636363636 × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -282.2113636363636 (coal saved) × displaced-emissions ratio 0.0144124 × fuel cost ratio 1.99601 (kg power fuel: coal 25 $/t, LHV 16.7 GJ/t, 20.4137 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год)"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ amount scaled to kg; not verified for kg
+      kz_reliability: KZ fuel saving repriced to the marginal power fuel of kg; not verified for kg
   created_technologies[0].capacity:
     binding:
       ref: in:cap_mw
@@ -209,10 +209,10 @@ abatement:
     ru: мощность × 8760 × КИУМ × (1−curtailment) × EF_сети × 10⁻³
 materials:
   - side: new
-    cost_musd: 3.38421
+    cost_musd: 1.98891
     resource_ref: res_kz3_0
   - side: new
-    cost_musd: -6.92075
+    cost_musd: -8.11846
     resource_ref: res_kz3_1
 mechanism: reduction
 potential:

@@ -37,13 +37,13 @@ inputs:
       geo_applicability: global
   ef_boiler:
     unit: tCO₂/Гкал
-    value: 0.55
+    value: 0.261
     provenance:
-      citation: MACC!E41 — EF угольной котельной/ТЭЦ
-      confidence: low
       source_type: expert_estimate
+      citation: gas boiler EF 0.261 tCO2/Gcal (KZ coal boiler 0.55); no 1.A.1 district-heat pool for TM in the data (heat is gas-based, residential 1.A.4 is in the inventory); measures on a heat pool are n/a
+      confidence: low
       geo_applicability: other_country
-      kz_reliability: transferred from KZ, not verified for tm
+      kz_reliability: marginal heat fuel of tm is gas
   smr_factor:
     unit: доля от CAPEX котла
     value: 0.3
@@ -108,11 +108,11 @@ sources:
       kz_reliability: transferred from KZ, not verified for tm
   inputs.ef_boiler:
     provenance:
-      citation: MACC!E41 — EF угольной котельной/ТЭЦ
-      confidence: low
       source_type: expert_estimate
+      citation: gas boiler EF 0.261 tCO2/Gcal (KZ coal boiler 0.55); no 1.A.1 district-heat pool for TM in the data (heat is gas-based, residential 1.A.4 is in the inventory); measures on a heat pool are n/a
+      confidence: low
       geo_applicability: other_country
-      kz_reliability: transferred from KZ, not verified for tm
+      kz_reliability: marginal heat fuel of tm is gas
   inputs.smr_factor:
     provenance:
       citation: Лист «Допущения» in_13_4 — СМР/тепловые сети
@@ -143,24 +143,24 @@ sources:
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 28.061176836861772 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ 28.061176836861772 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to tm; not verified for tm
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 1229.0795454545455 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ 1229.0795454545455 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to tm; not verified for tm
   materials[2].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -118.89204545454545 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -118.89204545454545 (coal saved) × displaced-emissions ratio 0.67957 × fuel cost ratio 11.0214 (tm heat fuel: gas 215 $/thousand m³, 112.719 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / tm gas EF 0.261 (displaced-emissions basis)"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ amount scaled to tm; not verified for tm
+      kz_reliability: KZ fuel saving repriced to the marginal heat fuel of tm; not verified for tm
   inputs.avoided_om_per_kw:
     provenance:
       citation: Лист «Допущения» in_13_5 — avoided поддержание котельных
@@ -293,13 +293,13 @@ abatement:
     ru: выбросы сектора × тех. потенциал × доля × 1000
 materials:
   - side: new
-    cost_musd: 19.0695
+    cost_musd: 40.1848
     resource_ref: res_kz13_0
   - side: new
-    cost_musd: 835.245
+    cost_musd: 1760.1
     resource_ref: res_kz13_1
   - side: new
-    cost_musd: -80.7955
+    cost_musd: -890.479
     resource_ref: res_kz13_2
 mechanism: reduction
 potential:

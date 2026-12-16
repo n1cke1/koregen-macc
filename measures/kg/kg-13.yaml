@@ -143,24 +143,24 @@ sources:
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 28.061176836861772 × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ 28.061176836861772 × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to kg; not verified for kg
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 1229.0795454545455 × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ 1229.0795454545455 × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to kg; not verified for kg
   materials[2].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -118.89204545454545 × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -118.89204545454545 (coal saved) × displaced-emissions ratio 0.0487527 × fuel cost ratio 1.99601 (kg heat fuel: coal 25 $/t, LHV 16.7 GJ/t, 20.4137 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis)"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ amount scaled to kg; not verified for kg
+      kz_reliability: KZ fuel saving repriced to the marginal heat fuel of kg; not verified for kg
   inputs.avoided_om_per_kw:
     provenance:
       citation: Лист «Допущения» in_13_5 — avoided поддержание котельных
@@ -299,7 +299,7 @@ materials:
     cost_musd: 59.9209
     resource_ref: res_kz13_1
   - side: new
-    cost_musd: -5.79631
+    cost_musd: -11.5695
     resource_ref: res_kz13_2
 mechanism: reduction
 potential:

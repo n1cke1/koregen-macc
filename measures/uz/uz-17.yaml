@@ -54,12 +54,13 @@ inputs:
       kz_reliability: transferred from KZ, not verified for uz
   satellite_capex:
     unit: mUSD
-    value: 30
+    value: 21.8421
     provenance:
-      citation: Спутниковый мониторинг (in_17_7)
-      confidence: medium
       source_type: expert_estimate
-      geo_applicability: global
+      citation: "KZ 30 mUSD × pool ratio 0.72807 (ind_og_methane_emissions: uz 24.9 / kz 34.2 Мт CO₂eq/год) — KZ: Спутниковый мониторинг (in_17_7)"
+      confidence: low
+      geo_applicability: other_country
+      kz_reliability: KZ volume scaled to uz; not verified for uz
 sectors:
   - sector_ref: 1.B
     subsector_ref: 1.B.og_methane
@@ -93,10 +94,11 @@ sources:
       kz_reliability: transferred from KZ, not verified for uz
   inputs.satellite_capex:
     provenance:
-      citation: Спутниковый мониторинг (in_17_7)
-      confidence: medium
       source_type: expert_estimate
-      geo_applicability: global
+      citation: "KZ 30 mUSD × pool ratio 0.72807 (ind_og_methane_emissions: uz 24.9 / kz 34.2 Мт CO₂eq/год) — KZ: Спутниковый мониторинг (in_17_7)"
+      confidence: low
+      geo_applicability: other_country
+      kz_reliability: KZ volume scaled to uz; not verified for uz
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate

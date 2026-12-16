@@ -192,22 +192,22 @@
   key: max_emissions
   owner_kind: subsector
   owner_ref: 1.A.1.coal_power
-  value: 1.691
+  value: 1.08
   unit: Мт CO₂eq/год
   provenance:
     source_type: official_stat
-    citation: "Tajikistan BTR1 (2024, inventory 1990-2022), summary table 'Rezyume 1' printed pp.10-11; category 1.A.1 energy industries (all fuels); BTR1 summary table p.10 — year 2022 — method: official inventory — Includes gas/mazut CHP; coal only not separated. Replaces CT 1.08. Cross-check Climate TRACE 2022 (third-party): 1.08 Mt. — file /opt/energy-platform/data/raw-pilot/unfccc/tj/tj_btr1_en.pdf — sources/country-data/tj.yaml#ind_coal_fleet_emissions"
+    citation: "TJ BTR1 1.A.1 1.691 Mt (all fuels incl. gas/mazut CHP; tj.yaml#ind_coal_fleet_emissions) split power : heat; power = Climate TRACE electricity-generation 1.08 Mt (tj.yaml#ind_coal_generation note) (W6d split; before: 1.691 Tajikistan BTR1 (2024, inventory 1990-2022), summary table 'Rezyume 1' printed pp.10-11; category 1.A.1 energy industries (all fuels); BTR1 summary table p.10) — method: estimate from the inventory split (W6d) — file /opt/energy-platform/data/raw-pilot/unfccc/tj/tj_btr1_en.pdf — sources/country-data/tj.yaml#ind_coal_fleet_emissions"
     confidence: low
     geo_applicability: kz_specific
 - id: ind_coal_heat_supply
   key: max_heat
   owner_kind: subsector
   owner_ref: 1.A.1.coal_heat
-  value: 2499.63
+  value: 2909.52
   unit: тыс. Гкал/год
   provenance:
     source_type: expert_estimate
-    citation: "unknown for tj: KZ 200000 тыс. Гкал/год × pool ratio 0.0124982 (ind_coal_heat_emissions unknown in tj; ratio of 1.A.1.coal_power (ind_coal_fleet_emissions: tj 1.691 / kz 135.3 Мт CO₂eq/год)) — KZ 200,000 kGcal (=200 M Gcal) is an expert estimate that looks inconsistent with KZ coal-heat CO2 (42 Mt placeholder). UZ total heat production 19.8 M Gcal Jan-Nov 2024 (trend.az, mostly gas); no coal split. Recommend generator scales KZ value by coal-heat/KZ ratio or sets measure N/A."
+    citation: "unknown for tj: KZ 200000 тыс. Гкал/год × pool ratio 0.0145476 (ind_coal_heat_emissions: tj 0.611 / kz 42 Мт CO₂eq/год) — KZ 200,000 kGcal (=200 M Gcal) is an expert estimate that looks inconsistent with KZ coal-heat CO2 (42 Mt placeholder). UZ total heat production 19.8 M Gcal Jan-Nov 2024 (trend.az, mostly gas); no coal split. Recommend generator scales KZ value by coal-heat/KZ ratio or sets measure N/A."
     confidence: low
     geo_applicability: other_country
     kz_reliability: scaled from KZ by the subsector pool ratio; not verified for tj
@@ -385,11 +385,11 @@
   key: max_capacity
   owner_kind: subsector
   owner_ref: 1.A.1.res_power
-  value: 1249.82
+  value: 798.226
   unit: МВт
   provenance:
     source_type: expert_estimate
-    citation: "unknown for tj: KZ 100000 МВт × pool ratio 0.0124982 (1.A.1.res_power has no pool; ratio of 1.A.1.coal_power (ind_coal_fleet_emissions: tj 1.691 / kz 135.3 Мт CO₂eq/год)) — No solar+wind MW potential found (OSCE chart ambiguous). Hydro-dominated systems; Koregen entities show 375 MW (KG) / 250 MW (TJ) solar already planned/built."
+    citation: "unknown for tj: KZ 100000 МВт × pool ratio 0.00798226 (1.A.1.res_power has no pool; ratio of 1.A.1.coal_power (ind_coal_fleet_emissions: tj 1.08 / kz 135.3 Мт CO₂eq/год)) — No solar+wind MW potential found (OSCE chart ambiguous). Hydro-dominated systems; Koregen entities show 375 MW (KG) / 250 MW (TJ) solar already planned/built."
     confidence: low
     geo_applicability: other_country
     kz_reliability: scaled from KZ by the subsector pool ratio; not verified for tj
@@ -835,14 +835,13 @@
   key: max_emissions
   owner_kind: subsector
   owner_ref: 1.A.1.coal_heat
-  value: 0.524922
+  value: 0.611
   unit: Мт CO₂eq/год
   provenance:
-    source_type: expert_estimate
-    citation: "unknown for tj: KZ 42 Мт CO₂eq/год × pool ratio 0.0124982 (ind_coal_heat_emissions unknown in tj; ratio of 1.A.1.coal_power (ind_coal_fleet_emissions: tj 1.691 / kz 135.3 Мт CO₂eq/год)) — KZ placeholder 42 Mt. Proxy upper bound: CT heat-plants (UZ 6.25 Mt, all fuels, mostly gas), CT other-solid-fuels (KG 0.62, TJ 0.82). Coal-specific split not published."
+    source_type: official_stat
+    citation: "TJ BTR1 1.A.1 1.691 Mt minus power 1.08 Mt = 0.611 Mt (CHP heat and boilers); coal boiler EF as KZ (W6d split; before: unknown ) — method: estimate from the inventory split (W6d) — sources/country-data/tj.yaml#ind_coal_heat_emissions"
     confidence: low
-    geo_applicability: other_country
-    kz_reliability: scaled from KZ by the subsector pool ratio; not verified for tj
+    geo_applicability: kz_specific
 - id: ind_industry_energy_emissions
   key: max_emissions
   owner_kind: subsector

@@ -19,28 +19,28 @@ inputs:
       geo_applicability: global
   cap_chp_mw:
     unit: МВт
-    value: 171.663
+    value: 100.887
     provenance:
       source_type: expert_estimate
-      citation: "KZ 7000 МВт × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год) — KZ: Замещаемая мощность угольной ТЭЦ (Расчёты in_4_8)"
+      citation: "KZ 7000 МВт × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis) — KZ: Замещаемая мощность угольной ТЭЦ (Расчёты in_4_8)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
   cap_res_mw:
     unit: МВт
-    value: 171.663
+    value: 100.887
     provenance:
       source_type: expert_estimate
-      citation: "KZ 7000 МВт × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год) — KZ: Эквивалентная мощность ВИЭ (Расчёты C156)"
+      citation: "KZ 7000 МВт × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis) — KZ: Эквивалентная мощность ВИЭ (Расчёты C156)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
   gen_gas_gwh:
     unit: ГВт·ч/год
-    value: 300.754
+    value: 176.754
     provenance:
       source_type: expert_estimate
-      citation: "KZ 12264 ГВт·ч/год × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год) — KZ: Engineering premise (workbook «Расчёты»)"
+      citation: "KZ 12264 ГВт·ч/год × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis) — KZ: Engineering premise (workbook «Расчёты»)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -55,19 +55,19 @@ inputs:
       kz_reliability: transferred from KZ, not verified for kg
   cap_boiler_mw:
     unit: МВт(т)
-    value: 68.6652
+    value: 40.3548
     provenance:
       source_type: expert_estimate
-      citation: "KZ 2800 МВт(т) × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год) — KZ: Тепловая мощность котельной (Расчёты C144)"
+      citation: "KZ 2800 МВт(т) × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis) — KZ: Тепловая мощность котельной (Расчёты C144)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
   gen_displaced_gwh:
     unit: ГВт·ч/год
-    value: 827.072
+    value: 486.073
     provenance:
       source_type: expert_estimate
-      citation: "KZ 33726 ГВт·ч/год × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год) — KZ: Engineering premise (workbook «Расчёты»)"
+      citation: "KZ 33726 ГВт·ч/год × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis) — KZ: Engineering premise (workbook «Расчёты»)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -78,14 +78,14 @@ sources:
   inputs.cap_chp_mw:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 7000 МВт × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год) — KZ: Замещаемая мощность угольной ТЭЦ (Расчёты in_4_8)"
+      citation: "KZ 7000 МВт × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis) — KZ: Замещаемая мощность угольной ТЭЦ (Расчёты in_4_8)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
   inputs.cap_res_mw:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 7000 МВт × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год) — KZ: Эквивалентная мощность ВИЭ (Расчёты C156)"
+      citation: "KZ 7000 МВт × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis) — KZ: Эквивалентная мощность ВИЭ (Расчёты C156)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -99,38 +99,38 @@ sources:
   inputs.cap_boiler_mw:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 2800 МВт(т) × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год) — KZ: Тепловая мощность котельной (Расчёты C144)"
+      citation: "KZ 2800 МВт(т) × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis) — KZ: Тепловая мощность котельной (Расчёты C144)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 88.2 × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ 88.2 × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to kg; not verified for kg
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -168 × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -168 × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to kg; not verified for kg
   materials[2].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 918.3007334963324 × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ 918.3007334963324 (gas bought) × volume 0.0144124 × gas price ratio 0.76 (kg 190 / KZ 250 $/thousand m³); pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis)"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ amount scaled to kg; not verified for kg
+      kz_reliability: KZ gas cost repriced to kg; not verified for kg
   materials[3].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -57.272727272727266 × pool ratio 0.0245233 (ind_coal_fleet_emissions: kg 3.318 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -57.272727272727266 (coal saved) × displaced-emissions ratio 0.0144124 × fuel cost ratio 1.99601 (kg heat fuel: coal 25 $/t, LHV 16.7 GJ/t, 20.4137 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) × KZ EF 1 / kg coal EF 1 (displaced-emissions basis)"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ amount scaled to kg; not verified for kg
+      kz_reliability: KZ fuel saving repriced to the marginal heat fuel of kg; not verified for kg
   created_technologies[0].capacity:
     binding:
       ref: in:cap_res_mw
@@ -279,16 +279,16 @@ abatement:
     ru: вытесненная угольная выработка × EF_угля − газовая выработка × EF_газа
 materials:
   - side: new
-    cost_musd: 2.16295
+    cost_musd: 1.27118
     resource_ref: res_kz4_0
   - side: new
-    cost_musd: -4.11991
+    cost_musd: -2.42129
     resource_ref: res_kz4_1
   - side: new
-    cost_musd: 22.5197
+    cost_musd: 10.0585
     resource_ref: res_kz4_2
   - side: new
-    cost_musd: -1.40452
+    cost_musd: -1.64758
     resource_ref: res_kz4_3
 mechanism: reduction
 potential:

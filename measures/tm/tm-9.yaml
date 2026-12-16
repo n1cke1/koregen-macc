@@ -63,10 +63,10 @@ sources:
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -179.1818181818182 × pool ratio 0.1328 (ind_industry_energy_emissions: tm 3.984 / kz 30 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -179.1818181818182 (coal saved) × displaced-emissions ratio 0.05976 × fuel cost ratio 11.0214 (tm power fuel: gas 215 $/thousand m³, 112.719 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.1328 (ind_industry_energy_emissions: tm 3.984 / kz 30 Мт CO₂eq/год)"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ amount scaled to tm; not verified for tm
+      kz_reliability: KZ fuel saving repriced to the marginal power fuel of tm; not verified for tm
   created_technologies[0].capacity:
     binding:
       ref: in:cap_mw
@@ -113,7 +113,7 @@ materials:
     cost_musd: 24.9
     resource_ref: res_kz9_0
   - side: new
-    cost_musd: -23.7953
+    cost_musd: -118.016
     resource_ref: res_kz9_1
 mechanism: reduction
 potential:

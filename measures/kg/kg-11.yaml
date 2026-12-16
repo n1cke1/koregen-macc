@@ -75,7 +75,7 @@ inputs:
     value: 2.43763
     provenance:
       source_type: expert_estimate
-      citation: "KZ 50 тыс. шт × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) — KZ: Кол-во зданий, жилфонд сов. постройки (Расчёты in_11_1)"
+      citation: "KZ 50 тыс. шт × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis) — KZ: Кол-во зданий, жилфонд сов. постройки (Расчёты in_11_1)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -84,7 +84,7 @@ inputs:
     value: 1021.28
     provenance:
       source_type: expert_estimate
-      citation: "KZ 20948.275862069 тыс. Гкал/год × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) — KZ: Engineering premise (workbook «Расчёты»)"
+      citation: "KZ 20948.275862069 тыс. Гкал/год × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis) — KZ: Engineering premise (workbook «Расчёты»)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -93,7 +93,7 @@ inputs:
     value: 2042.57
     provenance:
       source_type: expert_estimate
-      citation: "KZ 41896.5517241379 тыс. Гкал/год × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) — KZ: Engineering premise (workbook «Расчёты»)"
+      citation: "KZ 41896.5517241379 тыс. Гкал/год × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis) — KZ: Engineering premise (workbook «Расчёты»)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -145,42 +145,42 @@ sources:
   inputs.num_buildings_k:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 50 тыс. шт × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) — KZ: Кол-во зданий, жилфонд сов. постройки (Расчёты in_11_1)"
+      citation: "KZ 50 тыс. шт × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis) — KZ: Кол-во зданий, жилфонд сов. постройки (Расчёты in_11_1)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 54 × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ 54 × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to kg; not verified for kg
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -729 × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -729 × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to kg; not verified for kg
   materials[2].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -94.26724137931035 × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -94.26724137931035 (coal saved) × displaced-emissions ratio 0.0487527 × fuel cost ratio 1.99601 (kg heat fuel: coal 25 $/t, LHV 16.7 GJ/t, 20.4137 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis)"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ amount scaled to kg; not verified for kg
+      kz_reliability: KZ fuel saving repriced to the marginal heat fuel of kg; not verified for kg
   inputs.heat_after_kgcal:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 20948.275862069 тыс. Гкал/год × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) — KZ: Engineering premise (workbook «Расчёты»)"
+      citation: "KZ 20948.275862069 тыс. Гкал/год × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis) — KZ: Engineering premise (workbook «Расчёты»)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
   inputs.heat_before_kgcal:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 41896.5517241379 тыс. Гкал/год × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) — KZ: Engineering premise (workbook «Расчёты»)"
+      citation: "KZ 41896.5517241379 тыс. Гкал/год × pool ratio 0.0487527 (ind_residential_emissions: kg 2.267 / kz 46.5 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis) — KZ: Engineering premise (workbook «Расчёты»)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -280,7 +280,7 @@ materials:
     cost_musd: -35.5407
     resource_ref: res_kz11_1
   - side: new
-    cost_musd: -4.59578
+    cost_musd: -9.17322
     resource_ref: res_kz11_2
 mechanism: reduction
 potential:

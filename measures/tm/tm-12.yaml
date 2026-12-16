@@ -99,17 +99,17 @@ sources:
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 900 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ 900 (gas bought) × volume 0.67957 × gas price ratio 0.86 (tm 215 / KZ 250 $/thousand m³); pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год)"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ amount scaled to tm; not verified for tm
+      kz_reliability: KZ gas cost repriced to tm; not verified for tm
   materials[2].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -110.43 × pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -110.43 (coal saved) × displaced-emissions ratio 0.322487 × fuel cost ratio 11.0214 (tm heat fuel: gas 215 $/thousand m³, 112.719 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.67957 (ind_residential_emissions: tm 31.6 / kz 46.5 Мт CO₂eq/год)"
       confidence: low
       geo_applicability: other_country
-      kz_reliability: KZ amount scaled to tm; not verified for tm
+      kz_reliability: KZ fuel saving repriced to the marginal heat fuel of tm; not verified for tm
   created_technologies[0].capacity:
     binding:
       ref: in:pipeline_km
@@ -179,10 +179,10 @@ materials:
     cost_musd: 50.98
     resource_ref: res_kz12_0
   - side: new
-    cost_musd: 611.613
+    cost_musd: 525.987
     resource_ref: res_kz12_1
   - side: new
-    cost_musd: -75.0449
+    cost_musd: -392.497
     resource_ref: res_kz12_2
 mechanism: reduction
 potential:
