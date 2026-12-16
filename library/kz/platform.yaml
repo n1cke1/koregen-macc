@@ -1,5 +1,5 @@
 # library section `platform` (kz) — Koregen platform numbers, cited as kgn:kz#<key>.
-# Written by scripts/sync-platform.ts from Koregen w4b-discount; do not edit by hand.
+# Written by scripts/sync-platform.ts from Koregen main; do not edit by hand.
 country: kz
 rows:
   - key: grid_ef_avg
@@ -11,7 +11,7 @@ rows:
     status_date: 2026-12-12
     source:
       repo: koregen
-      ref: w4b-discount
+      ref: main
       commit: ef57be83d0254cf5b1d4a85c11a4bbe64fd28bcc
       path: site/lib/grid_ef.json
       json_path: countries[cc=kz].koregen_avg
@@ -25,7 +25,7 @@ rows:
     status_date: 2026-12-16
     source:
       repo: koregen
-      ref: w4b-discount
+      ref: main
       commit: 24886d5572bf99161854f0249323a7ce36bae08c
       path: site/lib/discount_rate.json
       json_path: countries[cc=kz].discount_rate
