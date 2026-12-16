@@ -1,10 +1,10 @@
 # kz-28 — Freight modal shift from road to rail
-# scope: draft · licence: CC BY 4.0 (see LICENSE)
+# scope: published · licence: CC BY 4.0 (see LICENSE)
 id: kz-28
 name:
   en: Freight modal shift from road to rail
   ru: Модальный сдвиг грузоперевозок с автодорог на ж/д
-scope: draft
+scope: published
 horizon_year: 2035
 inputs:
   lifetime:
