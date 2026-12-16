@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online data/schema.ts @ 90fe989b26de by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online data/schema.ts @ 233927a609c1 by scripts/copy-validator.ts — edit there, not here.
 // Universal, country-agnostic dataset schema for the open MACC tool.
 // Both the v1 HyperFormula engine and the future v2 native port produce data
 // conforming to these types. `scripts/etl.py` emits `model.data.json` against
@@ -194,7 +194,7 @@ export interface Fingerprint {
   curveSha256: string; // baked bars (model.data.json projects)
   publishedMeasures: string[];
   previewMeasures: string[];
-  excelProvenance: {
+  excelProvenance?: { // only a country seeded from an Excel workbook (kz)
     file: string;
     sha256: string;
     sourceDate: string;

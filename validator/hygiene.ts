@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/hygiene.ts @ 90fe989b26de by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/hygiene.ts @ 233927a609c1 by scripts/copy-validator.ts — edit there, not here.
 // Library and measure hygiene (W3d): two checks over the whole tree, not only inside a formula.
 //
 //   • units — every unit string (`unit`, `capex_ud_unit`, `service_unit`) resolves in the unit
