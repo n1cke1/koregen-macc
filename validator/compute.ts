@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/compute.ts @ 9e0be9d6acca by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/compute.ts @ 260c396821ca by scripts/export-from-macc-online.ts — edit there, not here.
 // §0/§5 — turn a `Measure` into a plottable result.
 //
 // One economic core (§0) for every maturity stage; abatement is derived per stage
@@ -55,7 +55,7 @@ export interface ComputedMeasure {
  *   • `obj:<id>#<key>`      — object/technology indicator (capex_ud, eff, maintenance_capex_ud, …)
  *   • `prd:<id>#<key>`      — product indicator (carbon_footprint, …)
  *   • `sub:<id>#<key>`      — subsector indicator (max_emissions, max_capacity, …)
- *   • `glb:<key>`           — `library.globals[<key>]` (discountRate, year, …)
+ *   • `glb:<key>`           — `library.globals[<key>]` (year, …; the discount rate is `kgn:<cc>#discount_rate`, W4b)
  *   • `kgn:<cc>#<key>`      — Koregen platform number `library.platform` (row `<key>`); `<cc>` must
  *                             be the library's country, i.e. the measure's country
  *   • `in:<key>`            — measure input value (explicit form of the bare key below)
@@ -85,6 +85,41 @@ export function platformRow(ref: string, rest: string, library: Library): Platfo
   if (!row) throw new Error(`unresolved ref '${ref}': no platform number '${key}' for '${cc}' (known: ${p.rows.map((r) => r.key).join(', ') || 'none'})`);
   if (typeof row.value !== 'number') throw new Error(`unresolved ref '${ref}': platform number '${key}' is not a number`);
   return row;
+}
+
+/** Key of the discount rate among the Koregen platform numbers (W4b). */
+export const DISCOUNT_RATE_KEY = 'discount_rate';
+
+/**
+ * The discount rate the engine uses for NPV and discounted CO₂ (W4b — one home). The Koregen
+ * platform number `discount_rate` (`library.platform`, the same row a measure cites as
+ * `kgn:<cc>#discount_rate`) wins. `library.globals.discountRate` is read ONLY when the library
+ * has no such row (the bundled file seed has no platform section); both present and different
+ * is an error — two homes for one number is exactly what W4b removed.
+ */
+export function discountRateOf(library: Library): number {
+  const row = library.platform?.rows.find((r) => r.key === DISCOUNT_RATE_KEY);
+  const legacy = library.globals?.discountRate;
+  if (row) {
+    if (typeof row.value !== 'number' || !Number.isFinite(row.value)) throw new Error(`platform number '${DISCOUNT_RATE_KEY}' is not a finite number`);
+    if (typeof legacy === 'number' && legacy !== row.value) {
+      throw new Error(`discount rate has two homes: platform '${DISCOUNT_RATE_KEY}' = ${row.value} and globals.discountRate = ${legacy} — drop the globals key`);
+    }
+    return row.value;
+  }
+  if (typeof legacy === 'number') return legacy;
+  throw new Error(`no discount rate: the library has neither a platform number '${DISCOUNT_RATE_KEY}' nor globals.discountRate`);
+}
+
+/** A shallow copy of the library with the discount rate set to `rate` wherever
+ *  `discountRateOf()` reads it (the platform row if present, else the legacy global) — the
+ *  WACC lever. `kgn:<cc>#discount_rate` refs resolve through the same row, so they move too. */
+export function withDiscountRate(library: Library, rate: number): Library {
+  const p = library.platform;
+  if (p?.rows.some((r) => r.key === DISCOUNT_RATE_KEY)) {
+    return { ...library, platform: { ...p, rows: p.rows.map((r) => (r.key === DISCOUNT_RATE_KEY ? { ...r, value: rate } : r)) } };
+  }
+  return { ...library, globals: { ...library.globals, discountRate: rate } };
 }
 
 export function makeResolver(measure: Measure, library: Library): RefResolver {
@@ -349,7 +384,7 @@ export function compute(measure: Measure, library: Library): ComputedMeasure {
     opex,
     abatementKt,
     durationYrs,
-    discountRate: library.globals.discountRate,
+    discountRate: discountRateOf(library),
   });
   return {
     id: measure.id,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/dimension-check.ts @ 9e0be9d6acca by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/dimension-check.ts @ 260c396821ca by scripts/export-from-macc-online.ts — edit there, not here.
 // L3 slice 2+3 — dimensional + carrier check of a measure's abatement formula.
 //
 // Slice 2 (algebra): fold the abatement AST bottom-up over the slice-1 vocabulary
@@ -95,7 +95,7 @@ function dimOfRef(ref: string, ctx: Ctx): Tagged {
   const m = ref.match(/^([a-z]+):(.+)$/);
   if (m) {
     const [, prefix, rest] = m;
-    if (prefix === 'glb') return { dim: {} }; // globals (discountRate, year) are scalar
+    if (prefix === 'glb') return { dim: {} }; // globals (year, …) are scalar
     // Koregen platform number: dimension from its unit; no carrier (e.g. grid electricity EF).
     if (prefix === 'kgn') {
       let unit: string;

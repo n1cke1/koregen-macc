@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/guardrails.ts @ 9e0be9d6acca by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/guardrails.ts @ 260c396821ca by scripts/export-from-macc-online.ts — edit there, not here.
 // Server-authoritative guardrail re-evaluation — a pure-TS path that runs in Deno
 // (the Edge Function), where bundling HyperFormula + JSON-import assertions is
 // friction. It shares the single pure-TS AST evaluator (`eval.ts`) the whole calc
@@ -17,7 +17,7 @@ import type { CheckId, CheckStatus } from './validate';
 // means. Imported lazily-bound through ESM cycle (compute → guardrails for
 // economicsRollup; guardrails → compute for makeResolver) — safe because both
 // call sites are runtime, not module-init.
-import { makeResolver, poolCeilingKt, unboxNumber } from './compute';
+import { discountRateOf, makeResolver, poolCeilingKt, unboxNumber } from './compute';
 
 function bindSlots(ast: Ast, slots: Record<string, number>): Ast {
   if (isLeafSlot(ast)) {
@@ -104,7 +104,7 @@ function macJs(measure: Measure, library: Library): number {
   const { capex, opex } = economicsRollup(measure, library);
   return economicCore({
     capex, opex, abatementKt: abatementJs(measure, library),
-    durationYrs: durationJs(measure, library), discountRate: library.globals.discountRate,
+    durationYrs: durationJs(measure, library), discountRate: discountRateOf(library),
   }).mac;
 }
 
