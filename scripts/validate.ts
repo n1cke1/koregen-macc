@@ -3,7 +3,9 @@
 //
 //   npm run validate                    all measures of every country under measures/
 //   npm run validate -- --country kz    one country
-//   npm run validate -- --file path.yaml   one proposed measure (e.g. the YAML block of an issue)
+//   npm run validate -- --file path.yaml   one proposed measure (e.g. the YAML block of an issue);
+//                                          checked against the library of its `country` (or --country)
+//   npm run validate -- --root <dir>    a data tree other than this checkout (tests build throwaway trees)
 //
 // Per measure: the YAML parses, the id matches the file name, `scope` is set, the schema gate
 // passes (ingest: unknown keys, types, enums), the measure computes, and validate() reports
@@ -25,6 +27,11 @@
 // the library and in every measure resolves in the unit vocabulary (code seed + library/global/units.yaml),
 // and every `name.ru` / `label.ru` is Russian text. A library finding fails the run; a measure finding
 // is an error of that measure (blocking for a published measure, for a draft under --strict).
+//
+// Country (W6a): every measure has `country`, its id starts with `<country>-`, it sits in
+// measures/<country>/, its refs resolve in library/global + library/<country> only (an id found
+// only in another country's stratum is named as such), `kgn:<cc>` is its own country, and a
+// `derived_from` target exists in measures/*/ (scripts/country-checks.ts + validator/ingest.ts).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,12 +43,13 @@ import { validate } from '../validator/validate';
 import type { Library, Measure } from '../validator/schema';
 import { nonRussianNames, overlayUnitIssues, unitVocabulary, unknownUnits } from '../validator/hygiene';
 import { checkSeeAlso, KOREGEN_REF, loadKoregenRoutes } from './see-also-routes';
+import { allMeasureIds, countryStrata, countryTreeIssues, libraryIds } from './country-checks';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name: string) => {
   const i = process.argv.indexOf(`--${name}`);
   return i > 0 ? process.argv[i + 1] : undefined;
 };
+const ROOT = resolve(arg('root') ?? join(dirname(fileURLToPath(import.meta.url)), '..'));
 const SCOPES = new Set(['published', 'draft']);
 
 interface Row { file: string; id: string; scope: string; errors: string[]; notes: string[]; todo: number }
@@ -133,21 +141,37 @@ console.log(routes
   : 'see_also routes: SKIPPED — no Koregen checkout (set KOREGEN_DIR); format checked by the schema only');
 const single = arg('file');
 const strict = Boolean(single) || process.argv.includes('--strict');
+let singleDoc: Measure | undefined;
+if (single) {
+  if (!existsSync(single)) { console.error(`no such file: ${single}`); process.exit(1); }
+  singleDoc = parse(readFileSync(single, 'utf8')) as Measure;
+}
+/** The country a --file proposal is checked in: --country, else the document's own `country`. */
+function singleCountry(): string {
+  const cc = arg('country') ?? (singleDoc as { country?: unknown } | undefined)?.country;
+  if (typeof cc !== 'string' || !/^[a-z]{2}$/.test(cc)) {
+    console.error(`${single}: no valid \`country\` (ISO-2, lower case) in the document and no --country — cannot pick a library\n\nFAIL (1)`);
+    process.exit(1);
+  }
+  if (!existsSync(join(ROOT, 'library', cc))) {
+    console.error(`${single}: country '${cc}' has no library/${cc}/ in this tree\n\nFAIL (1)`);
+    process.exit(1);
+  }
+  return cc;
+}
+const strata = countryStrata(ROOT);
+const measureIds = allMeasureIds(ROOT);
 let failed = 0;
 let draftsFailing = 0;
-for (const cc of single ? [arg('country') ?? 'kz'] : countries()) {
+for (const cc of single ? [singleCountry()] : countries()) {
   const library = loadLibrary(ROOT, cc);
-  let files: MeasureFile[];
-  if (single) {
-    if (!existsSync(single)) { console.error(`no such file: ${single}`); process.exit(1); }
-    files = [{ file: single, measure: parse(readFileSync(single, 'utf8')) as Measure }];
-  } else {
-    files = loadMeasureFiles(ROOT, cc);
-  }
-  const peers = loadMeasureFiles(ROOT, cc).map((f) => f.measure).filter((m) => m.scope === 'published');
+  const files: MeasureFile[] = single ? [{ file: single, measure: singleDoc! }] : loadMeasureFiles(ROOT, cc);
+  const peers = (existsSync(join(ROOT, 'measures', cc)) ? loadMeasureFiles(ROOT, cc) : []).map((f) => f.measure).filter((m) => m.scope === 'published');
   const rows = files.map((f) => check(f, library, peers.filter((p) => p.id !== f.measure.id)));
   const vocab = unitVocabulary(library.units);
   for (const [i, f] of files.entries()) rows[i].errors.push(...unknownUnits(f.measure, vocab, f.measure.id), ...nonRussianNames(f.measure, f.measure.id));
+  const ownIds = libraryIds(library);
+  for (const [i, f] of files.entries()) rows[i].errors.push(...countryTreeIssues(f.measure, { cc, ownIds, strata, measureIds, checkDir: !single }));
   if (routes) for (const [i, f] of files.entries()) rows[i].errors.push(...checkSeeAlso(f.measure, routes));
   const links = files.reduce((s, f) => s + (f.measure.see_also?.length ?? 0), 0);
   console.log(`\n${cc}: ${rows.length} measure file(s)`);

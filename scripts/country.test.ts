@@ -1,0 +1,107 @@
+// SPDX-License-Identifier: MIT
+// Tests of the country rules (W6a; validator/ingest.ts countryIssues + scripts/country-checks.ts): `npm test`.
+// Each case runs scripts/validate.ts on a throwaway copy of the tree (--root), so nothing here is committed data.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse, stringify } from 'yaml';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const VALIDATE = join(ROOT, 'scripts/validate.ts');
+const env = { ...process.env, KOREGEN_DIR: '/nonexistent' }; // skip the see_also route check
+
+function run(args: string[]): { status: number | null; out: string } {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', VALIDATE, ...args], { cwd: ROOT, encoding: 'utf8', env });
+  return { status: r.status, out: r.stdout + r.stderr };
+}
+
+/** A throwaway copy of measures/ + library/, changed by `edit`, validated with --strict. */
+function withTree(edit: (dir: string) => void): { status: number | null; out: string } {
+  const dir = mkdtempSync(join(tmpdir(), 'country-'));
+  try {
+    cpSync(join(ROOT, 'measures'), join(dir, 'measures'), { recursive: true });
+    cpSync(join(ROOT, 'library'), join(dir, 'library'), { recursive: true });
+    edit(dir);
+    return run(['--root', dir, '--strict']);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+const editMeasure = (dir: string, id: string, f: (m: Record<string, unknown>) => void) => {
+  const path = join(dir, 'measures', id.split('-')[0], `${id}.yaml`);
+  const m = parse(readFileSync(path, 'utf8'));
+  f(m);
+  writeFileSync(path, stringify(m));
+};
+/** A minimal second-country stratum with one resource row, `uz_gas`. */
+const addUzStratum = (dir: string) => {
+  mkdirSync(join(dir, 'library/uz'));
+  writeFileSync(join(dir, 'library/uz/resources.yaml'), stringify({
+    uz_gas: { id: 'uz_gas', name: { ru: 'Природный газ (Узбекистан)', en: 'Natural gas (Uzbekistan)' }, unit: 'tCO₂/MWh', ef: 0.45, price: 120 },
+  }));
+};
+
+test('every KZ measure has country: kz and the tree passes', () => {
+  const r = withTree(() => {});
+  assert.equal(r.status, 0, r.out);
+});
+
+test('a measure without country fails', () => {
+  const r = withTree((dir) => editMeasure(dir, 'kz-18', (m) => { delete m.country; }));
+  assert.equal(r.status, 1);
+  assert.match(r.out, /kz-18[\s\S]*must have required property 'country'/);
+});
+
+test('a proposal without country fails --file', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'country-file-'));
+  try {
+    const m = parse(readFileSync(join(ROOT, 'measures/kz/kz-18.yaml'), 'utf8'));
+    delete m.country;
+    writeFileSync(join(dir, 'kz-18.yaml'), stringify(m));
+    const r = run(['--file', join(dir, 'kz-18.yaml')]);
+    assert.equal(r.status, 1);
+    assert.match(r.out, /no valid `country`/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('a kz-* measure referencing a library/uz/ row fails', () => {
+  const r = withTree((dir) => {
+    addUzStratum(dir);
+    editMeasure(dir, 'kz-2', (m) => {
+      const text = JSON.stringify(m).replaceAll('"res:gas#price"', '"res:uz_gas#price"');
+      Object.assign(m, JSON.parse(text));
+    });
+  });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /ref 'uz_gas' is in library\/uz\/, not in library\/global or library\/kz\//);
+});
+
+test('a second-country stratum nobody references does not disturb KZ', () => {
+  const r = withTree(addUzStratum);
+  assert.equal(r.status, 0, r.out);
+});
+
+test('id prefix and directory must match country', () => {
+  const r = withTree((dir) => editMeasure(dir, 'kz-18', (m) => { m.country = 'uz'; }));
+  assert.equal(r.status, 1);
+  assert.match(r.out, /id 'kz-18' does not start with 'uz-'/);
+  assert.match(r.out, /country 'uz' but the file is in measures\/kz\//);
+});
+
+test('kgn:<cc> must be the measure\'s country', () => {
+  const r = withTree((dir) => editMeasure(dir, 'kz-3', (m) => {
+    Object.assign(m, JSON.parse(JSON.stringify(m).replaceAll('"kgn:kz#grid_ef_avg"', '"kgn:uz#grid_ef_avg"')));
+  }));
+  assert.equal(r.status, 1);
+  assert.match(r.out, /ref 'kgn:uz#grid_ef_avg' cites country 'uz', not the measure's country 'kz'/);
+});
+
+test('derived_from to a missing id fails; to an existing one passes', () => {
+  const bad = withTree((dir) => editMeasure(dir, 'kz-18', (m) => { m.derived_from = 'kz-999'; }));
+  assert.equal(bad.status, 1);
+  assert.match(bad.out, /derived_from 'kz-999': no such measure in measures\/\*\//);
+  const good = withTree((dir) => editMeasure(dir, 'kz-18', (m) => { m.derived_from = 'kz-1'; }));
+  assert.equal(good.status, 0, good.out);
+});

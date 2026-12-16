@@ -6,6 +6,16 @@
 //   library/<cc>/<section>.yaml        country-specific sections
 //   library/<cc>/platform.yaml          Koregen platform numbers (synced from Koregen main, not hand-edited)
 //
+// Strata (W6a): a section is global only if none of its rows depends on the country. Today:
+//   global  — checks, uiHelp, formulaTemplates, units, bridges (rules, notation, physics; no values
+//             tied to a place);
+//   country — resources (prices, EFs), indicators (subsector baselines, object values), subsectors
+//             (BTR1 baselines), globals, platform (Koregen numbers of that country), technologies
+//             (per-measure objects obj_kz<N>_<i> with KZ-scale lump costs, e.g. 50 mUSD/plant),
+//             products (carbon footprints on the KZ coal baseline), references (the enteric
+//             corridor is a KZ/regional factor; capex corridors are cited for the KZ measures).
+// A measure resolves in library/global + library/<its country> only (scripts/country-checks.ts).
+//
 // SECTIONS is also the key order of the assembled library object; the curve bake
 // (macc-online) reproduces its bundles byte for byte only if this order is kept.
 
