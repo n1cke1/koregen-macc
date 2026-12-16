@@ -95,11 +95,11 @@ abatement:
     op: mul
     args:
       - ref: gen_mwh
-      - ref: kgn:kz#grid_ef_avg
+      - ref: res:coal#ef
       - 0.001
   formula_label:
-    en: nuclear generation × EF_grid × 10⁻³
-    ru: выработка АЭС × EF_сети × 10⁻³
+    en: nuclear generation × EF_coal × 10⁻³
+    ru: выработка АЭС × EF_угля × 10⁻³
 materials:
   - side: new
     cost_musd: 402.084
