@@ -806,26 +806,30 @@
   kz_value: 15
   kz_unit: $/t
   status: country
-  value: 25
+  value: 53
   unit: $/t
-  year: 2025
-  source: 'Antimonopoly service decision 08.07.2025: Kara-Keche 2,460 KGS/t incl. VAT 12%+NSP 2% (entity kg-coal-chp-regulated) -> 2,158 KGS ex-tax / 87.5 KGS/USD'
+  year: 2024
+  source: 'delivered price at Bishkek: 5,300 KGS/t incl. taxes with delivery (quarry 2,260 + haulage ~3,000; media 2024, entity kg-coal-chp-regulated) / 1.14 (VAT 12% + sales tax 2%) / 87.5 KGS/USD = 53
+    $/t; cross-check imported coal for Bishkek CHP 53.45 $/t (24.kg, 2018)'
   url: /opt/energy-platform/entities/kg/price_indicators.yaml
   confidence: medium
   method: entity + FX 87.5 KGS/USD
-  note: Franco-quarry; delivery to Bishkek adds ~3,000 KGS/t (~$35) - delivered ~$60.
+  note: 'W6e: replaces the franco-quarry 25 $/t (Antimonopoly decision 08.07.2025: 2,460 KGS/t incl. taxes at Kara-Keche); fuel displaced at CHP, boilers and households is bought delivered. NSC 2024: 1,284.6
+    kt coal to CHP.'
 - id: ind_gas_price
   kz_value: 250
   kz_unit: $/thousand m³
   status: country
-  value: 190
+  value: 277
   unit: $/thousand m³
   year: 2025
-  source: Koregen import-parity estimate (Nikolai-approved 29.09.2026, TG 2784); end-user retail ~22.7-28 KGS/m3 incl VAT
-  url: /opt/energy-platform/entities/kg/price_indicators.yaml (kg-gas-import-parity)
-  confidence: low
-  method: entity estimate (parity)
-  note: Range 170-230.
+  source: Gazprom Kyrgyzstan retail tariff for legal entities (industry, commerce, budget) 24.2504 KGS/m3 excl. VAT from 01.05.2025 / 87.45 KGS/USD = 277 $/1000 m3 (households 22.7041 KGS/m3 = 260 $); economist.kg
+    01.05.2025; entity kg-gas-retail-gazprom
+  url: /opt/energy-platform/entities/kg/price_indicators.yaml
+  confidence: medium
+  method: domestic tariff, USD-indexed
+  note: 'W6e: the measures buy or save DOMESTIC gas (CHP, boilers, households, industry), so the end-user tariff applies, not the import parity 190 $/1000 m3 (Nikolai-approved 29.09.2026 for the power model,
+    TG 2784; kept in entity kg-gas-import-parity). There is no separate CHP tariff. 2026 tariffs not found; USD level assumed stable (tariff is re-indexed monthly to the exchange rate).'
 - id: ind_methane_price
   kz_value: 150
   kz_unit: $/thousand m³
@@ -854,14 +858,16 @@
   kz_value: 88300
   kz_unit: ГВт·ч/год
   status: country
-  value: 1950
+  value: 1060
   unit: ГВт·ч/год
-  year: 2022
-  source: upper bound = CT electricity-generation 1.95 Mt CO2e / 1.0 tCO2/MWh (KZ coal EF)
-  url: https://api.climatetrace.org/v6/country/emissions?countries=KGZ&since=2022&to=2022&subsectors=electricity-generation
+  year: 2023
+  source: Bishkek CHP electricity 2023 = 1.8 TWh (24.kg 26.02.2024, 13% of 13.8 TWh national) x 0.59 = share of the 2.004 Mt solid-fuel CO2 attributed to power in marginal-fuel.yaml (proportional-to-separate-production
+    method); = power pool 1.06 Mt / coal EF 1.0 tCO2/MWh
+  url: https://24.kg/ekonomika/287564_zaproshlyiy_god_tets_bishkeka_vyirabotala_13protsentov_vsey_elektroenergii_vstrane/
   confidence: low
-  method: estimate from CT emissions
-  note: 'Upper bound: part of CHP fuel is heat.'
+  method: 'estimate: official generation x allocation share'
+  note: 'W6e: replaces the Climate TRACE upper bound 1950 GWh. Real gross output of the coal CHP is 1.8 TWh; 1060 GWh is its heat-allocated, coal-attributable part so that generation x EF equals the power
+    pool (a CHP emits less than 1 tCO2/MWh_e).'
 - id: ind_coal_fleet_emissions
   kz_value: 135.3
   kz_unit: Мт CO₂eq/год
@@ -873,7 +879,9 @@
   url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
   confidence: medium
   method: official inventory
-  note: 'Includes heat from CHP; replaces the Climate TRACE 1.95 Mt. Cross-check Climate TRACE 2022 (third-party): 1.95 Mt.'
+  note: 'W6e: the inventory 1.A.1 total 3.318 Mt is NOT all coal CHP: NID Table 3.6 (p.74) 1.A.1.a public electricity and heat 2.353 Mt + 1.A.1.b petroleum refining 0.965 Mt; key-category table (NID p.287):
+    1.A.1 solid fuels 2.004 Mt, liquid 1.043, gaseous 0.259. The coal CHP pool (power + heat) is the 2.004 Mt of solid fuels, split in marginal-fuel.yaml. Cross-check Climate TRACE 2022 (third-party): 1.95
+    Mt.'
 - id: ind_nuclear_gen
   kz_value: 47300000
   kz_unit: МВт·ч/год
@@ -889,16 +897,16 @@
 - id: ind_coal_heat_supply
   kz_value: 200000
   kz_unit: тыс. Гкал/год
-  status: unknown
-  value: null
-  unit: null
-  year: null
-  source: null
-  url: null
+  status: country
+  value: 1709
+  unit: тыс. Гкал/год
+  year: 2023
+  source: 'coal heat pool 0.94 Mt (marginal-fuel.yaml) / coal boiler EF 0.55 tCO2/Gcal; cross-check NSC heat balance: national heat production 3,195.2 thousand Gcal in 2024 (+9.2% vs 2023, i.e. 2,926 in
+    2023), all fuels'
+  url: /opt/energy-platform/entities/kg/official_documents.yaml
   confidence: low
-  method: null
-  note: KZ 200,000 kGcal (=200 M Gcal) is an expert estimate that looks inconsistent with KZ coal-heat CO2 (42 Mt placeholder). UZ total heat production 19.8 M Gcal Jan-Nov 2024 (trend.az, mostly gas);
-    no coal split. Recommend generator scales KZ value by coal-heat/KZ ratio or sets measure N/A.
+  method: 'estimate: pool / EF, bounded by NSC heat balance'
+  note: 'W6e: replaces the proxy (KZ 200 M Gcal x pool ratio = 6.5 M Gcal, 2.2x the whole national heat production of 2.9 M Gcal).'
 - id: ind_residential_heat
   kz_value: 500000
   kz_unit: тыс. Гкал/год

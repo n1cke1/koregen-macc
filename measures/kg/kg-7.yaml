@@ -55,10 +55,10 @@ inputs:
       kz_reliability: transferred from KZ, not verified for kg
   heat_total_kgcal:
     unit: тыс. Гкал/год
-    value: 3094.29
+    value: 2126.19
     provenance:
       source_type: expert_estimate
-      citation: "KZ 95000 тыс. Гкал/год × pool ratio 0.0325714 (ind_coal_heat_emissions: kg 1.368 / kz 42 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis) — KZ: Общий объём производства тепла (Расчёты in_7_1)"
+      citation: "KZ 95000 тыс. Гкал/год × pool ratio 0.022381 (ind_coal_heat_emissions: kg 0.94 / kz 42 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis) — KZ: Общий объём производства тепла (Расчёты in_7_1)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -106,28 +106,28 @@ sources:
   materials[0].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -25.22488584474886 × pool ratio 0.0325714 (ind_coal_heat_emissions: kg 1.368 / kz 42 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis); KZ prices and costs"
+      citation: "KZ -25.22488584474886 × pool ratio 0.022381 (ind_coal_heat_emissions: kg 0.94 / kz 42 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to kg; not verified for kg
   materials[1].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 2983.095 × pool ratio 0.0325714 (ind_coal_heat_emissions: kg 1.368 / kz 42 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis); KZ prices and costs"
+      citation: "KZ 2983.095 × pool ratio 0.022381 (ind_coal_heat_emissions: kg 0.94 / kz 42 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to kg; not verified for kg
   materials[2].cost_musd:
     provenance:
       source_type: expert_estimate
-      citation: "KZ -288.5625 (coal saved) × displaced-emissions ratio 0.0325714 × fuel cost ratio 1.99601 (kg heat fuel: coal 25 $/t, LHV 16.7 GJ/t, 20.4137 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.0325714 (ind_coal_heat_emissions: kg 1.368 / kz 42 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis)"
+      citation: "KZ -288.5625 (coal saved) × displaced-emissions ratio 0.022381 × fuel cost ratio 4.23154 (kg heat fuel: coal 53 $/t, LHV 16.7 GJ/t, 43.2771 $/tCO2; KZ coal 10.2273 $/tCO2); pool ratio 0.022381 (ind_coal_heat_emissions: kg 0.94 / kz 42 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ fuel saving repriced to the marginal heat fuel of kg; not verified for kg
   inputs.heat_total_kgcal:
     provenance:
       source_type: expert_estimate
-      citation: "KZ 95000 тыс. Гкал/год × pool ratio 0.0325714 (ind_coal_heat_emissions: kg 1.368 / kz 42 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis) — KZ: Общий объём производства тепла (Расчёты in_7_1)"
+      citation: "KZ 95000 тыс. Гкал/год × pool ratio 0.022381 (ind_coal_heat_emissions: kg 0.94 / kz 42 Мт CO₂eq/год) × KZ EF 0.55 / kg coal EF 0.55 (displaced-emissions basis) — KZ: Общий объём производства тепла (Расчёты in_7_1)"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -245,13 +245,13 @@ abatement:
     ru: замещённое тепло × EF_угольной_котельной
 materials:
   - side: new
-    cost_musd: -0.821611
+    cost_musd: -0.564557
     resource_ref: res_kz7_0
   - side: new
-    cost_musd: 97.1637
+    cost_musd: 66.7645
     resource_ref: res_kz7_1
   - side: new
-    cost_musd: -18.7603
+    cost_musd: -27.3286
     resource_ref: res_kz7_2
 mechanism: reduction
 potential:

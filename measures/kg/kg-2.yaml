@@ -30,10 +30,10 @@ inputs:
       geo_applicability: global
   cap_mw:
     unit: МВт
-    value: 72.0621
+    value: 39.1722
     provenance:
       source_type: expert_estimate
-      citation: "KZ 5000 МВт × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) — KZ: Замещаемая мощность"
+      citation: "KZ 5000 МВт × pool ratio 0.00783444 (ind_coal_fleet_emissions: kg 1.06 / kz 135.3 Мт CO₂eq/год) — KZ: Замещаемая мощность"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -67,10 +67,10 @@ inputs:
       geo_applicability: global
   capex_denominator:
     unit: кВт
-    value: 72062.1
+    value: 39172.2
     provenance:
       source_type: expert_estimate
-      citation: "KZ 5000000 кВт × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год) — KZ: "
+      citation: "KZ 5000000 кВт × pool ratio 0.00783444 (ind_coal_fleet_emissions: kg 1.06 / kz 135.3 Мт CO₂eq/год) — KZ: "
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to kg; not verified for kg
@@ -115,7 +115,7 @@ sources:
       mode: new
     provenance:
       source_type: expert_estimate
-      citation: "KZ -120 × pool ratio 0.0144124 (ind_coal_fleet_emissions: kg 1.95 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
+      citation: "KZ -120 × pool ratio 0.00783444 (ind_coal_fleet_emissions: kg 1.06 / kz 135.3 Мт CO₂eq/год); KZ prices and costs"
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ amount scaled to kg; not verified for kg
@@ -208,7 +208,7 @@ created_technologies:
   - unit: МВт
     capacity:
       ref: in:cap_mw
-    opex_musd: -1.72949
+    opex_musd: -0.940133
     technology_ref: tech_coal_to_gas
     capex_ud_factor: 1000
   - unit: МВт
