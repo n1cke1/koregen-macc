@@ -13,7 +13,7 @@ prod_process_heat:
 prod_mwh:
   id: prod_mwh
   name:
-    ru: Electricity
+    ru: Электроэнергия
     en: Electricity
   unit: MWh
   service_unit: MWh
@@ -24,7 +24,7 @@ prod_mwh:
 prod_heat:
   id: prod_heat
   name:
-    ru: District heat
+    ru: Тепловая энергия (централизованное теплоснабжение)
     en: District heat
   unit: тыс. Гкал
   service_unit: Гкал
