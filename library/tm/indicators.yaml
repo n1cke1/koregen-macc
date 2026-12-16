@@ -195,7 +195,7 @@
   unit: Мт CO₂eq/год
   provenance:
     source_type: literature
-    citation: "absent in tm — no coal power — method: n/a — CT electricity 20.8 Mt is all gas (see gas_power). — sources/country-data/tm.yaml#ind_coal_fleet_emissions"
+    citation: "absent in tm — no coal power — method: n/a — Gas power pool is in marginal-fuel.yaml (BTR1 Table 3, 18.281 Mt 2021, official; Climate TRACE 20.8 Mt is a cross-check). — sources/country-data/tm.yaml#ind_coal_fleet_emissions"
     confidence: high
     geo_applicability: kz_specific
 - id: ind_coal_heat_supply
@@ -888,21 +888,21 @@
   key: max_emissions
   owner_kind: subsector
   owner_ref: 1.A.1.gas_power
-  value: 20.8
+  value: 18.281
   unit: Мт CO₂eq/год
   provenance:
     source_type: official_stat
-    citation: "TM Climate TRACE electricity-generation 20.8 Mt, all gas (tm.yaml#ind_coal_fleet_emissions note); BTR1 does not split 1.A.1 — method: estimate from the inventory split (W6d) — file sources/country-data/marginal-fuel.yaml — sources/country-data/tm.yaml#ind_gas_power_emissions"
+    citation: "TM BTR1 (2025) Table 3 p.14, «Производство электроэнергии» 2021 = 18 281.00 Gg CO2eq (official inventory; replaces Climate TRACE 20.8 Mt, W6e critic-tm 2026-12-17); all gas (Mary CCGT + gas turbines + old gas steam units); the category also carries heat from CHP (generation 2021 about 23.7 TWh, IRENA) so Mt per TWh is above the grid EF — method: estimate from the inventory split (W6d) — file sources/country-data/marginal-fuel.yaml — sources/country-data/tm.yaml#ind_gas_power_emissions"
     confidence: low
     geo_applicability: kz_specific
 - id: ind_gas_generation
   key: max_generation
   owner_kind: subsector
   owner_ref: 1.A.1.gas_power
-  value: 46222.2
+  value: 40624.4
   unit: ГВт·ч/год
   provenance:
     source_type: official_stat
-    citation: "gas power pool 20.8 Mt / gas EF 0.45 tCO2/MWh; TM Climate TRACE electricity-generation 20.8 Mt, all gas (tm.yaml#ind_coal_fleet_emissions note); BTR1 does not split 1.A.1 — method: estimate from the inventory split (W6d) — file sources/country-data/marginal-fuel.yaml — sources/country-data/tm.yaml#ind_gas_generation"
+    citation: "gas power pool 18.281 Mt / gas EF 0.45 tCO2/MWh; TM BTR1 (2025) Table 3 p.14, «Производство электроэнергии» 2021 = 18 281.00 Gg CO2eq (official inventory; replaces Climate TRACE 20.8 Mt, W6e critic-tm 2026-12-17); all gas (Mary CCGT + gas turbines + old gas steam units); the category also carries heat from CHP (generation 2021 about 23.7 TWh, IRENA) so Mt per TWh is above the grid EF — method: estimate from the inventory split (W6d) — file sources/country-data/marginal-fuel.yaml — sources/country-data/tm.yaml#ind_gas_generation"
     confidence: low
     geo_applicability: kz_specific

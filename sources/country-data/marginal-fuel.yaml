@@ -67,8 +67,8 @@ tj:
 tm:
   power:
     fuel: gas
-    pool_mt: 20.8
-    source: TM Climate TRACE electricity-generation 20.8 Mt, all gas (tm.yaml#ind_coal_fleet_emissions note); BTR1 does not split 1.A.1
+    pool_mt: 18.281
+    source: TM BTR1 (2025) Table 3 p.14, «Производство электроэнергии» 2021 = 18 281.00 Gg CO2eq (official inventory; replaces Climate TRACE 20.8 Mt, W6e critic-tm 2026-12-17); all gas (Mary CCGT + gas turbines + old gas steam units); the category also carries heat from CHP (generation 2021 about 23.7 TWh, IRENA) so Mt per TWh is above the grid EF
     confidence: low
   heat:
     fuel: gas

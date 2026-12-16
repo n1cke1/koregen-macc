@@ -874,7 +874,7 @@
   url: null
   confidence: high
   method: n/a
-  note: CT electricity 20.8 Mt is all gas (see gas_power).
+  note: "Gas power pool is in marginal-fuel.yaml (BTR1 Table 3, 18.281 Mt 2021, official; Climate TRACE 20.8 Mt is a cross-check)."
 - id: ind_nuclear_gen
   kz_value: 47300000
   kz_unit: МВт·ч/год
