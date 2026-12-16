@@ -16,6 +16,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const library = loadLibrary(ROOT, 'kz');
 const kz3 = loadMeasureFiles(ROOT, 'kz').find((f) => f.measure.id === 'kz-3')!.measure;
 const resolveKz3 = makeResolver(kz3, library);
+// kz-3 cites kgn:kz#grid_ef_avg since W4a2; the swap tests need a measure still on res:coal#ef.
+const kz5 = loadMeasureFiles(ROOT, 'kz').find((f) => f.measure.id === 'kz-5')!.measure;
+const gridRow = () => library.platform!.rows.find((r) => r.key === 'grid_ef_avg')!;
 const swap = (m: Measure, ref: string) => JSON.parse(JSON.stringify(m).replaceAll('"res:coal#ef"', JSON.stringify(ref))) as Measure;
 
 test('kgn:kz#grid_ef_avg resolves to the synced platform value', () => {
@@ -41,7 +44,7 @@ test('malformed kgn ref and a library without the section fail', () => {
 
 test("resolve_ref('kgn:kz#grid_ef_avg') returns value + unit + source", () => {
   const d = resolveRefDetail('kgn:kz#grid_ef_avg', library);
-  const row = library.platform!.rows[0];
+  const row = gridRow();
   assert.equal(d.value, row.value);
   assert.equal(d.unit, 'tCO₂/MWh');
   assert.ok(d.unit! in library.units, 'unit is in the vocabulary');
@@ -55,18 +58,19 @@ test("resolve_ref('kgn:kz#grid_ef_avg') returns value + unit + source", () => {
 });
 
 test('a measure citing kgn: computes through it', () => {
-  const swapped = swap(kz3, 'kgn:kz#grid_ef_avg');
-  const ef = resolveKz3('res:coal#ef');
-  const a = compute(kz3, library).abatementKt;
+  const swapped = swap(kz5, 'kgn:kz#grid_ef_avg');
+  assert.ok(JSON.stringify(swapped).includes('kgn:kz#grid_ef_avg'), 'kz-5 cites res:coal#ef');
+  const ef = makeResolver(kz5, library)('res:coal#ef');
+  const a = compute(kz5, library).abatementKt;
   const b = compute(swapped, library).abatementKt;
-  assert.ok(Math.abs(b / a - library.platform!.rows[0].value / ef) < 1e-9);
+  assert.ok(Math.abs(b / a - gridRow().value / ef) < 1e-9);
 });
 
 test('npm run validate -- --file rejects a measure with a wrong-country kgn ref', () => {
   const dir = mkdtempSync(join(tmpdir(), 'macc-kgn-test-'));
   try {
     const file = join(dir, 'kz-3.yaml');
-    writeFileSync(file, readFileSync(join(ROOT, 'measures/kz/kz-3.yaml'), 'utf8').replaceAll('res:coal#ef', 'kgn:uz#grid_ef_avg'));
+    writeFileSync(file, readFileSync(join(ROOT, 'measures/kz/kz-3.yaml'), 'utf8').replaceAll('kgn:kz#grid_ef_avg', 'kgn:uz#grid_ef_avg'));
     const r = spawnSync(process.execPath, ['--import', 'tsx', join(ROOT, 'scripts/validate.ts'), '--file', file], { cwd: ROOT, encoding: 'utf8' });
     assert.equal(r.status, 1);
     assert.match(r.stdout, /country 'uz' is not the measure's country 'kz'/);
