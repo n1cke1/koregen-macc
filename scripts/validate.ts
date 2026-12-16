@@ -20,6 +20,11 @@
 // `see_also` links (W4c) must be public pages of Koregen `main` (scripts/see-also-routes.ts; Koregen
 // checkout from KOREGEN_DIR, default /opt/energy-platform). Without a checkout the route check is
 // skipped with a note — the schema still checks the link format.
+//
+// Hygiene (W3d, validator/hygiene.ts): every unit string (`unit`, `capex_ud_unit`, `service_unit`) in
+// the library and in every measure resolves in the unit vocabulary (code seed + library/global/units.yaml),
+// and every `name.ru` / `label.ru` is Russian text. A library finding fails the run; a measure finding
+// is an error of that measure (blocking for a published measure, for a draft under --strict).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +34,7 @@ import { ingest } from '../validator/ingest';
 import { compute } from '../validator/compute';
 import { validate } from '../validator/validate';
 import type { Library, Measure } from '../validator/schema';
+import { nonRussianNames, overlayUnitIssues, unitVocabulary, unknownUnits } from '../validator/hygiene';
 import { checkSeeAlso, KOREGEN_REF, loadKoregenRoutes } from './see-also-routes';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -103,6 +109,18 @@ function checkPlatform(cc: string, library: Library): string[] {
   return errs;
 }
 
+/** Units and Russian names across the library sections (the units overlay is checked as units, not walked). */
+function checkLibraryHygiene(library: Library): string[] {
+  const units = library.units as unknown as Record<string, { dim?: Record<string, number>; scale?: number }>;
+  const vocab = unitVocabulary(library.units);
+  const errs = [...overlayUnitIssues(units as never)];
+  for (const [key, section] of Object.entries(library)) {
+    if (key === 'units') continue;
+    errs.push(...unknownUnits(section, vocab, key), ...nonRussianNames(section, key));
+  }
+  return errs;
+}
+
 function countries(): string[] {
   const only = arg('country');
   if (only) return [only];
@@ -128,6 +146,8 @@ for (const cc of single ? [arg('country') ?? 'kz'] : countries()) {
   }
   const peers = loadMeasureFiles(ROOT, cc).map((f) => f.measure).filter((m) => m.scope === 'published');
   const rows = files.map((f) => check(f, library, peers.filter((p) => p.id !== f.measure.id)));
+  const vocab = unitVocabulary(library.units);
+  for (const [i, f] of files.entries()) rows[i].errors.push(...unknownUnits(f.measure, vocab, f.measure.id), ...nonRussianNames(f.measure, f.measure.id));
   if (routes) for (const [i, f] of files.entries()) rows[i].errors.push(...checkSeeAlso(f.measure, routes));
   const links = files.reduce((s, f) => s + (f.measure.see_also?.length ?? 0), 0);
   console.log(`\n${cc}: ${rows.length} measure file(s)`);
@@ -135,6 +155,10 @@ for (const cc of single ? [arg('country') ?? 'kz'] : countries()) {
   console.log(`  ${platformErrors.length ? '✗' : '✓'} platform  ${library.platform?.rows?.length ?? 0} row(s) — library/${cc}/platform.yaml`);
   for (const e of platformErrors) console.log(`      error: ${e}`);
   failed += platformErrors.length ? 1 : 0;
+  const hygieneErrors = checkLibraryHygiene(library);
+  console.log(`  ${hygieneErrors.length ? '✗' : '✓'} hygiene   library units resolve, ru names are Russian${hygieneErrors.length ? ` — ${hygieneErrors.length} finding(s)` : ''}`);
+  for (const e of hygieneErrors) console.log(`      error: ${e}`);
+  failed += hygieneErrors.length ? 1 : 0;
   const blocking = (r: Row) => r.errors.length > 0 && (strict || r.scope === 'published');
   for (const r of rows) {
     const mark = !r.errors.length ? '✓' : blocking(r) ? '✗' : '!';
