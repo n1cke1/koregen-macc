@@ -16,6 +16,10 @@
 // indicator waits for promotion, `KOREGEN_ALLOW_REF=<branch>` also accepts rows synced with
 // `sync-platform --ref <branch>` — a local staging state only: CI never sets it, so such a tree
 // cannot pass the GitHub check until it is resynced from main.
+//
+// `see_also` links (W4c) must be public pages of Koregen `main` (scripts/see-also-routes.ts; Koregen
+// checkout from KOREGEN_DIR, default /opt/energy-platform). Without a checkout the route check is
+// skipped with a note — the schema still checks the link format.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +29,7 @@ import { ingest } from '../validator/ingest';
 import { compute } from '../validator/compute';
 import { validate } from '../validator/validate';
 import type { Library, Measure } from '../validator/schema';
+import { checkSeeAlso, KOREGEN_REF, loadKoregenRoutes } from './see-also-routes';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name: string) => {
@@ -104,6 +109,10 @@ function countries(): string[] {
   return readdirSync(join(ROOT, 'measures'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
 }
 
+const routes = loadKoregenRoutes();
+console.log(routes
+  ? `see_also routes: checked against Koregen ${KOREGEN_REF}@${routes.commit.slice(0, 12)} (${routes.dir})`
+  : 'see_also routes: SKIPPED — no Koregen checkout (set KOREGEN_DIR); format checked by the schema only');
 const single = arg('file');
 const strict = Boolean(single) || process.argv.includes('--strict');
 let failed = 0;
@@ -119,6 +128,8 @@ for (const cc of single ? [arg('country') ?? 'kz'] : countries()) {
   }
   const peers = loadMeasureFiles(ROOT, cc).map((f) => f.measure).filter((m) => m.scope === 'published');
   const rows = files.map((f) => check(f, library, peers.filter((p) => p.id !== f.measure.id)));
+  if (routes) for (const [i, f] of files.entries()) rows[i].errors.push(...checkSeeAlso(f.measure, routes));
+  const links = files.reduce((s, f) => s + (f.measure.see_also?.length ?? 0), 0);
   console.log(`\n${cc}: ${rows.length} measure file(s)`);
   const platformErrors = checkPlatform(cc, library);
   console.log(`  ${platformErrors.length ? '✗' : '✓'} platform  ${library.platform?.rows?.length ?? 0} row(s) — library/${cc}/platform.yaml`);
@@ -138,7 +149,7 @@ for (const cc of single ? [arg('country') ?? 'kz'] : countries()) {
   draftsFailing += draftBad.length;
   console.log(`  — ${rows.length} files · ${pub.length} published · ${rows.length - pub.length} draft · ` +
     `${rows.length - bad.length - draftBad.length} pass · ${bad.length} failing · ${draftBad.length} draft(s) not ingestible · ` +
-    `${rows.reduce((s, r) => s + r.todo, 0)} citation(s) todo · library sections ${Object.keys(library).length}`);
+    `${rows.reduce((s, r) => s + r.todo, 0)} citation(s) todo · ${links} see_also link(s)${routes ? '' : ' (routes unchecked)'} · library sections ${Object.keys(library).length}`);
 }
 if (draftsFailing) console.log(`\n${draftsFailing} draft(s) do not pass the validator yet (marked !); --strict fails on them.`);
 console.log(failed ? `\nFAIL (${failed})` : '\nPASS');
