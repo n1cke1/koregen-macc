@@ -86,7 +86,7 @@ res_kz26_1:
 res_kz28_0:
   id: res_kz28_0
   name:
-    ru: Net operating change (handling − rail tariff savings)
+    ru: Чистое изменение операционных затрат (перевалка − экономия на ж/д тарифе)
     en: Net operating change (handling − rail tariff savings)
   unit: mUSD/yr
   ef: 0

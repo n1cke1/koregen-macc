@@ -155,6 +155,10 @@ $/thousand m³:
     currency: 1
     volume: -1
   scale: 0.001
+mUSD:
+  dim:
+    currency: 1
+  scale: 1000000
 mUSD/yr:
   dim:
     currency: 1

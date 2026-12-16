@@ -32,7 +32,7 @@ prod_heat:
 prod_tkm:
   id: prod_tkm
   name:
-    ru: Freight turnover (tonne-km)
+    ru: Грузооборот (т·км)
     en: Freight turnover (tonne-km)
   unit: млрд ткм
   service_unit: ткм

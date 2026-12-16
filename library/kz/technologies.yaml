@@ -315,14 +315,14 @@ obj_kz26_0:
 obj_kz28_0:
   id: obj_kz28_0
   name:
-    ru: Intermodal terminals & rolling stock
+    ru: Интермодальные терминалы и подвижной состав
     en: Intermodal terminals & rolling stock
   kind: infrastructure
   description:
-    ru: Intermodal terminals and rail rolling stock receiving freight shifted off the roads.
+    ru: Интермодальные терминалы и ж/д подвижной состав, принимающие груз, переведённый с автодорог.
     en: Intermodal terminals and rail rolling stock receiving freight shifted off the roads.
   rules:
-    ru: "Modal-shift infrastructure: CAPEX is stated as a lump sum per shifted volume."
+    ru: "Инфраструктура модального сдвига: CAPEX задан единой суммой на переводимый объём."
     en: "Modal-shift infrastructure: CAPEX is stated as a lump sum per shifted volume."
   lifetimeYrs: 25
   indicators: []
