@@ -203,26 +203,26 @@
   key: max_heat
   owner_kind: subsector
   owner_ref: 1.A.1.coal_heat
-  value: 2909.52
+  value: 411
   unit: тыс. Гкал/год
   provenance:
-    source_type: expert_estimate
-    citation: "unknown for tj: KZ 200000 тыс. Гкал/год × pool ratio 0.0145476 (ind_coal_heat_emissions: tj 0.611 / kz 42 Мт CO₂eq/год) — KZ 200,000 kGcal (=200 M Gcal) is an expert estimate that looks inconsistent with KZ coal-heat CO2 (42 Mt placeholder). UZ total heat production 19.8 M Gcal Jan-Nov 2024 (trend.az, mostly gas); no coal split. Recommend generator scales KZ value by coal-heat/KZ ratio or sets measure N/A."
+    source_type: literature
+    citation: "Dushanbe-2 CHP heat output 2020: 411 000 Gcal (with 1.4 TWh electricity); Asia-Plus, 2021-01-19. Dushanbe-1 and Yavan burn gas/mazut, not coal — year 2020 — method: single plant output (the only coal CHP of the country); critic-tj W6e, 2026-12-17 — Only the coal CHP heat; coal boilers outside the CHP are not counted (no data). Replaces the scaled KZ proxy (2910 kGcal), which was 7x the plant output. — sources/country-data/tj.yaml#ind_coal_heat_supply"
+    url: https://asiaplus.news/?p=304265
     confidence: low
-    geo_applicability: other_country
-    kz_reliability: scaled from KZ by the subsector pool ratio; not verified for tj
+    geo_applicability: kz_specific
 - id: ind_whr_capacity
   key: max_capacity
   owner_kind: subsector
   owner_ref: 1.A.2.industry_energy
-  value: 238.833
+  value: 19
   unit: МВт
   provenance:
-    source_type: expert_estimate
-    citation: "unknown for tj: KZ 5000 МВт × pool ratio 0.0477667 (ind_industry_energy_emissions: tj 1.433 / kz 30 Мт CO₂eq/год) — KZ value is an expert estimate; no country source. Suggested scaling: KZ x (country 1.A.2 emissions / KZ 1.A.2 emissions) = 0.06."
+    source_type: literature
+    citation: "Cement waste-heat power: cement output 4.45 Mt (2023, Min. of Industry via CemNet/Asia-Plus) x ~30 kWh/t clinker-line WHR yield / 7000 h = ~19 MW; other industry (TALCO aluminium, coal kilns) not counted — year 2023 — method: engineering estimate; critic-tj W6e, 2026-12-17 — Replaces the scaled KZ proxy (239 MW), which would be ~4% of national generation. 30 kWh/t is a typical dry-process WHR yield (assumption, not a TJ measurement). — sources/country-data/tj.yaml#ind_whr_capacity"
+    url: https://cemnet.com/News/story/178618/tajikistan-sees-2-drop-in-cement-production.html
     confidence: low
-    geo_applicability: other_country
-    kz_reliability: scaled from KZ by the subsector pool ratio; not verified for tj
+    geo_applicability: kz_specific
 - id: ind_road_emissions
   key: max_emissions
   owner_kind: subsector
