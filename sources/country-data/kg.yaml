@@ -872,16 +872,15 @@
   kz_value: 135.3
   kz_unit: Мт CO₂eq/год
   status: country
-  value: 3.318
+  value: 2.0
   unit: Мт CO₂eq/год
   year: 2023
-  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 1.A.1 energy industries (all fuels; Bishkek coal CHP dominant); Table 3.2, p.64
+  source: 'Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); 1.A.1 energy industries, solid-fuel CO2 (coal CHP, power + heat): 2,003.8 kt (rounded to 2.00 Mt), key-category table p.287'
   url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
   confidence: medium
   method: official inventory
-  note: 'W6e: the inventory 1.A.1 total 3.318 Mt is NOT all coal CHP: NID Table 3.6 (p.74) 1.A.1.a public electricity and heat 2.353 Mt + 1.A.1.b petroleum refining 0.965 Mt; key-category table (NID p.287):
-    1.A.1 solid fuels 2.004 Mt, liquid 1.043, gaseous 0.259. The coal CHP pool (power + heat) is the 2.004 Mt of solid fuels, split in marginal-fuel.yaml. Cross-check Climate TRACE 2022 (third-party): 1.95
-    Mt.'
+  note: 'W6e: the 1.A.1 total 3.318 Mt (Table 3.6, p.74) also holds petroleum refining 0.965 Mt (1.A.1.b) and liquid/gas fuels (key-category table: liquid 1.043, gaseous 0.259 Mt); the coal CHP pool is
+    the solid-fuel line, 2.004 Mt. Replaced by the W6d split in marginal-fuel.yaml (power 1.06 + heat 0.94 = 2.004). Cross-check Climate TRACE 2022 (third-party): 1.95 Mt electricity generation only.'
 - id: ind_nuclear_gen
   kz_value: 47300000
   kz_unit: МВт·ч/год
