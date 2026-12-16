@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/validate.ts @ cb71c7736b9d by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/validate.ts @ cad40bc7fb88 by scripts/copy-validator.ts — edit there, not here.
 // §7 — `validate()`: the guardrails that gate automatic promotion, plus the §4
 // per-panel completeness the authoring UI and MCP `validate` tool surface.
 //

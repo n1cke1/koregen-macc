@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/dimensions.ts @ cb71c7736b9d by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/dimensions.ts @ cad40bc7fb88 by scripts/copy-validator.ts — edit there, not here.
 // Dimensional vocabulary for the bridge registry (docs/design/dimension-bridges.md, slice 1).
 //
 // A library unit string → a `Dimension` (exponent vector over base dimensions) + a `scale`

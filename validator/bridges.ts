@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/bridges.ts @ cb71c7736b9d by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/bridges.ts @ cad40bc7fb88 by scripts/copy-validator.ts — edit there, not here.
 // L3 slice 4 — the bridge registry + composition.
 //
 // A bridge is a typed unit conversion: a `from` quantity (dimension + optional resource
