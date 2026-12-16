@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/ingest.ts @ de7137e2697f by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/ingest.ts @ 90fe989b26de by scripts/copy-validator.ts — edit there, not here.
 // R1 — the single ingest gate for measure writes (reused by stdio + Edge).
 //
 // A measure is a versioned document, not a patch. Every write is a FULL-DOCUMENT
@@ -162,6 +162,38 @@ export function findShouldRef(m: Measure, library: Library): ShouldRefEntry[] {
   return out;
 }
 
+// ── W6a — country dimension ──────────────────────────────────────────────────
+
+/** Every string in the document (refs live in `{ref}` objects and formula ASTs alike). */
+function collectStrings(v: unknown, out: string[] = []): string[] {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) for (const x of v) collectStrings(x, out);
+  else if (v && typeof v === 'object') for (const x of Object.values(v)) collectStrings(x, out);
+  return out;
+}
+
+/** A measure is country-scoped: its id carries the country prefix (`kz-*` ↔ `kz`), every
+ *  `kgn:<cc>#<key>` it cites names its own country, and it is checked against the library of
+ *  its own country (library/global + library/<country>; `library.platform.country`). Whether a
+ *  `derived_from` target exists is a tree-wide question: the data repo's validate script
+ *  answers it, not this per-document gate. */
+export function countryIssues(m: Measure, library?: Library): string[] {
+  const cc = (m as { country?: unknown })?.country;
+  if (typeof cc !== 'string' || !/^[a-z]{2}$/.test(cc)) return []; // the schema reports it
+  const errors: string[] = [];
+  if (typeof m.id === 'string' && !m.id.startsWith(`${cc}-`)) {
+    errors.push(`id '${m.id}' does not start with '${cc}-': the id prefix must be the measure's country '${cc}'`);
+  }
+  for (const s of new Set(collectStrings(m))) {
+    const k = s.match(/^kgn:([a-z]{2})#/);
+    if (k && k[1] !== cc) errors.push(`ref '${s}' cites country '${k[1]}', not the measure's country '${cc}'`);
+  }
+  const libCc = library?.platform?.country;
+  if (libCc && libCc !== cc) errors.push(`measure of country '${cc}' is checked against the library of '${libCc}': use library/global + library/${cc}`);
+  if (typeof m.derived_from === 'string' && m.derived_from === m.id) errors.push(`derived_from names the measure itself ('${m.id}')`);
+  return errors;
+}
+
 // ── the gate ────────────────────────────────────────────────────────────────
 
 /**
@@ -193,6 +225,8 @@ export function ingest(
       }
     });
   }
+
+  errors.push(...countryIssues(input as Measure, library));
 
   const { doc, dropped } = dropOrphanSources(input as Measure);
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/dimension-check.ts @ de7137e2697f by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/dimension-check.ts @ 90fe989b26de by scripts/copy-validator.ts — edit there, not here.
 // L3 slice 2+3 — dimensional + carrier check of a measure's abatement formula.
 //
 // Slice 2 (algebra): fold the abatement AST bottom-up over the slice-1 vocabulary

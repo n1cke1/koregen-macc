@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/schema.ts @ de7137e2697f by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/schema.ts @ 90fe989b26de by scripts/copy-validator.ts — edit there, not here.
 // The measure-authoring data contract — the *input* side of the model.
 //
 // `data/schema.ts` defines the *output* (`MaccPoint`, one rendered bar). This file
@@ -290,7 +290,12 @@ export interface SeeAlsoLink {
 
 /** §2 — the measure. One JSON Schema (`measure.schema.json`) mirrors this type. */
 export interface Measure {
-  id: string;
+  id: string; // '<country>-<n>', e.g. 'kz-2'
+  /** W6a — ISO-2 country, lower case. The id starts with `<country>-` and the measure's refs
+   *  resolve in library/global + library/<country> only (ingest `countryIssues`). */
+  country: string;
+  /** W6a — lineage of a clone: the id of the measure it was derived from (any country). */
+  derived_from?: string;
   schema_version: number; // MEASURE_SCHEMA_VERSION at write time
   name: Localized;
   sector_ref: SectorCode; // primary sector (curve color / filter)
