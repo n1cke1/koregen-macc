@@ -164,6 +164,7 @@ computed:
         - ref: heat_kgcal
         - ref: ef_boiler
   hp_thermal_mw:
+    # W6g: capacity from the heat replaced (heat_kgcal, thousand Gcal/yr), not abatement_kt (the old formula treated kt CO2 as thousand Gcal).
     label:
       en: HP thermal capacity
       ru: Тепловая мощность ТН
@@ -174,7 +175,7 @@ computed:
           args:
             - op: mul
               args:
-                - ref: abatement_kt
+                - ref: heat_kgcal
                 - 1000
                 - 1.163
             - op: mul
