@@ -30,30 +30,42 @@ const KOREGEN = resolve(arg('koregen-dir', '/opt/energy-platform'));
 const CHECK = process.argv.includes('--check');
 
 /** What to read for each key. `json_path`: dot-separated keys; `name[field=value]` picks the
- *  array element whose `field` equals `value`. Add a row here, then run the script. */
+ *  array element whose `field` equals `value`. */
 interface Mapping { key: string; path: string; json_path: string; unit: string; label: { ru: string; en: string }; status_date_path?: string; year_path?: string }
-const MAPPING: Record<string, Mapping[]> = {
-  kz: [
-    {
-      key: 'grid_ef_avg',
-      path: 'site/lib/grid_ef.json',
-      json_path: 'countries[cc=kz].koregen_avg',
-      unit: 'tCO₂/MWh',
-      label: { ru: 'Средний коэффициент выбросов энергосистемы Казахстана (Koregen)', en: 'Kazakhstan grid average emission factor (Koregen)' },
-      status_date_path: 'meta.status_date',
-    },
-    {
-      // W4b — the one home of the discount rate (assumption; sensitivity and the R8 WACC
-      // replacement are in the file's meta). Engine NPV/discounted CO₂ and kz-13 read this row.
-      key: 'discount_rate',
-      path: 'site/lib/discount_rate.json',
-      json_path: 'countries[cc=kz].discount_rate',
-      unit: 'fraction',
-      label: { ru: 'Ставка дисконтирования, Казахстан (допущение Koregen)', en: 'Discount rate, Kazakhstan (Koregen assumption)' },
-      status_date_path: 'meta.status_date',
-    },
-  ],
+
+/** Country names for the row labels (ru nominative, ru genitive, en). A new country in a Koregen
+ *  file needs a line here before it can be synced. */
+const NAMES: Record<string, { ru: string; ruGen: string; en: string }> = {
+  kz: { ru: 'Казахстан', ruGen: 'Казахстана', en: 'Kazakhstan' },
+  uz: { ru: 'Узбекистан', ruGen: 'Узбекистана', en: 'Uzbekistan' },
+  kg: { ru: 'Кыргызстан', ruGen: 'Кыргызстана', en: 'Kyrgyzstan' },
+  tj: { ru: 'Таджикистан', ruGen: 'Таджикистана', en: 'Tajikistan' },
+  tm: { ru: 'Туркменистан', ruGen: 'Туркменистана', en: 'Turkmenistan' },
 };
+
+/** One platform key, read for every country of a Koregen file: `countries[cc=<cc>].<field>`
+ *  (W6a — any country present, not only kz). Add a template here, then run the script. */
+interface Template { key: string; path: string; field: string; unit: string; label: (n: { ru: string; ruGen: string; en: string }) => { ru: string; en: string }; status_date_path?: string }
+const TEMPLATES: Template[] = [
+  {
+    key: 'grid_ef_avg',
+    path: 'site/lib/grid_ef.json',
+    field: 'koregen_avg',
+    unit: 'tCO₂/MWh',
+    label: (n) => ({ ru: `Средний коэффициент выбросов энергосистемы ${n.ruGen} (Koregen)`, en: `${n.en} grid average emission factor (Koregen)` }),
+    status_date_path: 'meta.status_date',
+  },
+  {
+    // W4b — the one home of the discount rate (assumption; sensitivity and the R8 WACC
+    // replacement are in the file's meta). Engine NPV/discounted CO₂ and kz-13 read this row.
+    key: 'discount_rate',
+    path: 'site/lib/discount_rate.json',
+    field: 'discount_rate',
+    unit: 'fraction',
+    label: (n) => ({ ru: `Ставка дисконтирования, ${n.ru} (допущение Koregen)`, en: `Discount rate, ${n.en} (Koregen assumption)` }),
+    status_date_path: 'meta.status_date',
+  },
+];
 
 const fail = (msg: string): never => { console.error(`sync-platform: ${msg}`); process.exit(1); };
 const git = (args: string[]) => execFileSync('git', ['-C', KOREGEN, ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -94,8 +106,26 @@ const readMain = (path: string) => {
   return f;
 };
 
+/** Every country of every template file with a number in that field → its rows, in template order. */
+const MAPPING: Record<string, Mapping[]> = {};
+for (const t of TEMPLATES) {
+  const list = (readMain(t.path).json as { countries?: Array<Record<string, unknown>> }).countries;
+  if (!Array.isArray(list)) fail(`${REF}:${t.path}: no 'countries' array`);
+  for (const c of list!) {
+    const cc = String(c?.cc ?? '');
+    if (!/^[a-z]{2}$/.test(cc) || typeof c[t.field] !== 'number') continue;
+    const name = NAMES[cc] ?? fail(`${REF}:${t.path}: country '${cc}' has no name in NAMES — add one`);
+    (MAPPING[cc] ??= []).push({ key: t.key, path: t.path, json_path: `countries[cc=${cc}].${t.field}`, unit: t.unit, label: t.label(name), status_date_path: t.status_date_path });
+  }
+}
+
 let changed = 0;
-for (const [cc, rows] of Object.entries(MAPPING)) {
+for (const [cc, rows] of Object.entries(MAPPING).sort(([a], [b]) => a.localeCompare(b))) {
+  // Only countries this repo has a library for (W6a): Koregen knows more countries than the curve.
+  if (!existsSync(join(ROOT, 'library', cc))) {
+    console.log(`  · ${cc}: ${rows.map((r) => r.key).join(', ')} in Koregen — no library/${cc}/, not written`);
+    continue;
+  }
   const keys = new Set<string>();
   const out: PlatformSection = { country: cc, rows: [] };
   for (const m of rows) {
