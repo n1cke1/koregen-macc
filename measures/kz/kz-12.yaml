@@ -6,6 +6,12 @@ name:
   ru: Газификация ЖКХ (переходная мера)
 scope: published
 horizon_year: 2035
+see_also:
+  - site: koregen
+    path: /briefs/gas-ca
+    label:
+      ru: Газ Центральной Азии
+      en: Central Asian gas
 inputs:
   share:
     unit: доля

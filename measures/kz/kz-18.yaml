@@ -6,6 +6,12 @@ name:
   ru: Снижение клинкерного фактора в цементном производстве
 scope: published
 horizon_year: 2035
+see_also:
+  - site: koregen
+    path: /briefs/cbam
+    label:
+      ru: CBAM и Центральная Азия
+      en: CBAM and Central Asia
 inputs:
   share:
     unit: доля

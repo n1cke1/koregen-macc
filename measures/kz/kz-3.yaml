@@ -6,6 +6,12 @@ name:
   ru: "ВИЭ: солнечные и ветровые станции"
 scope: published
 horizon_year: 2035
+see_also:
+  - site: koregen
+    path: /briefs/ca-capacity
+    label:
+      ru: Развитие энергомощностей в Центральной Азии
+      en: Power capacity development in Central Asia
 inputs:
   cf:
     unit: доля
