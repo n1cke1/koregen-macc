@@ -7,7 +7,7 @@
   "scripts": {
     "validate": "tsx scripts/validate.ts",
     "copy-validator": "tsx scripts/copy-validator.ts",
-    "test": "tsx --test scripts/issue-validate.test.ts scripts/kgn.test.ts scripts/see-also.test.ts",
+    "test": "tsx --test scripts/issue-validate.test.ts scripts/kgn.test.ts scripts/see-also.test.ts scripts/hygiene.test.ts",
     "test:issue": "tsx --test scripts/issue-validate.test.ts",
     "issue-link": "tsx scripts/issue-link.ts",
     "sync-platform": "tsx scripts/sync-platform.ts"
