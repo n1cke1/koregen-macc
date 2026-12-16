@@ -1,6 +1,7 @@
 # kz-5 — Nuclear power (replacing baseload coal)
 # scope: published · licence: CC BY 4.0 (see LICENSE)
 id: kz-5
+country: kz
 name:
   en: Nuclear power (replacing baseload coal)
   ru: Атомная энергетика (замещение базовой угольной нагрузки)

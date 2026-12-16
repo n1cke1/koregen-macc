@@ -1,6 +1,7 @@
 # kz-4 — Renewables + gas peaker + boiler replacing CHP (retiring old coal CHP)
 # scope: published · licence: CC BY 4.0 (see LICENSE)
 id: kz-4
+country: kz
 name:
   en: Renewables + gas peaker + boiler replacing CHP (retiring old coal CHP)
   ru: ВИЭ + газовый пикер + котельная на месте ТЭЦ (закрытие старых угольных ТЭЦ)

@@ -1,6 +1,7 @@
 # kz-8 — Renewables + gas peaker + boiler (alternative to new CHP)
 # scope: published · licence: CC BY 4.0 (see LICENSE)
 id: kz-8
+country: kz
 name:
   en: Renewables + gas peaker + boiler (alternative to new CHP)
   ru: ВИЭ + газовый пикер + котельная (альтернатива новым ТЭЦ)

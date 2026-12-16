@@ -1,6 +1,7 @@
 # kz-2 — Conversion of coal CHP and boilers to natural gas
 # scope: draft · licence: CC BY 4.0 (see LICENSE)
 id: kz-2
+country: kz
 name:
   en: Conversion of coal CHP and boilers to natural gas
   ru: Перевод угольных ТЭЦ и котельных на природный газ

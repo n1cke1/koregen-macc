@@ -1,6 +1,7 @@
 # kz-14 — LDAR: methane leak detection and repair (oil & gas)
 # scope: published · licence: CC BY 4.0 (see LICENSE)
 id: kz-14
+country: kz
 name:
   en: "LDAR: methane leak detection and repair (oil & gas)"
   ru: "LDAR: обнаружение и устранение утечек метана (нефтегаз)"

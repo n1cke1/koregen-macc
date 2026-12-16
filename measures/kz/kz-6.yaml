@@ -1,6 +1,7 @@
 # kz-6 — Heat pumps for district heating
 # scope: published · licence: CC BY 4.0 (see LICENSE)
 id: kz-6
+country: kz
 name:
   en: Heat pumps for district heating
   ru: Тепловые насосы для централизованного теплоснабжения

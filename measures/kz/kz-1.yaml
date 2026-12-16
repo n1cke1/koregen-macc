@@ -1,6 +1,7 @@
 # kz-1 — Coal CHP efficiency improvement (turbine & boiler retrofit)
 # scope: published · licence: CC BY 4.0 (see LICENSE)
 id: kz-1
+country: kz
 name:
   en: Coal CHP efficiency improvement (turbine & boiler retrofit)
   ru: Повышение КПД угольных ТЭЦ (модернизация турбин и котлов)
