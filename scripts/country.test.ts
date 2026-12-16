@@ -35,11 +35,11 @@ const editMeasure = (dir: string, id: string, f: (m: Record<string, unknown>) =>
   f(m);
   writeFileSync(path, stringify(m));
 };
-/** A minimal second-country stratum with one resource row, `uz_gas`. */
-const addUzStratum = (dir: string) => {
-  mkdirSync(join(dir, 'library/uz'));
-  writeFileSync(join(dir, 'library/uz/resources.yaml'), stringify({
-    uz_gas: { id: 'uz_gas', name: { ru: 'Природный газ (Узбекистан)', en: 'Natural gas (Uzbekistan)' }, unit: 'tCO₂/MWh', ef: 0.45, price: 120 },
+/** A minimal throwaway stratum `xx` (not a real country of the tree, W6b) with one resource row, `xx_gas`. */
+const addXxStratum = (dir: string) => {
+  mkdirSync(join(dir, 'library/xx'));
+  writeFileSync(join(dir, 'library/xx/resources.yaml'), stringify({
+    xx_gas: { id: 'xx_gas', name: { ru: 'Природный газ (страна xx)', en: 'Natural gas (country xx)' }, unit: 'tCO₂/MWh', ef: 0.45, price: 120 },
   }));
 };
 
@@ -66,20 +66,20 @@ test('a proposal without country fails --file', () => {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('a kz-* measure referencing a library/uz/ row fails', () => {
+test('a kz-* measure referencing another country\'s stratum fails', () => {
   const r = withTree((dir) => {
-    addUzStratum(dir);
+    addXxStratum(dir);
     editMeasure(dir, 'kz-2', (m) => {
-      const text = JSON.stringify(m).replaceAll('"res:gas#price"', '"res:uz_gas#price"');
+      const text = JSON.stringify(m).replaceAll('"res:gas#price"', '"res:xx_gas#price"');
       Object.assign(m, JSON.parse(text));
     });
   });
   assert.equal(r.status, 1);
-  assert.match(r.out, /ref 'uz_gas' is in library\/uz\/, not in library\/global or library\/kz\//);
+  assert.match(r.out, /ref 'xx_gas' is in library\/xx\/, not in library\/global or library\/kz\//);
 });
 
 test('a second-country stratum nobody references does not disturb KZ', () => {
-  const r = withTree(addUzStratum);
+  const r = withTree(addXxStratum);
   assert.equal(r.status, 0, r.out);
 });
 

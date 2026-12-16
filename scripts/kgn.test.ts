@@ -49,7 +49,7 @@ test("resolve_ref('kgn:kz#grid_ef_avg') returns value + unit + source", () => {
   assert.equal(d.unit, 'tCO₂/MWh');
   assert.ok(d.unit! in library.units, 'unit is in the vocabulary');
   assert.equal(d.source?.repo, 'koregen');
-  assert.equal(d.source?.ref, process.env.KOREGEN_ALLOW_REF ?? 'main'); // staging sync: see validate.ts
+  assert.ok(['main', process.env.KOREGEN_ALLOW_REF].includes(d.source?.ref), `ref ${d.source?.ref}`); // staging sync: see validate.ts
   assert.equal(d.source?.path, 'site/lib/grid_ef.json');
   assert.equal(d.source?.json_path, 'countries[cc=kz].koregen_avg');
   assert.match(d.source!.commit, /^[0-9a-f]{40}$/);

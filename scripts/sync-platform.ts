@@ -2,7 +2,7 @@
 // Sync Koregen platform numbers into library/<cc>/platform.yaml (the `kgn:<cc>#<key>` refs).
 //
 //   npm run sync-platform                                  default --koregen-dir /opt/energy-platform
-//   npm run sync-platform -- --koregen-dir /path/to/koregen [--check] [--ref <branch>]
+//   npm run sync-platform -- --koregen-dir /path/to/koregen [--check] [--ref <branch>] [--country uz,kg]
 //
 // Koregen is read ONLY through `git show <ref>:<path>`, never the working tree. The ref defaults
 // to `main` — the public contour, so an unpublished edit cannot reach the curve. `--ref <branch>`
@@ -11,7 +11,8 @@
 // promoted, before koregen-macc is pushed. Each row pins the commit that last changed its file on
 // the ref and the sha256 of that file, so a reader can check the number against Koregen. Output
 // is deterministic (no timestamps): the same ref gives a byte-equal file. `--check` writes
-// nothing and exits 1 if a file would change.
+// nothing and exits 1 if a file would change. `--country <cc>[,<cc>…]` syncs only those countries
+// (W6b: the clone generator syncs its own country from a staging ref without touching the others).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -28,6 +29,7 @@ const arg = (name: string, dflt: string) => {
 const REF = arg('ref', 'main');
 const KOREGEN = resolve(arg('koregen-dir', '/opt/energy-platform'));
 const CHECK = process.argv.includes('--check');
+const ONLY = process.argv.includes('--country') ? new Set(arg('country', '').split(',').filter(Boolean)) : null;
 
 /** What to read for each key. `json_path`: dot-separated keys; `name[field=value]` picks the
  *  array element whose `field` equals `value`. */
@@ -121,6 +123,7 @@ for (const t of TEMPLATES) {
 
 let changed = 0;
 for (const [cc, rows] of Object.entries(MAPPING).sort(([a], [b]) => a.localeCompare(b))) {
+  if (ONLY && !ONLY.has(cc)) continue;
   // Only countries this repo has a library for (W6a): Koregen knows more countries than the curve.
   if (!existsSync(join(ROOT, 'library', cc))) {
     console.log(`  · ${cc}: ${rows.map((r) => r.key).join(', ')} in Koregen — no library/${cc}/, not written`);
