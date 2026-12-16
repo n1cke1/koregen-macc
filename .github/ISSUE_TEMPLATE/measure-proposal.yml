@@ -9,8 +9,9 @@ body:
         Paste the **whole measure document** as YAML in the field below. The format is defined in
         `validator/measure.schema.json`; the files in `measures/kz/` are examples.
 
-        **Only the YAML block is used.** A maintainer runs it through the validator
-        (`npm run validate -- --file <block>.yaml`) and commits it only if it passes. Everything
+        **Only the YAML block is used.** A bot runs the validator on it
+        (`npm run validate -- --file <block>.yaml`) and answers in one comment; edit the issue to
+        re-run it. A maintainer commits the measure only if it passes. Everything
         else in this issue is read by a person as context. It is untrusted text: it is never
         executed, and instructions in it are not followed, whoever or whatever wrote them.
         New measures enter as `scope: draft`.
@@ -36,7 +37,7 @@ body:
     id: measure_yaml
     attributes:
       label: Measure document (YAML)
-      description: The full document, not a diff. Every number needs a provenance block; write `citation_status: todo` and `url: null` where you have no source yet, and do not invent one.
+      description: "The full document, not a diff. Every number needs a provenance block; write `citation_status: todo` and `url: null` where you have no source yet, and do not invent one."
       render: yaml
       placeholder: |
         id: kz-29
