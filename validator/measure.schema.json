@@ -37,6 +37,16 @@
     "owner_ref": { "type": "string", "description": "Identity claim from the write path (§9); the creator. Set by the server." },
     "maturity_stage": { "enum": ["computed"] },
     "review_status": { "enum": ["open", "accepted", "rejected", "wontfix"] },
+    "review": {
+      "type": "object", "additionalProperties": false, "required": ["status", "note", "date", "by"],
+      "description": "W6d — the per-country review lock of a cloned measure. A measure with a review block is never rewritten by the clone generator. `rejected` = off every curve and off the drafts preview (kept in the tree with the reason); `reviewed` / `needs_data` stay in their scope.",
+      "properties": {
+        "status": { "enum": ["reviewed", "rejected", "needs_data"] },
+        "note": { "type": "string", "description": "Russian: the reason / what was checked." },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "by": { "type": "string" }
+      }
+    },
     "comparison": {
       "type": "object", "additionalProperties": false,
       "description": "Service-unit baseline; present for baseline_basis='comparison'.",

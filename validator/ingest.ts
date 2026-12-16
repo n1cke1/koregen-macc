@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/ingest.ts @ 233927a609c1 by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/ingest.ts @ af559b0d5fce by scripts/copy-validator.ts — edit there, not here.
 // R1 — the single ingest gate for measure writes (reused by stdio + Edge).
 //
 // A measure is a versioned document, not a patch. Every write is a FULL-DOCUMENT
@@ -224,6 +224,12 @@ export function ingest(
         if (lab && typeof lab[k] === 'string' && !(lab[k] as string).trim()) errors.push(`see_also[${i}].label.${k} is empty`);
       }
     });
+  }
+
+  // W6d — the review lock needs a reason and a reviewer (also kept out of the schema, same reason).
+  const review = (input as { review?: { note?: unknown; by?: unknown } })?.review;
+  if (review && typeof review === 'object') {
+    for (const k of ['note', 'by'] as const) if (typeof review[k] === 'string' && !(review[k] as string).trim()) errors.push(`review.${k} is empty`);
   }
 
   errors.push(...countryIssues(input as Measure, library));

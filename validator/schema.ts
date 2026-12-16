@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/schema.ts @ 233927a609c1 by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/schema.ts @ af559b0d5fce by scripts/copy-validator.ts — edit there, not here.
 // The measure-authoring data contract — the *input* side of the model.
 //
 // `data/schema.ts` defines the *output* (`MaccPoint`, one rendered bar). This file
@@ -129,6 +129,8 @@ export type Scope = 'published' | 'draft';
 // (an inline `abatement.formula` or a template). The enum keeps one value.
 export type MaturityStage = 'computed';
 export type ReviewStatus = 'open' | 'accepted' | 'rejected' | 'wontfix';
+/** W6d — status of the per-country review lock (`Measure.review`). */
+export type ReviewLockStatus = 'reviewed' | 'rejected' | 'needs_data';
 
 /** A flow line: how much of a resource is consumed/produced per service unit. */
 export interface Flow {
@@ -322,6 +324,9 @@ export interface Measure {
   see_also?: SeeAlsoLink[];
   owner_ref?: string; // identity-claim from the write path (§9); required to persist
   maturity_stage: MaturityStage; // §5 — inferred, shown read-only
+  /** W6d — review lock: the clone generator never rewrites a measure that has it. `rejected` is off every curve
+   *  and off the drafts preview. note = RU reason / what was checked. */
+  review?: { status: ReviewLockStatus; note: string; date: string; by: string };
   review_status?: ReviewStatus; // governance; does NOT gate library at start (§7)
 
   // §2 comparison — service-unit baseline; present for baseline_basis='comparison'.
