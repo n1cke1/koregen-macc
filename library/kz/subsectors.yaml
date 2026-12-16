@@ -80,7 +80,7 @@
 1.A.2:
   - id: 1.A.2.industry_energy
     label:
-      ru: Industrial energy use (manufacturing & construction)
+      ru: Энергопотребление промышленности (обрабатывающая промышленность и строительство)
       en: Industrial energy use (manufacturing & construction)
 1.A.3:
   - id: 1.A.3.road

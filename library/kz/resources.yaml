@@ -93,7 +93,7 @@ res_kz28_0:
 coal:
   id: coal
   name:
-    ru: Coal
+    ru: Уголь
     en: Coal
   unit: tCO₂/MWh
   ef: 1
@@ -101,7 +101,7 @@ coal:
 gas:
   id: gas
   name:
-    ru: Natural gas
+    ru: Природный газ
     en: Natural gas
   unit: tCO₂/MWh
   ef: 0.45

@@ -329,11 +329,11 @@ obj_kz28_0:
 tech_coal_to_gas:
   id: tech_coal_to_gas
   name:
-    ru: Gas turbine / boiler equipment
+    ru: Газотурбинное / котельное оборудование
     en: Gas turbine / boiler equipment
   kind: modernization
   description:
-    ru: Converting existing coal CHP/boilers to natural gas.
+    ru: Перевод действующих угольных ТЭЦ и котельных на природный газ.
     en: Converting existing coal CHP/boilers to natural gas.
   rules:
     ru: "Upgrade of an existing asset: expects a unit CAPEX ($/kW) and installed capacity as denominator."
