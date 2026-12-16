@@ -7,9 +7,10 @@
   "scripts": {
     "validate": "tsx scripts/validate.ts",
     "export": "tsx scripts/export-from-macc-online.ts",
-    "test": "tsx --test scripts/issue-validate.test.ts",
+    "test": "tsx --test scripts/issue-validate.test.ts scripts/kgn.test.ts",
     "test:issue": "tsx --test scripts/issue-validate.test.ts",
-    "issue-link": "tsx scripts/issue-link.ts"
+    "issue-link": "tsx scripts/issue-link.ts",
+    "sync-platform": "tsx scripts/sync-platform.ts"
   },
   "devDependencies": {
     "tsx": "^4.22.4",

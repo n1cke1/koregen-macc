@@ -13,6 +13,9 @@ If you work with an AI agent, point it at [AGENTS.md](AGENTS.md): it has the exa
   are in `validator/schema.ts`.
 - Reuse what `library/kz/` already has: resource prices, technologies, subsector baselines. Point at
   them with a ref (`res:gas#price`, `sub:1.A.1.coal_power#max_emissions`) instead of copying the number.
+  Koregen platform numbers live in `library/kz/platform.yaml` and are cited as `kgn:kz#<key>`
+  (e.g. `kgn:kz#grid_ef_avg`). That file is written by `npm run sync-platform` from Koregen `main`
+  only, with the commit and sha256 of the source file; a change to it comes from Koregen, not a PR here.
 - Every number needs a `provenance` block. If you have no source yet, write
   `citation_status: todo` and `url: null`. Do not invent a source.
 - A new measure takes the next free id (`kz-29`, …) and `scope: draft`.

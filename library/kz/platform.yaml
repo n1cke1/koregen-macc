@@ -1,0 +1,18 @@
+# library section `platform` (kz) — Koregen platform numbers, cited as kgn:kz#<key>.
+# Written by scripts/sync-platform.ts from Koregen main; do not edit by hand.
+country: kz
+rows:
+  - key: grid_ef_avg
+    value: 0.773
+    unit: tCO₂/MWh
+    label:
+      ru: Средний коэффициент выбросов энергосистемы Казахстана (Koregen)
+      en: Kazakhstan grid average emission factor (Koregen)
+    status_date: 2026-12-12
+    source:
+      repo: koregen
+      ref: main
+      commit: ef57be83d0254cf5b1d4a85c11a4bbe64fd28bcc
+      path: site/lib/grid_ef.json
+      json_path: countries[cc=kz].koregen_avg
+      sha256: ae8ecbf48d674a7a245e0e155d81c67168ebe04389a7f2e2591b936dbfc9bb25

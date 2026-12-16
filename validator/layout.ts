@@ -4,6 +4,7 @@
 //   measures/<cc>/<id>.yaml            one measure document per file (published and drafts; `scope` says which)
 //   library/global/<section>.yaml      sections that do not depend on the country
 //   library/<cc>/<section>.yaml        country-specific sections
+//   library/<cc>/platform.yaml          Koregen platform numbers (synced from Koregen main, not hand-edited)
 //
 // SECTIONS is also the key order of the assembled library object; the curve bake
 // (macc-online) reproduces its bundles byte for byte only if this order is kept.
@@ -29,6 +30,8 @@ export const SECTIONS: Section[] = [
   { key: 'globals', file: 'globals.yaml', scope: 'country' },
   { key: 'units', file: 'units.yaml', scope: 'global' },
   { key: 'bridges', file: 'bridges.yaml', scope: 'global' },
+  // Koregen platform numbers cited as `kgn:<cc>#<key>`; written by scripts/sync-platform.ts only.
+  { key: 'platform', file: 'platform.yaml', scope: 'country' },
 ];
 
 /** Natural id order: kz-1, kz-2, …, kz-10. */

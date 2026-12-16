@@ -65,6 +65,32 @@ function check(f: MeasureFile, library: Library, peers: Measure[]): Row {
   return row;
 }
 
+/** library/<cc>/platform.yaml (the `kgn:<cc>#<key>` refs): right country, unique keys, numbers,
+ *  units in the vocabulary, a full source pin on Koregen main. A ref to a missing key fails in compute. */
+function checkPlatform(cc: string, library: Library): string[] {
+  const p = library.platform;
+  if (!p || typeof p !== 'object') return ['platform section missing or empty'];
+  const errs: string[] = [];
+  if (p.country !== cc) errs.push(`platform.country is '${p.country}', expected '${cc}'`);
+  if (!Array.isArray(p.rows)) return [...errs, 'platform.rows is not a list'];
+  const seen = new Set<string>();
+  for (const r of p.rows) {
+    const at = `platform ${cc}#${r?.key}`;
+    if (typeof r?.key !== 'string' || !/^[a-z0-9_]+$/.test(r.key)) errs.push(`${at}: key must match [a-z0-9_]+`);
+    if (seen.has(r.key)) errs.push(`${at}: duplicate key`);
+    seen.add(r.key);
+    if (typeof r.value !== 'number' || !Number.isFinite(r.value)) errs.push(`${at}: value is not a finite number`);
+    if (!r.unit || !(r.unit in library.units)) errs.push(`${at}: unit '${r.unit}' is not in library/global/units.yaml`);
+    if (!r.label?.ru || !r.label?.en) errs.push(`${at}: label needs ru and en`);
+    const src = r.source;
+    if (!src || src.repo !== 'koregen' || src.ref !== 'main' || !/^[0-9a-f]{40}$/.test(src.commit ?? '')
+      || !src.path || !src.json_path || !/^[0-9a-f]{64}$/.test(src.sha256 ?? '')) {
+      errs.push(`${at}: source must pin repo koregen, ref main, a 40-hex commit, path, json_path and a sha256`);
+    }
+  }
+  return errs;
+}
+
 function countries(): string[] {
   const only = arg('country');
   if (only) return [only];
@@ -87,6 +113,10 @@ for (const cc of single ? [arg('country') ?? 'kz'] : countries()) {
   const peers = loadMeasureFiles(ROOT, cc).map((f) => f.measure).filter((m) => m.scope === 'published');
   const rows = files.map((f) => check(f, library, peers.filter((p) => p.id !== f.measure.id)));
   console.log(`\n${cc}: ${rows.length} measure file(s)`);
+  const platformErrors = checkPlatform(cc, library);
+  console.log(`  ${platformErrors.length ? '✗' : '✓'} platform  ${library.platform?.rows?.length ?? 0} row(s) — library/${cc}/platform.yaml`);
+  for (const e of platformErrors) console.log(`      error: ${e}`);
+  failed += platformErrors.length ? 1 : 0;
   const blocking = (r: Row) => r.errors.length > 0 && (strict || r.scope === 'published');
   for (const r of rows) {
     const mark = !r.errors.length ? '✓' : blocking(r) ? '✗' : '!';

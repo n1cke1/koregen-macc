@@ -15,6 +15,8 @@ measures/kz/<id>.yaml        one measure per file; `scope: published` is on the 
 library/global/*.yaml        units, unit bridges, checks, formula templates, editor help
 library/kz/*.yaml            resources and prices, technologies, products, reference corridors,
                              indicators, subsectors (BTR1 baselines), globals (discount rate)
+library/kz/platform.yaml     Koregen platform numbers (kgn:kz#<key>), synced from Koregen main
+                             by scripts/sync-platform.ts (commit + sha256 pinned per row)
 validator/                   the code that checks a measure against the library (TypeScript)
 scripts/validate.ts          run the validator over the tree or over one file
 scripts/issue-validate.ts    validate the YAML block of a proposal issue (used by .github/workflows/validate.yml)

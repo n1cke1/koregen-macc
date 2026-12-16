@@ -22,7 +22,10 @@ separate discussion with the maintainer.
    technologies (`technologies.yaml`), products, indicators, subsector baselines
    (`subsectors.yaml`, BTR1 2022) and globals already carry values with provenance. Point at them
    with a ref instead of copying the number: `res:<id>#<key>`, `obj:<id>#<key>`, `prd:<id>#<key>`,
-   `sub:<subsector>#<key>`, `glb:<key>`, `in:<input>` (see `NumberOrRef` in `validator/schema.ts`).
+   `sub:<subsector>#<key>`, `glb:<key>`, `kgn:<cc>#<key>`, `in:<input>` (see `NumberOrRef` in
+   `validator/schema.ts`). `kgn:kz#<key>` cites a Koregen platform number from
+   `library/kz/platform.yaml` (e.g. `kgn:kz#grid_ef_avg`); that file is synced from Koregen `main` by
+   `npm run sync-platform` — never edit it by hand, and cite only your measure's own country.
    Add an input only for a number the library does not have.
 3. **Give every number its provenance.** Each input carries a `provenance` block: `source_type`
    (`official_stat`, `literature`, `standard`, `expert_estimate`, `assumption`, `placeholder`),
