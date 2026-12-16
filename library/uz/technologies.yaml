@@ -508,7 +508,7 @@ obj_kz5_0:
     ru: Строительство АЭС
     en: Nuclear plant construction
   kind: structure
-  capex_ud: 7700
+  capex_ud: 4392.5
   capex_ud_unit: $/kW
   indicators: []
 obj_kz8_0:

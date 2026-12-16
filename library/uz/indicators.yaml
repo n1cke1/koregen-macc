@@ -148,11 +148,11 @@
   key: max_capacity
   owner_kind: subsector
   owner_ref: 1.A.1.coal_power
-  value: 2386
+  value: 1786
   unit: МВт
   provenance:
     source_type: literature
-    citation: "entities uz-novo-angren-tps 2100 MW + uz-angren-tps 286 MW (gross) — year 2025 — method: Koregen plant registry (GEM-based) — Angren TPP part gas-fired; older sources: 634 MW. — file /opt/energy-platform/entities/uz/plants.yaml — sources/country-data/uz.yaml#ind_coal_power_capacity"
+    citation: "entities uz-novo-angren-tps units 1-5 (lignite programme, 1500 MW gross) + uz-angren-tps units 5,6,9 (286 MW); units 6-7 of Novo-Angren (600 MW) burn gas — year 2025 — method: Koregen plant registry (GEM-based) — W6e critic-uz: was 2386 MW (all of Novo-Angren 2100 + Angren 286); only the coal-burning units are the coal fleet — file /opt/energy-platform/entities/uz/units.yaml — sources/country-data/uz.yaml#ind_coal_power_capacity"
     confidence: medium
     geo_applicability: kz_specific
 - id: ind_renewable_ef
@@ -441,12 +441,14 @@
   key: capex_ud
   owner_kind: object
   owner_ref: obj_kz5_0
-  value: 7700
+  value: 4392.5
   unit: $/kW
   provenance:
-    citation: Удельный CAPEX АЭС (capexNuclear, лист «Допущения») — 7700 $/кВт — global, same as KZ
-    confidence: medium
-    source_type: literature
+    source_type: expert_estimate
+    citation: "Koregen entities uz-proj-jizzakh-npp: USD 8.785 bn for 2xVVER-1000 (2000 MW) = site cost USD 9.5 bn (Rosatom, 04.06.2026) minus 0.715 bn of the SMR stage — year 2026 — method: estimate — W6e critic-uz: all-in project cost per kW, so the measure escalation is set to 1.0 (KZ 7700 x 1.3 = 10 USD/W is not the Jizzakh project). Calculated split, not a press-release figure — sources/country-data/uz.yaml#ind_nuclear_capex"
+    url: https://rosatom.ru/en/press_center/news/presidents-of-russia-and-uzbekistan-mark-launch-of-construction-of-uzbekistan-s-first-npp/
+    confidence: low
+    geo_applicability: kz_specific
 - id: ind_kz1_0_capex
   key: capex_ud
   owner_kind: object
