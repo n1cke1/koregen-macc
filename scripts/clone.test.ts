@@ -43,6 +43,8 @@ test('a measure with a review block is left untouched, an unlocked one is regene
     m.review = { status: 'reviewed', note: 'Проверено критиком: мощность по плану', date: '2026-12-17', by: 'critic-uz' };
     writeFileSync(locked, stringify(m));
     const lockedText = read(locked);
+    rmSync(plain); // every committed uz measure is reviewed (W6e): drop uz-4 so the generator writes a plain clone
+    assert.equal(gen(dir, ['uz']).status, 0);
     const generated4 = read(plain);
     writeFileSync(plain, generated4.replace(/value: [\d.]+/, 'value: 1'));
     const r = gen(dir, ['uz']);
