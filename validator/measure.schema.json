@@ -123,7 +123,7 @@
     },
     "sectorCode": { "enum": ["1.A.1", "1.A.2", "1.A.3", "1.A.4", "1.B", "2", "3", "4", "5"] },
     "numberOrRef": {
-      "description": "A scalar that is either a literal number or a live registry/input ref ({ref:'<key>'}). Refs use the resolver namespace: 'res:<id>#<key>', 'obj:<id>#<key>', 'prd:<id>#<key>', 'sub:<id>#<key>', 'glb:<key>', 'in:<key>', bare measure input key, or a JS path into the document. A ref leaves no duplicated copy on the measure — editing the source propagates here automatically.",
+      "description": "A scalar that is either a literal number or a live registry/input ref ({ref:'<key>'}). Refs use the resolver namespace: 'res:<id>#<key>', 'obj:<id>#<key>', 'prd:<id>#<key>', 'sub:<id>#<key>', 'glb:<key>', 'kgn:<cc>#<key>' (Koregen platform number of the measure's country), 'in:<key>', bare measure input key, or a JS path into the document. A ref leaves no duplicated copy on the measure — editing the source propagates here automatically.",
       "oneOf": [
         { "type": "number" },
         {

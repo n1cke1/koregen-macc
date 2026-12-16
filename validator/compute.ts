@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/compute.ts @ 9cb5a23413c6 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/compute.ts @ 9e0be9d6acca by scripts/export-from-macc-online.ts — edit there, not here.
 // §0/§5 — turn a `Measure` into a plottable result.
 //
 // One economic core (§0) for every maturity stage; abatement is derived per stage
@@ -10,7 +10,7 @@ import type { CostItem, Localized, LocalInput, PhysicalItem, SectorCode } from '
 import { economicCore, evalAst, type RefResolver } from './eval';
 import { bindTemplate, getTemplate } from './templates';
 import { economicsRollup } from './guardrails';
-import type { IndicatorOwnerKind, Library, Measure, NumberOrRef, Provenance } from './schema';
+import type { IndicatorOwnerKind, Library, Measure, NumberOrRef, PlatformRow, PlatformSource, Provenance } from './schema';
 
 /** §C — turn a `NumberOrRef` into a number, resolving `{ref}` through `resolve`. */
 export const isRef = (v: NumberOrRef | undefined): v is { ref: string } =>
@@ -56,6 +56,8 @@ export interface ComputedMeasure {
  *   • `prd:<id>#<key>`      — product indicator (carbon_footprint, …)
  *   • `sub:<id>#<key>`      — subsector indicator (max_emissions, max_capacity, …)
  *   • `glb:<key>`           — `library.globals[<key>]` (discountRate, year, …)
+ *   • `kgn:<cc>#<key>`      — Koregen platform number `library.platform` (row `<key>`); `<cc>` must
+ *                             be the library's country, i.e. the measure's country
  *   • `in:<key>`            — measure input value (explicit form of the bare key below)
  *   • bare `<key>`          — either `measure.computed[<key>]` (recurses) or `measure.inputs[<key>]`
  *
@@ -65,6 +67,25 @@ export interface ComputedMeasure {
 const INDICATOR_PREFIX: Record<string, IndicatorOwnerKind> = {
   res: 'resource', obj: 'object', prd: 'product', sub: 'subsector',
 };
+
+/**
+ * `kgn:<cc>#<key>` → the row of `library.platform` (synced from Koregen `main` into
+ * koregen-macc `library/<cc>/platform.yaml`). A measure is evaluated against the library of its
+ * country, so `<cc>` must equal `library.platform.country`; anything else is an error, never a
+ * silent fallback. `rest` is the part after `kgn:`.
+ */
+export function platformRow(ref: string, rest: string, library: Library): PlatformRow {
+  const m = rest.match(/^([a-z]{2})#(.+)$/);
+  if (!m) throw new Error(`unresolved ref '${ref}': platform refs have the form 'kgn:<cc>#<key>' (e.g. 'kgn:kz#grid_ef_avg')`);
+  const [, cc, key] = m;
+  const p = library.platform;
+  if (!p) throw new Error(`unresolved ref '${ref}': the library has no platform section (library/<cc>/platform.yaml)`);
+  if (cc !== p.country) throw new Error(`unresolved ref '${ref}': country '${cc}' is not the measure's country '${p.country}' — a measure may cite only its own country's platform numbers`);
+  const row = p.rows.find((r) => r.key === key);
+  if (!row) throw new Error(`unresolved ref '${ref}': no platform number '${key}' for '${cc}' (known: ${p.rows.map((r) => r.key).join(', ') || 'none'})`);
+  if (typeof row.value !== 'number') throw new Error(`unresolved ref '${ref}': platform number '${key}' is not a number`);
+  return row;
+}
 
 export function makeResolver(measure: Measure, library: Library): RefResolver {
   const resolve: RefResolver = (key: string): number => {
@@ -76,6 +97,7 @@ export function makeResolver(measure: Measure, library: Library): RefResolver {
         if (typeof v !== 'number') throw new Error(`unresolved ref '${key}': library.globals.${rest} is not a number`);
         return v;
       }
+      if (prefix === 'kgn') return platformRow(key, rest, library).value;
       if (prefix === 'in') {
         const inp = measure.inputs?.[rest];
         if (!inp) throw new Error(`unresolved ref '${key}': measure '${measure.id}' has no input '${rest}'`);
@@ -123,6 +145,11 @@ export interface RefDetail {
   owner_ref?: string;
   key?: string;
   provenance?: Provenance;
+  /** `kgn:` only — the platform number's label, date and pinned source (repo, commit, path, sha256). */
+  label?: PlatformRow['label'];
+  status_date?: string;
+  year?: number;
+  source?: PlatformSource;
   /** The plausibility corridor (reference_ref → Reference), null when the indicator has none. */
   corridor?: { range: [number, number]; unit: string; source?: Provenance } | null;
 }
@@ -130,16 +157,28 @@ export interface RefDetail {
 /**
  * R4 — resolve a LIBRARY ref to its value + owner + key + provenance + corridor (the audit
  * chain R3 makes first-class on every indicator). Library-scoped: `sub:`/`obj:`/`prd:`/`res:`/
- * `glb:` only; measure-scoped `in:`/bare keys belong to compute_measure.
+ * `glb:`/`kgn:` only; measure-scoped `in:`/bare keys belong to compute_measure.
  */
 export function resolveRefDetail(ref: string, library: Library): RefDetail {
   const m = ref.match(/^([a-z]+):(.+)$/);
-  if (!m) throw new Error(`resolve_ref: '${ref}' is not a prefixed library ref (sub:/obj:/prd:/res:/glb:)`);
+  if (!m) throw new Error(`resolve_ref: '${ref}' is not a prefixed library ref (sub:/obj:/prd:/res:/glb:/kgn:)`);
   const [, prefix, rest] = m;
   if (prefix === 'glb') {
     const v = (library.globals as unknown as Record<string, unknown>)[rest];
     if (typeof v !== 'number') throw new Error(`resolve_ref '${ref}': library.globals.${rest} is not a number`);
     return { ref, value: v, key: rest };
+  }
+  if (prefix === 'kgn') {
+    let row: PlatformRow;
+    try { row = platformRow(ref, rest, library); } catch (e) {
+      throw new Error(String(e instanceof Error ? e.message : e).replace(/^unresolved ref/, 'resolve_ref'));
+    }
+    return {
+      ref, value: row.value, unit: row.unit, key: row.key, label: row.label,
+      ...(row.status_date ? { status_date: row.status_date } : {}),
+      ...(row.year != null ? { year: row.year } : {}),
+      source: row.source,
+    };
   }
   if (prefix === 'in') throw new Error(`resolve_ref '${ref}': 'in:' is measure-scoped — use compute_measure`);
   const owner_kind = INDICATOR_PREFIX[prefix];

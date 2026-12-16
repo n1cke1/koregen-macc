@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/guardrails.ts @ 9cb5a23413c6 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/guardrails.ts @ 9e0be9d6acca by scripts/export-from-macc-online.ts — edit there, not here.
 // Server-authoritative guardrail re-evaluation — a pure-TS path that runs in Deno
 // (the Edge Function), where bundling HyperFormula + JSON-import assertions is
 // friction. It shares the single pure-TS AST evaluator (`eval.ts`) the whole calc

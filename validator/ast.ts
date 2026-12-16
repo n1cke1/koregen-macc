@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/ast.ts @ 9cb5a23413c6 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/ast.ts @ 9e0be9d6acca by scripts/export-from-macc-online.ts — edit there, not here.
 // §3 — formula storage as an AST over named keys, not Excel cell refs.
 //
 // «Formula is data, not code»: the raw→computed maturity step is a substitution

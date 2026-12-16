@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/dimension-check.ts @ 9cb5a23413c6 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/dimension-check.ts @ 9e0be9d6acca by scripts/export-from-macc-online.ts — edit there, not here.
 // L3 slice 2+3 — dimensional + carrier check of a measure's abatement formula.
 //
 // Slice 2 (algebra): fold the abatement AST bottom-up over the slice-1 vocabulary
@@ -31,6 +31,7 @@ import {
   dimEqual,
 } from './dimensions';
 import { getTemplate, bindTemplateSymbolic } from './templates';
+import { platformRow } from './compute';
 import type { IndicatorOwnerKind, Library, Measure } from './schema';
 
 /** Abatement is a CO₂ flow per year; either explicit (rate) or already time-integrated (stock). */
@@ -95,6 +96,14 @@ function dimOfRef(ref: string, ctx: Ctx): Tagged {
   if (m) {
     const [, prefix, rest] = m;
     if (prefix === 'glb') return { dim: {} }; // globals (discountRate, year) are scalar
+    // Koregen platform number: dimension from its unit; no carrier (e.g. grid electricity EF).
+    if (prefix === 'kgn') {
+      let unit: string;
+      try { unit = platformRow(ref, rest, library).unit; } catch (e) {
+        throw new DimensionError(e instanceof Error ? e.message : String(e));
+      }
+      return { dim: dimOfUnit(unit, ref, library.units) };
+    }
     if (prefix === 'in') return { dim: dimOfBareKey(rest, ctx, ref) };
     const owner_kind = INDICATOR_PREFIX[prefix];
     if (owner_kind) {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/schema.ts @ 9cb5a23413c6 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/schema.ts @ 9e0be9d6acca by scripts/export-from-macc-online.ts — edit there, not here.
 // The measure-authoring data contract — the *input* side of the model.
 //
 // `data/schema.ts` defines the *output* (`MaccPoint`, one rendered bar). This file
@@ -142,7 +142,8 @@ export interface Flow {
 /**
  * §C — a scalar that is either a literal number or a `{ref:'<key>'}` pointer into
  * the registry/inputs (the resolver namespace from compute.ts: `res:<id>#<key>`,
- * `obj:<id>#<key>`, `prd:<id>#<key>`, `sub:<id>#<key>`, `glb:<key>`, `in:<key>`,
+ * `obj:<id>#<key>`, `prd:<id>#<key>`, `sub:<id>#<key>`, `glb:<key>`,
+ * `kgn:<cc>#<key>` (a Koregen platform number, `library.platform`), `in:<key>`,
  * a bare measure input key, or a JS path). Used on the line-item fields where
  * the same physical quantity already lives in the registry or in `measure.inputs`
  * — point at it instead of duplicating, and the engine reads it live.
@@ -508,6 +509,35 @@ export interface GlobalParams {
   gridEf?: Record<string, number>; // grid electricity EF time series
 }
 
+/** Where a Koregen platform number was read: one JSON value in one file of the Koregen repo,
+ *  pinned to the commit that last changed that file on `ref` and to the file's sha256. */
+export interface PlatformSource {
+  repo: string; // 'koregen'
+  ref: string; // 'main' — the public contour; nothing else is read
+  commit: string; // last commit on `ref` that touched `path`
+  path: string; // e.g. site/lib/grid_ef.json
+  json_path: string; // e.g. countries[cc=kz].koregen_avg
+  sha256: string; // of the file bytes at `commit`
+}
+
+/** One Koregen platform number a measure can cite as `kgn:<cc>#<key>`. */
+export interface PlatformRow {
+  key: string;
+  value: number;
+  unit: string; // must resolve in `library.units`
+  label: Localized;
+  year?: number;
+  status_date?: string; // ISO yyyy-mm-dd, as stated by the source file
+  source: PlatformSource;
+}
+
+/** `library/<cc>/platform.yaml` — Koregen platform numbers of one country, synced from Koregen
+ *  `main` by koregen-macc `scripts/sync-platform.ts`. Data only; never edited by hand. */
+export interface PlatformSection {
+  country: string; // ISO-2, lower case; `kgn:<cc>#…` must name this country
+  rows: PlatformRow[];
+}
+
 /** The published bundle `compute()`/`validate()` resolve refs against. */
 export interface Library {
   resources: Record<string, Resource>;
@@ -530,4 +560,8 @@ export interface Library {
   units: Record<string, UnitInfo>;
   /** L3 — the typed unit-conversion bridges (code seed + data overlay; author-extendable). */
   bridges: Record<string, Bridge>;
+  /** Koregen platform numbers of this library's country (`kgn:<cc>#<key>`). Optional so
+   *  libraries built before W4a1 (seed, older bundles) still type-check; a `kgn:` ref against
+   *  a library without it fails with a clear error. */
+  platform?: PlatformSection;
 }

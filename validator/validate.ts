@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/validate.ts @ 9cb5a23413c6 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/validate.ts @ 9e0be9d6acca by scripts/export-from-macc-online.ts — edit there, not here.
 // §7 — `validate()`: the guardrails that gate automatic promotion, plus the §4
 // per-panel completeness the authoring UI and MCP `validate` tool surface.
 //
@@ -272,7 +272,7 @@ function readPath(measure: Measure, path: string): unknown {
 /**
  * Resolve a `binding.ref` to its source value for drift comparison. The shared
  * `makeResolver` knows every prefix (`res:<id>#<key>`, `obj:<id>#<key>`,
- * `prd:<id>#<key>`, `sub:<id>#<key>`, `glb:<key>`, `in:<key>` plus bare keys);
+ * `prd:<id>#<key>`, `sub:<id>#<key>`, `glb:<key>`, `kgn:<cc>#<key>`, `in:<key>` plus bare keys);
  * what it does not know is JS paths into the measure document
  * (`created_technologies[0].capacity`), so we fall back to a path-walk for
  * refs containing `.` or `[`. Anything still unresolved returns undefined and

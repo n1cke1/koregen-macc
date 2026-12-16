@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/templates.ts @ 9cb5a23413c6 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/templates.ts @ 9e0be9d6acca by scripts/export-from-macc-online.ts — edit there, not here.
 // §3 — formula-template library + slot binding.
 //
 // The 26 Excel formulas cluster into a few shapes; the prototype ships the two the
