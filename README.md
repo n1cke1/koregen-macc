@@ -11,7 +11,7 @@ and where every number comes from. The curve is computed from these files.
 ## What is here
 
 ```
-measures/<cc>/<id>.yaml      one measure per file, per country (today only kz); `country: <cc>`, id `<cc>-<n>`;
+measures/<cc>/<id>.yaml      one measure per file, per country (kz; uz, kg, tj, tm are generated drafts); `country: <cc>`, id `<cc>-<n>`;
                              `scope: published` is on the curve, `scope: draft` is not; optional
                              `derived_from: <id>` records the measure a clone was made from
 library/global/*.yaml        country-free: units, unit bridges, checks, formula templates, editor help
@@ -24,6 +24,9 @@ validator/                   the code that checks a measure against the library 
 scripts/validate.ts          run the validator over the tree or over one file
 scripts/issue-validate.ts    validate the YAML block of a proposal issue (used by .github/workflows/validate.yml)
 scripts/copy-validator.ts    copy validator/ from macc-online src/lib/measure (validator code is written there)
+scripts/clone-country.ts     clone the KZ measures + library to uz/kg/tj/tm from sources/country-data/<cc>.yaml
+                             (rules in scripts/clone-lib.ts; every clone is `scope: draft`, `derived_from: kz-N`)
+sources/country-data/        the generator's input: one row per KZ indicator with the country value or status
 PROVENANCE.md                which commit and model version this tree was first exported from
 ```
 

@@ -1,0 +1,1045 @@
+- id: ind_gt_capex
+  kz_value: 1500
+  kz_unit: $/kW
+  status: global
+  value: 1500
+  unit: $/kW
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_gt_maint
+  kz_value: 50
+  kz_unit: $/kW
+  status: global
+  value: 50
+  unit: $/kW
+  year: null
+  source: KZ library value
+  url: null
+  confidence: low
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_gt_eff
+  kz_value: 0.5
+  kz_unit: fraction
+  status: global
+  value: 0.5
+  unit: fraction
+  year: null
+  source: KZ library value
+  url: null
+  confidence: high
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_pipe_capex
+  kz_value: 600
+  kz_unit: $/kW
+  status: global
+  value: 600
+  unit: $/kW
+  year: null
+  source: KZ library value
+  url: null
+  confidence: low
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_dosing_capex
+  kz_value: 15
+  kz_unit: $/head
+  status: global
+  value: 15
+  unit: $/head
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_training_capex
+  kz_value: 20000
+  kz_unit: $/farm
+  status: global
+  value: 20000
+  unit: $/farm
+  year: null
+  source: KZ library value
+  url: null
+  confidence: low
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_additive_capex
+  kz_value: 55
+  kz_unit: $/head
+  status: global
+  value: 55
+  unit: $/head
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_coal_ef
+  kz_value: 1
+  kz_unit: tCO₂/MWh
+  status: global
+  value: 1
+  unit: tCO₂/MWh
+  year: null
+  source: KZ library value
+  url: null
+  confidence: high
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_gas_ef
+  kz_value: 0.45
+  kz_unit: tCO₂/MWh
+  status: global
+  value: 0.45
+  unit: tCO₂/MWh
+  year: null
+  source: KZ library value
+  url: null
+  confidence: high
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_additive_price
+  kz_value: 50
+  kz_unit: $/head·yr
+  status: global
+  value: 50
+  unit: $/head·yr
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_mwh_cf
+  kz_value: 1
+  kz_unit: tCO₂/MWh (coal baseline)
+  status: global
+  value: 1
+  unit: tCO₂/MWh (coal baseline)
+  year: null
+  source: KZ library value
+  url: null
+  confidence: high
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_renewable_ef
+  kz_value: 0
+  kz_unit: tCO₂/MWh
+  status: global
+  value: 0
+  unit: tCO₂/MWh
+  year: null
+  source: KZ library value
+  url: null
+  confidence: high
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_gas_comb
+  kz_value: 56.1
+  kz_unit: кг CO₂/ГДж
+  status: global
+  value: 56.1
+  unit: кг CO₂/ГДж
+  year: null
+  source: KZ library value
+  url: null
+  confidence: high
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_process_heat_cf
+  kz_value: 0.536
+  kz_unit: tCO₂/Гкал
+  status: global
+  value: 0.536
+  unit: tCO₂/Гкал
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_gas_lhv
+  kz_value: 34
+  kz_unit: ГДж/тыс. м³
+  status: global
+  value: 34
+  unit: ГДж/тыс. м³
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_nuclear_capex
+  kz_value: 7700
+  kz_unit: $/kW
+  status: global
+  value: 7700
+  unit: $/kW
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz1_0_capex
+  kz_value: 500
+  kz_unit: $/kW
+  status: global
+  value: 500
+  unit: $/kW
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz3_0_solar
+  kz_value: 500
+  kz_unit: $/кВт
+  status: global
+  value: 500
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz3_0_wind
+  kz_value: 900
+  kz_unit: $/кВт
+  status: global
+  value: 900
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_coal_carbon
+  kz_value: 0.4
+  kz_unit: tC/t
+  status: global
+  value: 0.4
+  unit: tC/t
+  year: null
+  source: KZ library value
+  url: null
+  confidence: high
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz4_0_solar
+  kz_value: 500
+  kz_unit: $/кВт
+  status: global
+  value: 500
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz4_0_wind
+  kz_value: 900
+  kz_unit: $/кВт
+  status: global
+  value: 900
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz4_1_capex
+  kz_value: 1000
+  kz_unit: $/кВт
+  status: global
+  value: 1000
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz4_2_capex
+  kz_value: 1000
+  kz_unit: $/кВт
+  status: global
+  value: 1000
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_coal_comb
+  kz_value: 96.1
+  kz_unit: кг CO₂/ГДж
+  status: global
+  value: 96.1
+  unit: кг CO₂/ГДж
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz4_3_capex
+  kz_value: 100
+  kz_unit: $/кВт(т)
+  status: global
+  value: 100
+  unit: $/кВт(т)
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz6_0_capex
+  kz_value: 1750
+  kz_unit: $/кВт(э)
+  status: global
+  value: 1750
+  unit: $/кВт(э)
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz7_0_capex
+  kz_value: 150
+  kz_unit: $/кВт
+  status: global
+  value: 150
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz8_0_solar
+  kz_value: 500
+  kz_unit: $/кВт
+  status: global
+  value: 500
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz8_0_wind
+  kz_value: 900
+  kz_unit: $/кВт
+  status: global
+  value: 900
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz8_3_capex
+  kz_value: 1000
+  kz_unit: $/кВт
+  status: global
+  value: 1000
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz8_4_capex
+  kz_value: 200
+  kz_unit: $/кВт(т)
+  status: global
+  value: 200
+  unit: $/кВт(т)
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz8_2_capex
+  kz_value: 3000
+  kz_unit: $/кВт
+  status: global
+  value: 3000
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz9_0_capex
+  kz_value: 2500
+  kz_unit: $/кВт
+  status: global
+  value: 2500
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz10_0_capex
+  kz_value: 5000
+  kz_unit: $/авто
+  status: global
+  value: 5000
+  unit: $/авто
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz11_0_capex
+  kz_value: 100
+  kz_unit: $/м²
+  status: global
+  value: 100
+  unit: $/м²
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz12_0_capex
+  kz_value: 0.5
+  kz_unit: mUSD/км
+  status: global
+  value: 0.5
+  unit: mUSD/км
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz12_1_capex
+  kz_value: 2
+  kz_unit: тыс. $/шт
+  status: global
+  value: 2
+  unit: тыс. $/шт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz13_0_capex
+  kz_value: 150
+  kz_unit: $/кВт
+  status: global
+  value: 150
+  unit: $/кВт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz14_0_capex
+  kz_value: 8
+  kz_unit: тыс. $/объект
+  status: global
+  value: 8
+  unit: тыс. $/объект
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz14_1_capex
+  kz_value: 3
+  kz_unit: тыс. $/объект
+  status: global
+  value: 3
+  unit: тыс. $/объект
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz15_0_capex
+  kz_value: 500
+  kz_unit: $/(тыс. м³/год)
+  status: global
+  value: 500
+  unit: $/(тыс. м³/год)
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz17_0_capex
+  kz_value: 0.1
+  kz_unit: mUSD/км
+  status: global
+  value: 0.1
+  unit: mUSD/км
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz18_0_capex
+  kz_value: 50
+  kz_unit: mUSD/завод
+  status: global
+  value: 50
+  unit: mUSD/завод
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz19_0_capex
+  kz_value: 300
+  kz_unit: $/(т CO₂/год)
+  status: global
+  value: 300
+  unit: $/(т CO₂/год)
+  year: null
+  source: KZ library value
+  url: null
+  confidence: low
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz21_0_capex
+  kz_value: 0.5
+  kz_unit: mUSD/установку
+  status: global
+  value: 0.5
+  unit: mUSD/установку
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz22_0_capex
+  kz_value: 30
+  kz_unit: $/га
+  status: global
+  value: 30
+  unit: $/га
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz23_0_capex
+  kz_value: 20
+  kz_unit: $/га
+  status: global
+  value: 20
+  unit: $/га
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz24_0_capex
+  kz_value: 2000
+  kz_unit: $/га
+  status: global
+  value: 2000
+  unit: $/га
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz25_0_capex
+  kz_value: 5
+  kz_unit: mUSD/полигон
+  status: global
+  value: 5
+  unit: mUSD/полигон
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_kz26_0_capex
+  kz_value: 10
+  kz_unit: mUSD/шт
+  status: global
+  value: 10
+  unit: mUSD/шт
+  year: null
+  source: KZ library value
+  url: null
+  confidence: medium
+  method: global
+  note: 'technology cost / EF / LHV: not country-specific; same as KZ (local capex premium or discount not assessed)'
+- id: ind_road_emissions
+  kz_value: 27.1
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 3.601
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 1.A.3 transport (road dominant); Table 3.2, NID p.64
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: medium
+  method: official inventory
+  note: 'Road not broken out; EDGAR 1.A.3.b = 1.07 Mt (3x lower, rejected). Cross-check Climate TRACE 2022 (third-party): 5.97 Mt.'
+- id: ind_residential_emissions
+  kz_value: 46.5
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 2.267
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 1.A.4.b residential; Table 3.19, p.101
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: 'Commercial/institutional 1.A.4.a = 0.286 Mt not included. Cross-check Climate TRACE 2022 (third-party): 4.45 Mt.'
+- id: ind_swaste_emissions
+  kz_value: 3.6
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 0.382
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 5.A solid waste disposal; Table 7.2
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: 'Cross-check Climate TRACE 2022 (third-party): 0.48 Mt.'
+- id: ind_wastewater_emissions
+  kz_value: 3.2
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 0.563
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 5.D wastewater; Table 7.2
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: 'Cross-check Climate TRACE 2022 (third-party): 1.06 Mt.'
+- id: ind_cement_emissions
+  kz_value: 8.6
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 1.396
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 2.A.1 cement production; Table 4.7, p.123
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: 'A new 1.3 Mt clinker plant started 2024 (NID p.116). Cross-check Climate TRACE 2022 (third-party): 2.07 Mt.'
+- id: ind_metals_emissions
+  kz_value: 27
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 0.0002
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 2.C metal industry; Table 4.3, p.116
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: '0.19 kt: negligible. Cross-check Climate TRACE 2022 (third-party): 0.05 Mt.'
+- id: ind_manure_emissions
+  kz_value: 3.3
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 0.697
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 3.B manure management; Table 5.2, p.161
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: 'Cross-check Climate TRACE 2022 (third-party): 0.86 Mt.'
+- id: ind_ag_soils_emissions
+  kz_value: 11.6
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 1.188
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 3.D agricultural soils; Table 5.2 / 5.21, p.161
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: 'Cross-check Climate TRACE 2022 (third-party): 0.51 Mt.'
+- id: ind_enteric_emissions
+  kz_value: 17.8
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 3.784
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 3.A enteric fermentation; Table 5.2/5.7, p.161-168
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: 'Cross-check Climate TRACE 2022 (third-party): 3.61 Mt.'
+- id: ind_industry_energy_emissions
+  kz_value: 30
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 0.53
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 1.A.2 manufacturing and construction; Table 3.2, p.64
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: 'Cross-check Climate TRACE 2022 (third-party): 0.46 Mt.'
+- id: ind_og_methane_emissions
+  kz_value: 34.2
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 0.339
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 1.B.2 oil and gas; Table 3.23, p.106
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: 'Status changed from absent: small but non-zero.'
+- id: ind_coal_ch4_emissions
+  kz_value: 9.5
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 0.305
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 1.B.1 solid fuels (coal mining); Table 3.23, p.106
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: 'Cross-check Climate TRACE 2022 (third-party): 0.12 Mt.'
+- id: ind_cmm_volume
+  kz_value: 30
+  kz_unit: усл. ед. (объём метана)
+  status: unknown
+  value: null
+  unit: null
+  year: null
+  source: null
+  url: null
+  confidence: low
+  method: null
+  note: 'KZ unit is ''30 usl. ed.'' (undefined) - cannot convert. Proxy only: CT coal-mining CH4 = 4 kt (2022). Tried: CT, Climate Watch.'
+- id: ind_forestry_emissions
+  kz_value: 10
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: -10.309
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 4 LULUCF net CO2 removals (4.A -8.214, 4.B -1.767, 4.C -0.328); Table 6.1, p.195
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: high
+  method: official inventory
+  note: Net sink; KZ row is a 10 Mt placeholder of unclear sign.
+- id: ind_afforestation_area
+  kz_value: 5000
+  kz_unit: тыс. га
+  status: unknown
+  value: null
+  unit: null
+  year: null
+  source: null
+  url: null
+  confidence: low
+  method: null
+  note: 'KZ 5 000 kha is an expert estimate of feasible afforestation area; no country equivalent published. Tried: NDC/BTR text searches (not retrievable). Needs country land-suitability study.'
+- id: ind_cattle_population
+  kz_value: 8000
+  kz_unit: тыс. голов
+  status: country
+  value: 1802.3
+  unit: тыс. голов
+  year: 2023
+  source: 'NSC Kyrgyz Republic open data ''Cattle ruminants (heads)'': 1,802,299 (2023)'
+  url: https://stat.gov.kg/en/opendata/category/96/
+  confidence: high
+  method: national statistics
+  note: ''
+- id: ind_coal_price
+  kz_value: 15
+  kz_unit: $/t
+  status: country
+  value: 25
+  unit: $/t
+  year: 2025
+  source: 'Antimonopoly service decision 08.07.2025: Kara-Keche 2,460 KGS/t incl. VAT 12%+NSP 2% (entity kg-coal-chp-regulated) -> 2,158 KGS ex-tax / 87.5 KGS/USD'
+  url: /opt/energy-platform/entities/kg/price_indicators.yaml
+  confidence: medium
+  method: entity + FX 87.5 KGS/USD
+  note: Franco-quarry; delivery to Bishkek adds ~3,000 KGS/t (~$35) - delivered ~$60.
+- id: ind_gas_price
+  kz_value: 250
+  kz_unit: $/thousand m³
+  status: country
+  value: 190
+  unit: $/thousand m³
+  year: 2025
+  source: Koregen import-parity estimate (Nikolai-approved 29.09.2026, TG 2784); end-user retail ~22.7-28 KGS/m3 incl VAT
+  url: /opt/energy-platform/entities/kg/price_indicators.yaml (kg-gas-import-parity)
+  confidence: low
+  method: entity estimate (parity)
+  note: Range 170-230.
+- id: ind_methane_price
+  kz_value: 150
+  kz_unit: $/thousand m³
+  status: country
+  value: 114
+  unit: $/thousand m³
+  year: 2025
+  source: 'estimate: KZ ratio methane/gas price (150/250=0.6) x country gas price'
+  url: null
+  confidence: low
+  method: estimate from KZ ratio
+  note: KZ methane price itself is an expert estimate.
+- id: ind_coal_power_capacity
+  kz_value: 13200
+  kz_unit: МВт
+  status: country
+  value: 812
+  unit: МВт
+  year: 2025
+  source: entity kg-bishkek-chp 812 MW (Osh CHP 50 MW runs gas/fuel oil, excluded)
+  url: /opt/energy-platform/entities/kg/plants.yaml
+  confidence: medium
+  method: Koregen plant registry
+  note: 'CHP: coal for heat+power.'
+- id: ind_coal_generation
+  kz_value: 88300
+  kz_unit: ГВт·ч/год
+  status: country
+  value: 1950
+  unit: ГВт·ч/год
+  year: 2022
+  source: upper bound = CT electricity-generation 1.95 Mt CO2e / 1.0 tCO2/MWh (KZ coal EF)
+  url: https://api.climatetrace.org/v6/country/emissions?countries=KGZ&since=2022&to=2022&subsectors=electricity-generation
+  confidence: low
+  method: estimate from CT emissions
+  note: 'Upper bound: part of CHP fuel is heat.'
+- id: ind_coal_fleet_emissions
+  kz_value: 135.3
+  kz_unit: Мт CO₂eq/год
+  status: country
+  value: 3.318
+  unit: Мт CO₂eq/год
+  year: 2023
+  source: Kyrgyzstan NID 2025 (inventory 1990-2023, AR5); category 1.A.1 energy industries (all fuels; Bishkek coal CHP dominant); Table 3.2, p.64
+  url: /opt/energy-platform/data/raw-pilot/unfccc/kg/kg_nid_2025_1990-2023_en.pdf
+  confidence: medium
+  method: official inventory
+  note: 'Includes heat from CHP; replaces the Climate TRACE 1.95 Mt. Cross-check Climate TRACE 2022 (third-party): 1.95 Mt.'
+- id: ind_nuclear_gen
+  kz_value: 47300000
+  kz_unit: МВт·ч/год
+  status: absent
+  value: 0
+  unit: МВт·ч/год
+  year: null
+  source: no nuclear power or credible program at scale
+  url: null
+  confidence: medium
+  method: n/a
+  note: ''
+- id: ind_coal_heat_supply
+  kz_value: 200000
+  kz_unit: тыс. Гкал/год
+  status: unknown
+  value: null
+  unit: null
+  year: null
+  source: null
+  url: null
+  confidence: low
+  method: null
+  note: KZ 200,000 kGcal (=200 M Gcal) is an expert estimate that looks inconsistent with KZ coal-heat CO2 (42 Mt placeholder). UZ total heat production 19.8 M Gcal Jan-Nov 2024 (trend.az, mostly gas);
+    no coal split. Recommend generator scales KZ value by coal-heat/KZ ratio or sets measure N/A.
+- id: ind_residential_heat
+  kz_value: 500000
+  kz_unit: тыс. Гкал/год
+  status: unknown
+  value: null
+  unit: null
+  year: null
+  source: null
+  url: null
+  confidence: low
+  method: null
+  note: 'KZ 500,000 kGcal expert estimate; no national heat balance retrievable (UZ 19.8 M Gcal produced Jan-Nov 2024 total). Tried: IEA energy profile, trend.az, JICA reports.'
+- id: ind_coal_heat_emissions
+  kz_value: 42
+  kz_unit: Мт CO₂eq/год
+  status: unknown
+  value: null
+  unit: null
+  year: null
+  source: null
+  url: null
+  confidence: low
+  method: null
+  note: 'KZ placeholder 42 Mt. Proxy upper bound: CT heat-plants (UZ 6.25 Mt, all fuels, mostly gas), CT other-solid-fuels (KG 0.62, TJ 0.82). Coal-specific split not published.'
+- id: ind_whr_capacity
+  kz_value: 5000
+  kz_unit: МВт
+  status: unknown
+  value: null
+  unit: null
+  year: null
+  source: null
+  url: null
+  confidence: low
+  method: null
+  note: 'KZ value is an expert estimate; no country source. Suggested scaling: KZ x (country 1.A.2 emissions / KZ 1.A.2 emissions) = 0.02.'
+- id: ind_industry_coal_heat_gas_capacity
+  kz_value: 1163
+  kz_unit: МВт(т)
+  status: unknown
+  value: null
+  unit: null
+  year: null
+  source: null
+  url: null
+  confidence: low
+  method: null
+  note: 'KZ value is an expert estimate; no country source. Suggested scaling: KZ x (country 1.A.2 emissions / KZ 1.A.2 emissions) = 0.02.'
+- id: ind_res_potential
+  kz_value: 100000
+  kz_unit: МВт
+  status: unknown
+  value: null
+  unit: null
+  year: null
+  source: null
+  url: null
+  confidence: low
+  method: null
+  note: No solar+wind MW potential found (OSCE chart ambiguous). Hydro-dominated systems; Koregen entities show 375 MW (KG) / 250 MW (TJ) solar already planned/built.
+- id: ind_coal_lhv
+  kz_value: 20
+  kz_unit: ГДж/т
+  status: country
+  value: 16.7
+  unit: ГДж/т
+  year: 2025
+  source: Kara-Keche B3 coal 3,900-4,200 kcal/kg x 4.1868 (entity kg-coal-chp-regulated method_note)
+  url: /opt/energy-platform/entities/kg/price_indicators.yaml
+  confidence: medium
+  method: entity
+  note: ''
+- id: sub_2.eor
+  kz_value: null
+  kz_unit: null
+  status: global
+  value: null
+  unit: null
+  year: null
+  source: library/kz/subsectors.yaml
+  url: null
+  confidence: null
+  method: n/a
+  note: 'Subsector 2.eor has no numeric pool/indicator in KZ library; nothing to localise (generator: emissions baseline for this subsector must come from its own ticket).'
+- id: sub_2.ammonia
+  kz_value: null
+  kz_unit: null
+  status: global
+  value: null
+  unit: null
+  year: null
+  source: library/kz/subsectors.yaml
+  url: null
+  confidence: null
+  method: n/a
+  note: 'Subsector 2.ammonia has no numeric pool/indicator in KZ library; nothing to localise (generator: emissions baseline for this subsector must come from its own ticket).'
+- id: sub_3.orchards
+  kz_value: null
+  kz_unit: null
+  status: global
+  value: null
+  unit: null
+  year: null
+  source: library/kz/subsectors.yaml
+  url: null
+  confidence: null
+  method: n/a
+  note: 'Subsector 3.orchards has no numeric pool/indicator in KZ library; nothing to localise (generator: emissions baseline for this subsector must come from its own ticket).'
+- id: sub_1.A.1.gas_power
+  kz_value: null
+  kz_unit: null
+  status: global
+  value: null
+  unit: null
+  year: null
+  source: library/kz/subsectors.yaml
+  url: null
+  confidence: null
+  method: n/a
+  note: 'Subsector 1.A.1.gas_power has no numeric pool/indicator in KZ library; nothing to localise (generator: emissions baseline for this subsector must come from its own ticket).'
+- id: sub_1.A.1.res_power
+  kz_value: null
+  kz_unit: null
+  status: global
+  value: null
+  unit: null
+  year: null
+  source: library/kz/subsectors.yaml
+  url: null
+  confidence: null
+  method: n/a
+  note: 'Subsector 1.A.1.res_power has no numeric pool/indicator in KZ library; nothing to localise (generator: emissions baseline for this subsector must come from its own ticket).'
+- id: sub_1.A.1.nuclear_power
+  kz_value: null
+  kz_unit: null
+  status: global
+  value: null
+  unit: null
+  year: null
+  source: library/kz/subsectors.yaml
+  url: null
+  confidence: null
+  method: n/a
+  note: 'Subsector 1.A.1.nuclear_power has no numeric pool/indicator in KZ library; nothing to localise (generator: emissions baseline for this subsector must come from its own ticket).'
