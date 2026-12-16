@@ -2,7 +2,7 @@
 obj_kz6_0:
   id: obj_kz6_0
   name:
-    ru: Heat pumps
+    ru: Тепловые насосы
     en: Heat pumps
   kind: structure
   capex_ud: 1750
@@ -11,14 +11,14 @@ obj_kz6_0:
 obj_kz6_1:
   id: obj_kz6_1
   name:
-    ru: Heat-network upgrade
+    ru: Модернизация тепловых сетей
     en: Heat-network upgrade
   kind: structure
   indicators: []
 obj_kz7_0:
   id: obj_kz7_0
   name:
-    ru: Electric boilers
+    ru: Электрокотлы
     en: Electric boilers
   kind: structure
   capex_ud: 150
@@ -27,7 +27,7 @@ obj_kz7_0:
 obj_kz9_0:
   id: obj_kz9_0
   name:
-    ru: Generators
+    ru: Генераторы
     en: Generators
   kind: structure
   capex_ud: 2500
@@ -36,27 +36,27 @@ obj_kz9_0:
 obj_kz10_0:
   id: obj_kz10_0
   name:
-    ru: Incremental cost of the EV fleet
+    ru: Удорожание парка электромобилей
     en: Incremental cost of the EV fleet
   kind: structure
   indicators:
     - key: capex_per_vehicle
       label:
-        ru: capex_per_vehicle
-        en: capex_per_vehicle
+        ru: Удельный CAPEX на автомобиль
+        en: Unit CAPEX per vehicle
       value: 5000
       unit: $/авто
 obj_kz10_1:
   id: obj_kz10_1
   name:
-    ru: Charging infrastructure
+    ru: Зарядная инфраструктура
     en: Charging infrastructure
   kind: structure
   indicators: []
 obj_kz1_0:
   id: obj_kz1_0
   name:
-    ru: Turbine & boiler upgrade
+    ru: Модернизация турбин и котлов
     en: Turbine & boiler upgrade
   kind: structure
   capex_ud: 500
@@ -65,21 +65,21 @@ obj_kz1_0:
 obj_kz1_1:
   id: obj_kz1_1
   name:
-    ru: Engineering & commissioning
+    ru: Проектирование и пусконаладка
     en: Engineering & commissioning
   kind: structure
   indicators: []
 obj_kz7_1:
   id: obj_kz7_1
   name:
-    ru: Grid expansion
+    ru: Расширение электросетей
     en: Grid expansion
   kind: structure
   indicators: []
 obj_kz11_0:
   id: obj_kz11_0
   name:
-    ru: Facade & roof insulation
+    ru: Утепление фасадов и кровли
     en: Facade & roof insulation
   kind: structure
   capex_ud: 100
@@ -88,40 +88,40 @@ obj_kz11_0:
 obj_kz11_1:
   id: obj_kz11_1
   name:
-    ru: Window & door replacement
+    ru: Замена окон и дверей
     en: Window & door replacement
   kind: structure
   indicators: []
 obj_kz12_0:
   id: obj_kz12_0
   name:
-    ru: Trunk & distribution gas pipelines
+    ru: Магистральные и распределительные газопроводы
     en: Trunk & distribution gas pipelines
   kind: structure
   indicators:
     - key: capex_ud_km
       label:
-        ru: capex_ud_km
-        en: capex_ud_km
+        ru: Удельный CAPEX на км газопровода
+        en: Unit CAPEX per km of pipeline
       value: 0.5
       unit: mUSD/км
 obj_kz12_1:
   id: obj_kz12_1
   name:
-    ru: Consumer connections
+    ru: Подключение потребителей
     en: Consumer connections
   kind: structure
   indicators:
     - key: capex_ud_conn
       label:
-        ru: capex_ud_conn
-        en: capex_ud_conn
+        ru: Удельный CAPEX на подключение
+        en: Unit CAPEX per connection
       value: 2
       unit: тыс. $/шт
 obj_kz13_0:
   id: obj_kz13_0
   name:
-    ru: Electric boilers
+    ru: Электрокотлы
     en: Electric boilers
   kind: structure
   capex_ud: 150
@@ -130,28 +130,28 @@ obj_kz13_0:
 obj_kz13_1:
   id: obj_kz13_1
   name:
-    ru: Grid expansion
+    ru: Расширение электросетей
     en: Grid expansion
   kind: structure
   indicators: []
 obj_kz13_2:
   id: obj_kz13_2
   name:
-    ru: Construction works & heat networks
+    ru: СМР и тепловые сети
     en: Construction works & heat networks
   kind: structure
   indicators: []
 obj_kz13_3:
   id: obj_kz13_3
   name:
-    ru: "Savings: boiler-house closures"
+    ru: "Экономия: закрытие котельных"
     en: "Savings: boiler-house closures"
   kind: modernization
   indicators: []
 obj_kz14_0:
   id: obj_kz14_0
   name:
-    ru: Survey & repair
+    ru: Обследование и ремонт
     en: Survey & repair
   kind: structure
   capex_ud: 8
@@ -160,7 +160,7 @@ obj_kz14_0:
 obj_kz14_1:
   id: obj_kz14_1
   name:
-    ru: OGI cameras & equipment
+    ru: ОГИ-камеры (OGI) и оборудование
     en: OGI cameras & equipment
   kind: structure
   capex_ud: 3
@@ -169,7 +169,7 @@ obj_kz14_1:
 obj_kz15_0:
   id: obj_kz15_0
   name:
-    ru: Gas-turbine plant & compressor equipment
+    ru: ГТЭС и компрессорное оборудование
     en: Gas-turbine plant & compressor equipment
   kind: structure
   capex_ud: 500
@@ -178,14 +178,14 @@ obj_kz15_0:
 obj_kz15_1:
   id: obj_kz15_1
   name:
-    ru: Feeder infrastructure
+    ru: Подводящая инфраструктура
     en: Feeder infrastructure
   kind: structure
   indicators: []
 obj_kz17_0:
   id: obj_kz17_0
   name:
-    ru: Gas-pipeline & compressor-station upgrade
+    ru: Модернизация газопроводов и компрессорных станций
     en: Gas-pipeline & compressor-station upgrade
   kind: structure
   capex_ud: 0.1
@@ -194,14 +194,14 @@ obj_kz17_0:
 obj_kz17_1:
   id: obj_kz17_1
   name:
-    ru: Satellite monitoring
+    ru: Спутниковый мониторинг
     en: Satellite monitoring
   kind: structure
   indicators: []
 obj_kz18_0:
   id: obj_kz18_0
   name:
-    ru: Plant upgrade
+    ru: Модернизация завода
     en: Plant upgrade
   kind: structure
   capex_ud: 50
@@ -210,7 +210,7 @@ obj_kz18_0:
 obj_kz19_0:
   id: obj_kz19_0
   name:
-    ru: CO₂ capture units
+    ru: Установки улавливания CO₂
     en: CO₂ capture units
   kind: structure
   capex_ud: 300
@@ -219,14 +219,14 @@ obj_kz19_0:
 obj_kz19_1:
   id: obj_kz19_1
   name:
-    ru: Transport & storage
+    ru: Транспортировка и хранение
     en: Transport & storage
   kind: structure
   indicators: []
 obj_kz21_0:
   id: obj_kz21_0
   name:
-    ru: Biogas plants
+    ru: Биогазовые установки
     en: Biogas plants
   kind: structure
   capex_ud: 0.5
@@ -235,14 +235,14 @@ obj_kz21_0:
 obj_kz21_1:
   id: obj_kz21_1
   name:
-    ru: Lagoon covers & infrastructure
+    ru: Покрытия лагун и инфраструктура
     en: Lagoon covers & infrastructure
   kind: structure
   indicators: []
 obj_kz22_0:
   id: obj_kz22_0
   name:
-    ru: GPS navigation & sensors
+    ru: GPS-навигация и датчики
     en: GPS navigation & sensors
   kind: structure
   capex_ud: 30
@@ -251,14 +251,14 @@ obj_kz22_0:
 obj_kz22_1:
   id: obj_kz22_1
   name:
-    ru: Training & agronomic support
+    ru: Обучение и агрономическое сопровождение
     en: Training & agronomic support
   kind: structure
   indicators: []
 obj_kz23_0:
   id: obj_kz23_0
   name:
-    ru: Pasture restoration
+    ru: Восстановление пастбищ
     en: Pasture restoration
   kind: structure
   capex_ud: 20
@@ -267,14 +267,14 @@ obj_kz23_0:
 obj_kz23_1:
   id: obj_kz23_1
   name:
-    ru: Rotational-grazing infrastructure
+    ru: Инфраструктура загонной пастьбы
     en: Rotational-grazing infrastructure
   kind: structure
   indicators: []
 obj_kz24_0:
   id: obj_kz24_0
   name:
-    ru: Seedlings, soil prep & planting
+    ru: Саженцы, подготовка почвы и посадка
     en: Seedlings, soil prep & planting
   kind: structure
   capex_ud: 2000
@@ -283,14 +283,14 @@ obj_kz24_0:
 obj_kz24_1:
   id: obj_kz24_1
   name:
-    ru: Nurseries & logistics
+    ru: Питомники и логистика
     en: Nurseries & logistics
   kind: structure
   indicators: []
 obj_kz25_0:
   id: obj_kz25_0
   name:
-    ru: Degassing systems
+    ru: Системы дегазации
     en: Degassing systems
   kind: structure
   capex_ud: 5
@@ -299,14 +299,14 @@ obj_kz25_0:
 obj_kz25_1:
   id: obj_kz25_1
   name:
-    ru: Reciprocating gas-engine generators
+    ru: Газопоршневые генераторы
     en: Reciprocating gas-engine generators
   kind: structure
   indicators: []
 obj_kz26_0:
   id: obj_kz26_0
   name:
-    ru: Wastewater-treatment-plant upgrade
+    ru: Модернизация очистных сооружений
     en: Wastewater-treatment-plant upgrade
   kind: structure
   capex_ud: 10
@@ -347,14 +347,14 @@ tech_coal_to_gas:
   indicators:
     - key: eff
       label:
-        ru: eff
-        en: eff
+        ru: КПД
+        en: Efficiency
       value: 0.5
       unit: fraction
 tech_gas_pipeline:
   id: tech_gas_pipeline
   name:
-    ru: Gas pipelines & connection
+    ru: Газопроводы и подключение
     en: Gas pipelines & connection
   kind: infrastructure
   description:
@@ -370,7 +370,7 @@ tech_gas_pipeline:
 tech_feed_dosing:
   id: tech_feed_dosing
   name:
-    ru: Dosing equipment
+    ru: Дозирующее оборудование
     en: Dosing equipment
   kind: structure
   description:
@@ -386,7 +386,7 @@ tech_feed_dosing:
 tech_feed_training:
   id: tech_feed_training
   name:
-    ru: Training & rollout
+    ru: Обучение и внедрение
     en: Training & rollout
   kind: practice
   description:
@@ -402,7 +402,7 @@ tech_feed_training:
 tech_feed_additive:
   id: tech_feed_additive
   name:
-    ru: Feed additives (3-NOP)
+    ru: Кормовые добавки (3-NOP)
     en: Feed additives (3-NOP)
   kind: practice
   description:
@@ -419,7 +419,7 @@ tech_feed_additive:
 tech_mine_degas:
   id: tech_mine_degas
   name:
-    ru: Degassing & utilization systems
+    ru: Системы дегазации и утилизации
     en: Degassing & utilization systems
   kind: infrastructure
   description:
@@ -433,52 +433,52 @@ tech_mine_degas:
 obj_kz3_0:
   id: obj_kz3_0
   name:
-    ru: Renewables
+    ru: ВИЭ
     en: Renewables
   kind: structure
   indicators:
     - key: capex_ud_solar
       label:
-        ru: capex_ud_solar
-        en: capex_ud_solar
+        ru: Удельный CAPEX СЭС
+        en: Unit CAPEX, solar
       value: 500
       unit: $/кВт
     - key: capex_ud_wind
       label:
-        ru: capex_ud_wind
-        en: capex_ud_wind
+        ru: Удельный CAPEX ВЭС
+        en: Unit CAPEX, wind
       value: 900
       unit: $/кВт
 obj_kz3_1:
   id: obj_kz3_1
   name:
-    ru: Grid & connection
+    ru: Сети и присоединение
     en: Grid & connection
   kind: structure
   indicators: []
 obj_kz4_0:
   id: obj_kz4_0
   name:
-    ru: Renewables (solar + wind)
+    ru: ВИЭ (солнце и ветер)
     en: Renewables (solar + wind)
   kind: structure
   indicators:
     - key: capex_ud_solar
       label:
-        ru: capex_ud_solar
-        en: capex_ud_solar
+        ru: Удельный CAPEX СЭС
+        en: Unit CAPEX, solar
       value: 500
       unit: $/кВт
     - key: capex_ud_wind
       label:
-        ru: capex_ud_wind
-        en: capex_ud_wind
+        ru: Удельный CAPEX ВЭС
+        en: Unit CAPEX, wind
       value: 900
       unit: $/кВт
 obj_kz4_1:
   id: obj_kz4_1
   name:
-    ru: Gas-turbine peaker
+    ru: Пиковая ГТУ
     en: Gas-turbine peaker
   kind: structure
   capex_ud: 1000
@@ -487,7 +487,7 @@ obj_kz4_1:
 obj_kz4_2:
   id: obj_kz4_2
   name:
-    ru: Avoided CHP upgrade
+    ru: Отказ от модернизации ТЭЦ
     en: Avoided CHP upgrade
   kind: modernization
   capex_ud: 1000
@@ -496,7 +496,7 @@ obj_kz4_2:
 obj_kz4_3:
   id: obj_kz4_3
   name:
-    ru: Boiler house
+    ru: Котельная
     en: Boiler house
   kind: structure
   capex_ud: 100
@@ -505,7 +505,7 @@ obj_kz4_3:
 obj_kz5_0:
   id: obj_kz5_0
   name:
-    ru: Nuclear plant construction
+    ru: Строительство АЭС
     en: Nuclear plant construction
   kind: structure
   capex_ud: 7700
@@ -514,33 +514,33 @@ obj_kz5_0:
 obj_kz8_0:
   id: obj_kz8_0
   name:
-    ru: Renewables (solar + wind)
+    ru: ВИЭ (солнце и ветер)
     en: Renewables (solar + wind)
   kind: structure
   indicators:
     - key: capex_ud_solar
       label:
-        ru: capex_ud_solar
-        en: capex_ud_solar
+        ru: Удельный CAPEX СЭС
+        en: Unit CAPEX, solar
       value: 500
       unit: $/кВт
     - key: capex_ud_wind
       label:
-        ru: capex_ud_wind
-        en: capex_ud_wind
+        ru: Удельный CAPEX ВЭС
+        en: Unit CAPEX, wind
       value: 900
       unit: $/кВт
 obj_kz8_1:
   id: obj_kz8_1
   name:
-    ru: Grid expansion (for peakers)
+    ru: Расширение электросетей (под пиковые ГТУ)
     en: Grid expansion (for peakers)
   kind: structure
   indicators: []
 obj_kz8_2:
   id: obj_kz8_2
   name:
-    ru: Avoided CHP construction
+    ru: Отказ от строительства ТЭЦ
     en: Avoided CHP construction
   kind: modernization
   capex_ud: 3000
@@ -549,7 +549,7 @@ obj_kz8_2:
 obj_kz8_3:
   id: obj_kz8_3
   name:
-    ru: Gas-turbine peaker
+    ru: Пиковая ГТУ
     en: Gas-turbine peaker
   kind: structure
   capex_ud: 1000
@@ -558,7 +558,7 @@ obj_kz8_3:
 obj_kz8_4:
   id: obj_kz8_4
   name:
-    ru: Boiler house
+    ru: Котельная
     en: Boiler house
   kind: structure
   capex_ud: 200
