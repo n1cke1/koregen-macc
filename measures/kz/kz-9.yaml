@@ -11,7 +11,7 @@ inputs:
     unit: доля
     value: 0.8
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -19,7 +19,7 @@ inputs:
     unit: МВт
     value: 2500
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -37,12 +37,12 @@ sectors:
 sources:
   inputs.cf:
     provenance:
-      citation: Ожидаемый КИУМ (Расчёты in_9_1)
+      citation: Ожидаемый КИУМ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   inputs.cap_mw:
     provenance:
-      citation: Потенциальная мощность ВЭР (Расчёты in_9_2)
+      citation: Потенциальная мощность ВЭР (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   materials[0].cost_musd:
@@ -60,7 +60,7 @@ sources:
       ref: in:cap_mw
       mode: reuse
     provenance:
-      citation: Потенциальная электрическая мощность ВЭР (Расчёты in_9_2)
+      citation: Потенциальная электрическая мощность ВЭР (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific

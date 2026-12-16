@@ -11,7 +11,7 @@ inputs:
     unit: доля
     value: 0.1
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -19,7 +19,7 @@ inputs:
     unit: шт
     value: 20
     provenance:
-      citation: Крупные города — кол-во полигонов под дегазацию (in_25_2)
+      citation: Крупные города — кол-во полигонов под дегазацию (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -43,7 +43,7 @@ inputs:
     unit: доля от CAPEX дегазации
     value: 0.4
     provenance:
-      citation: Газопоршневые генераторы (in_25_7)
+      citation: Газопоршневые генераторы (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -53,12 +53,12 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   inputs.n_sites:
     provenance:
-      citation: in_25_2
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -79,7 +79,7 @@ sources:
       source_type: expert_estimate
   inputs.generator_factor:
     provenance:
-      citation: in_25_7
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -90,7 +90,7 @@ sources:
       source_type: expert_estimate
   created_technologies[1].capex_musd:
     provenance:
-      citation: Генераторы = CAPEX дегазации × доля in_25_7
+      citation: Генераторы = CAPEX дегазации × доля (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
 computed:

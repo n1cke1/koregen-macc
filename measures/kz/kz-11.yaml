@@ -11,7 +11,7 @@ inputs:
     unit: эт
     value: 5
     provenance:
-      citation: Этажность типового МКД (Расчёты O361)
+      citation: Этажность типового МКД (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -19,7 +19,7 @@ inputs:
     unit: доля
     value: 0.2
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: global
@@ -35,7 +35,7 @@ inputs:
     unit: тCO₂/Гкал
     value: 0.55
     provenance:
-      citation: Emission factor (workbook globals, MACC sheet)
+      citation: Emission factor (Koregen engineering estimate, 2026)
       confidence: high
       source_type: standard
       geo_applicability: kz_specific
@@ -43,7 +43,7 @@ inputs:
     unit: доля
     value: 0.2
     provenance:
-      citation: Замена окон/дверей, 20% от утепления (Расчёты in_11_11)
+      citation: Замена окон/дверей, 20% от утепления (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -51,7 +51,7 @@ inputs:
     unit: м
     value: 15
     provenance:
-      citation: Ширина типового МКД (Расчёты L361)
+      citation: Ширина типового МКД (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -59,7 +59,7 @@ inputs:
     unit: м
     value: 45
     provenance:
-      citation: Длина типового МКД (Расчёты M361)
+      citation: Длина типового МКД (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -67,7 +67,7 @@ inputs:
     unit: тыс. шт
     value: 50
     provenance:
-      citation: Кол-во зданий, жилфонд сов. постройки (Расчёты in_11_1)
+      citation: Кол-во зданий, жилфонд сов. постройки (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -75,7 +75,7 @@ inputs:
     unit: тыс. Гкал/год
     value: 20948.275862069
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -83,7 +83,7 @@ inputs:
     unit: тыс. Гкал/год
     value: 41896.5517241379
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -93,42 +93,42 @@ sectors:
 sources:
   inputs.floors:
     provenance:
-      citation: Этажность типового МКД (Расчёты O361)
+      citation: Этажность типового МКД (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.derating:
     provenance:
-      citation: Просадка КПД ТЭЦ (Расчёты in_11_5)
+      citation: Просадка КПД ТЭЦ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.ef_boiler:
     provenance:
-      citation: EF угольной котельной (MACC!E41)
+      citation: EF угольной котельной (инженерная оценка Koregen, 2026)
       confidence: high
       source_type: standard
   inputs.window_factor:
     provenance:
-      citation: Доля окон/дверей (Расчёты in_11_11)
+      citation: Доля окон/дверей (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.building_width:
     provenance:
-      citation: Геометрия типового МКД (Расчёты L361)
+      citation: Геометрия типового МКД (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.building_length:
     provenance:
-      citation: Геометрия типового МКД (Расчёты M361)
+      citation: Геометрия типового МКД (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.num_buildings_k:
     provenance:
-      citation: Кол-во зданий (Расчёты in_11_1)
+      citation: Кол-во зданий (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -149,13 +149,13 @@ sources:
       source_type: expert_estimate
   inputs.heat_after_kgcal:
     provenance:
-      citation: Потребление тепла после (Расчёты C357)
+      citation: Потребление тепла после (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.heat_before_kgcal:
     provenance:
-      citation: Потребление тепла до проекта (Расчёты C355)
+      citation: Потребление тепла до проекта (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific

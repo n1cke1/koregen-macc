@@ -11,7 +11,7 @@ inputs:
     unit: COP
     value: 3.5
     provenance:
-      citation: COP промышленного ТН, зимний режим (Расчёты in_6_2)
+      citation: COP промышленного ТН, зимний режим (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -19,7 +19,7 @@ inputs:
     unit: доля
     value: 0.3
     provenance:
-      citation: КИУМ по теплу, отопительный сезон (Расчёты in_6_5)
+      citation: КИУМ по теплу, отопительный сезон (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -35,7 +35,7 @@ inputs:
     unit: тCO₂/Гкал
     value: 0.55
     provenance:
-      citation: Emission factor (workbook globals, MACC sheet)
+      citation: Emission factor (Koregen engineering estimate, 2026)
       confidence: high
       source_type: standard
       geo_applicability: kz_specific
@@ -43,7 +43,7 @@ inputs:
     unit: тыс. Гкал/год
     value: 9500
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -51,7 +51,7 @@ inputs:
     unit: доля
     value: 0.3
     provenance:
-      citation: Модернизация теплосетей, % от CAPEX ТН (Расчёты in_6_3)
+      citation: Модернизация теплосетей, % от CAPEX ТН (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -59,7 +59,7 @@ inputs:
     unit: доля
     value: 0.1
     provenance:
-      citation: Снижение потерь в теплосетях (Расчёты in_6_6)
+      citation: Снижение потерь в теплосетях (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -69,35 +69,35 @@ sectors:
 sources:
   inputs.cop:
     provenance:
-      citation: COP промышленного ТН (Расчёты in_6_2)
+      citation: COP промышленного ТН (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   inputs.heat_cf:
     provenance:
-      citation: КИУМ по теплу (Расчёты in_6_5)
+      citation: КИУМ по теплу (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.ef_boiler:
     provenance:
-      citation: EF угольной котельной/ТЭЦ (MACC!E41)
+      citation: EF угольной котельной/ТЭЦ (инженерная оценка Koregen, 2026)
       confidence: high
       source_type: standard
   inputs.heat_kgcal:
     provenance:
-      citation: Потенциал замещения тепловыми насосами (Расчёты C214)
+      citation: Потенциал замещения тепловыми насосами (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.net_factor:
     provenance:
-      citation: Модернизация теплосетей, % CAPEX (Расчёты in_6_3)
+      citation: Модернизация теплосетей, % CAPEX (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.loss_reduction:
     provenance:
-      citation: Снижение потерь в теплосетях (Расчёты in_6_6)
+      citation: Снижение потерь в теплосетях (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -126,7 +126,7 @@ sources:
       ref: hp_elec_mw
       mode: derived
     provenance:
-      citation: Электрическая мощность ТН (Расчёты C231)
+      citation: Электрическая мощность ТН (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific

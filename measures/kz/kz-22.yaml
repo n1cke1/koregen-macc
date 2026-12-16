@@ -11,7 +11,7 @@ inputs:
     unit: доля
     value: 0.1
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -19,7 +19,7 @@ inputs:
     unit: тыс. га
     value: 5000
     provenance:
-      citation: Зерновой пояс — площадь под точное земледелие (in_22_2)
+      citation: Зерновой пояс — площадь под точное земледелие (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -43,7 +43,7 @@ inputs:
     unit: mUSD
     value: 30
     provenance:
-      citation: Обучение и агрономическая поддержка (in_22_6)
+      citation: Обучение и агрономическая поддержка (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -53,12 +53,12 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   inputs.area_kha:
     provenance:
-      citation: in_22_2
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -69,7 +69,7 @@ sources:
       source_type: official_stat
   inputs.training_capex:
     provenance:
-      citation: in_22_6
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -90,7 +90,7 @@ sources:
       source_type: expert_estimate
   created_technologies[1].capex_musd:
     provenance:
-      citation: Обучение = вход in_22_6
+      citation: Обучение (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
 computed:

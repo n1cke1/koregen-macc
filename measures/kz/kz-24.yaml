@@ -11,7 +11,7 @@ inputs:
     unit: тыс. га
     value: 1000
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -27,7 +27,7 @@ inputs:
     unit: тCO₂/(га·год)
     value: 3
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -35,7 +35,7 @@ inputs:
     unit: доля
     value: 0.7
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -43,7 +43,7 @@ inputs:
     unit: доля от основного CAPEX
     value: 0.1
     provenance:
-      citation: Питомники и логистика (in_24_6)
+      citation: Питомники и логистика (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -53,22 +53,22 @@ sectors:
 sources:
   inputs.area_kha:
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
   inputs.seq_rate:
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
   inputs.survival:
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
   inputs.nursery_factor:
     provenance:
-      citation: in_24_6
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -89,7 +89,7 @@ sources:
       source_type: expert_estimate
   created_technologies[1].capex_musd:
     provenance:
-      citation: Питомники = основной CAPEX × доля in_24_6
+      citation: Питомники = основной CAPEX × доля (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
 computed:

@@ -11,7 +11,7 @@ inputs:
     unit: доля
     value: 0.15
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -19,7 +19,7 @@ inputs:
     unit: км/год
     value: 15000
     provenance:
-      citation: Средний пробег (Расчёты in_10_2)
+      citation: Средний пробег (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -35,7 +35,7 @@ inputs:
     unit: л/100км
     value: 8
     provenance:
-      citation: Расход ДВС (Расчёты in_10_3)
+      citation: Расход ДВС (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -43,7 +43,7 @@ inputs:
     unit: кгCO₂/л
     value: 2.31
     provenance:
-      citation: EF бензина, IPCC (Расчёты in_10_7)
+      citation: EF бензина, IPCC
       confidence: high
       source_type: standard
       geo_applicability: global
@@ -51,7 +51,7 @@ inputs:
     unit: $/авто
     value: 1000
     provenance:
-      citation: Стоимость зарядной инфраструктуры на 1 авто (Расчёты in_10_11)
+      citation: Стоимость зарядной инфраструктуры на 1 авто (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -67,7 +67,7 @@ inputs:
     unit: kt CO₂eq/yr
     value: 1880.7224025974
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -77,29 +77,29 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Доля мероприятия (Расчёты in_10_1)
+      citation: Доля мероприятия (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: official_stat
   inputs.mileage:
     provenance:
-      citation: Средний пробег (Расчёты in_10_2)
+      citation: Средний пробег (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.consumption:
     provenance:
-      citation: Расход ДВС (Расчёты in_10_3)
+      citation: Расход ДВС (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.ef_gasoline:
     provenance:
-      citation: EF бензина IPCC (Расчёты in_10_7)
+      citation: EF бензина IPCC
       confidence: high
       source_type: standard
   inputs.infra_per_car:
     provenance:
-      citation: Инфраструктура на авто (Расчёты in_10_11)
+      citation: Инфраструктура на авто (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -110,7 +110,7 @@ sources:
       source_type: official_stat
   inputs.grid_growth_kt:
     provenance:
-      citation: Рост выбросов энергосистемы от EV (Расчёты C330)
+      citation: Рост выбросов энергосистемы от EV (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -129,7 +129,7 @@ sources:
       ref: num_ev_k
       mode: derived
     provenance:
-      citation: Количество EV (Расчёты C331)
+      citation: Количество EV (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -138,7 +138,7 @@ sources:
       ref: num_ev_k
       mode: derived
     provenance:
-      citation: Количество EV (Расчёты C331)
+      citation: Количество EV (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific

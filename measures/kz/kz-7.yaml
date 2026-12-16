@@ -11,7 +11,7 @@ inputs:
     unit: доля
     value: 0.3
     provenance:
-      citation: КИУМ по теплу (Расчёты in_7_4)
+      citation: КИУМ по теплу (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -27,7 +27,7 @@ inputs:
     unit: тCO₂/Гкал
     value: 0.55
     provenance:
-      citation: EF угольной котельной/ТЭЦ (MACC!E41)
+      citation: EF угольной котельной/ТЭЦ (инженерная оценка Koregen, 2026)
       confidence: high
       source_type: standard
       geo_applicability: kz_specific
@@ -35,7 +35,7 @@ inputs:
     unit: доля
     value: 0.4
     provenance:
-      citation: Затраты на сети, % CAPEX котла (Расчёты in_7_2)
+      citation: Затраты на сети, % CAPEX котла (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -43,7 +43,7 @@ inputs:
     unit: доля
     value: 0.1
     provenance:
-      citation: Снижение потерь (Расчёты in_7_6)
+      citation: Снижение потерь (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -51,7 +51,7 @@ inputs:
     unit: тыс. Гкал/год
     value: 95000
     provenance:
-      citation: Общий объём производства тепла (Расчёты in_7_1)
+      citation: Общий объём производства тепла (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -59,7 +59,7 @@ inputs:
     unit: доля
     value: 0.6
     provenance:
-      citation: Доля перехода (Расчёты in_7_7)
+      citation: Доля перехода (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -69,24 +69,24 @@ sectors:
 sources:
   inputs.heat_cf:
     provenance:
-      citation: КИУМ по теплу (Расчёты in_7_4)
+      citation: КИУМ по теплу (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.ef_boiler:
     provenance:
-      citation: EF угольной котельной (MACC!E41)
+      citation: EF угольной котельной (инженерная оценка Koregen, 2026)
       confidence: high
       source_type: standard
   inputs.grid_factor:
     provenance:
-      citation: Затраты на сети (Расчёты in_7_2)
+      citation: Затраты на сети (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.loss_reduction:
     provenance:
-      citation: Снижение потерь (Расчёты in_7_6)
+      citation: Снижение потерь (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -107,13 +107,13 @@ sources:
       source_type: expert_estimate
   inputs.heat_total_kgcal:
     provenance:
-      citation: Общий объём тепла (Расчёты in_7_1)
+      citation: Общий объём тепла (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.transition_share:
     provenance:
-      citation: Доля перехода (Расчёты in_7_7)
+      citation: Доля перехода (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -122,7 +122,7 @@ sources:
       ref: eb_power_mw
       mode: derived
     provenance:
-      citation: Мощность электрокотлов (Расчёты C271)
+      citation: Мощность электрокотлов (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific

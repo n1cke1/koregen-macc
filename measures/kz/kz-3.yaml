@@ -51,7 +51,7 @@ inputs:
     unit: доля
     value: 0.15
     provenance:
-      citation: Затраты на сети и подключение, % от CAPEX оборудования (Расчёты in_3_4)
+      citation: Затраты на сети и подключение, % от CAPEX оборудования (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -59,7 +59,7 @@ inputs:
     unit: доля
     value: 0.25
     provenance:
-      citation: Доля солнца в ВИЭ-миксе (Расчёты in_3_3)
+      citation: Доля солнца в ВИЭ-миксе (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -74,27 +74,27 @@ sources:
       source_type: expert_estimate
   inputs.cap_mw:
     provenance:
-      citation: Вводимая мощность ВИЭ (Расчёты in_3_6)
+      citation: Вводимая мощность ВИЭ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   inputs.curtailment:
     provenance:
-      citation: Доля curtailment ВИЭ (Расчёты in_3_2)
+      citation: Доля curtailment ВИЭ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   inputs.grid_factor:
     provenance:
-      citation: Затраты на сети, % от CAPEX (Расчёты in_3_4)
+      citation: Затраты на сети, % от CAPEX (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   inputs.solar_share:
     provenance:
-      citation: Доля солнца в миксе (Расчёты in_3_3)
+      citation: Доля солнца в миксе (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   materials[0].cost_musd:
     provenance:
-      citation: ТОиР ВИЭ, 1.5% от CAPEX (Расчёты in_3_9)
+      citation: ТОиР ВИЭ, 1.5% от CAPEX (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   materials[1].cost_musd:
@@ -107,14 +107,14 @@ sources:
       ref: in:cap_mw
       mode: reuse
     provenance:
-      citation: Вводимая мощность ВИЭ, 10000 МВт (Расчёты in_3_6)
+      citation: Вводимая мощность ВИЭ, 10000 МВт (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   created_technologies[0].capex_musd:
     binding:
       mode: derived
     provenance:
-      citation: Уд. CAPEX солнце/ветер (IRENA 2023, MACC!E47/E48) × мощность
+      citation: Уд. CAPEX солнце/ветер (IRENA 2023) × мощность
       confidence: medium
       source_type: literature
   created_technologies[1].capex_musd:

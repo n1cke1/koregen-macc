@@ -19,7 +19,7 @@ inputs:
     unit: МВт
     value: 7000
     provenance:
-      citation: Замещаемая мощность угольной ТЭЦ (Расчёты in_4_8)
+      citation: Замещаемая мощность угольной ТЭЦ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -27,7 +27,7 @@ inputs:
     unit: МВт
     value: 7000
     provenance:
-      citation: Эквивалентная мощность ВИЭ (Расчёты C156)
+      citation: Эквивалентная мощность ВИЭ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -35,7 +35,7 @@ inputs:
     unit: ГВт·ч/год
     value: 12264
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -51,7 +51,7 @@ inputs:
     unit: МВт(т)
     value: 2800
     provenance:
-      citation: Тепловая мощность котельной (Расчёты C144)
+      citation: Тепловая мощность котельной (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -59,7 +59,7 @@ inputs:
     unit: ГВт·ч/год
     value: 33726
     provenance:
-      citation: Engineering premise (workbook «Расчёты»)
+      citation: Koregen engineering estimate, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -69,13 +69,13 @@ sectors:
 sources:
   inputs.cap_chp_mw:
     provenance:
-      citation: Мощность угольной ТЭЦ (Расчёты in_4_8)
+      citation: Мощность угольной ТЭЦ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.cap_res_mw:
     provenance:
-      citation: Эквивалентная мощность ВИЭ (Расчёты C156)
+      citation: Эквивалентная мощность ВИЭ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -86,7 +86,7 @@ sources:
       source_type: expert_estimate
   inputs.cap_boiler_mw:
     provenance:
-      citation: Тепловая мощность котельной (Расчёты C144)
+      citation: Тепловая мощность котельной (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -115,7 +115,7 @@ sources:
       ref: in:cap_res_mw
       mode: reuse
     provenance:
-      citation: Эквивалентная мощность ВИЭ (Расчёты C156)
+      citation: Эквивалентная мощность ВИЭ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -124,7 +124,7 @@ sources:
       ref: in:cap_chp_mw
       mode: reuse
     provenance:
-      citation: Мощность пикера = мощность ТЭЦ (Расчёты C157)
+      citation: Мощность пикера = мощность ТЭЦ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -133,7 +133,7 @@ sources:
       ref: in:cap_boiler_mw
       mode: reuse
     provenance:
-      citation: Тепловая мощность котельной (Расчёты C144)
+      citation: Тепловая мощность котельной (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -142,7 +142,7 @@ sources:
       ref: in:cap_chp_mw
       mode: reuse
     provenance:
-      citation: Замещаемая мощность ТЭЦ (Расчёты in_4_8)
+      citation: Замещаемая мощность ТЭЦ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
