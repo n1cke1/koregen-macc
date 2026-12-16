@@ -1,0 +1,32 @@
+# library section `platform` (tj) — Koregen platform numbers, cited as kgn:tj#<key>.
+# Written by scripts/sync-platform.ts from Koregen w6b-clones; do not edit by hand.
+country: tj
+rows:
+  - key: grid_ef_avg
+    value: 0.086
+    unit: tCO₂/MWh
+    label:
+      ru: Средний коэффициент выбросов энергосистемы Таджикистана (Koregen)
+      en: Tajikistan grid average emission factor (Koregen)
+    status_date: 2026-12-12
+    source:
+      repo: koregen
+      ref: w6b-clones
+      commit: ef57be83d0254cf5b1d4a85c11a4bbe64fd28bcc
+      path: site/lib/grid_ef.json
+      json_path: countries[cc=tj].koregen_avg
+      sha256: ae8ecbf48d674a7a245e0e155d81c67168ebe04389a7f2e2591b936dbfc9bb25
+  - key: discount_rate
+    value: 0.12
+    unit: fraction
+    label:
+      ru: Ставка дисконтирования, Таджикистан (допущение Koregen)
+      en: Discount rate, Tajikistan (Koregen assumption)
+    status_date: 2026-12-16
+    source:
+      repo: koregen
+      ref: w6b-clones
+      commit: 481d0a54816f2f972ad6cd45f4448fa108696104
+      path: site/lib/discount_rate.json
+      json_path: countries[cc=tj].discount_rate
+      sha256: b7acdbcb52d3ffc787b9037e3d1385bb54b5125a9a62791b7fda0dee566976e5
