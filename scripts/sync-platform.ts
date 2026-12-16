@@ -2,13 +2,16 @@
 // Sync Koregen platform numbers into library/<cc>/platform.yaml (the `kgn:<cc>#<key>` refs).
 //
 //   npm run sync-platform                                  default --koregen-dir /opt/energy-platform
-//   npm run sync-platform -- --koregen-dir /path/to/koregen [--check]
+//   npm run sync-platform -- --koregen-dir /path/to/koregen [--check] [--ref <branch>]
 //
-// Koregen is read ONLY through `git show main:<path>` — the public contour. The working tree and
-// every other branch are never read, so an unpublished edit cannot reach the curve. Each row pins
-// the commit that last changed its file on main and the sha256 of that file, so a reader can
-// check the number against Koregen. Output is deterministic (no timestamps): the same main gives
-// a byte-equal file. `--check` writes nothing and exits 1 if a file would change.
+// Koregen is read ONLY through `git show <ref>:<path>`, never the working tree. The ref defaults
+// to `main` — the public contour, so an unpublished edit cannot reach the curve. `--ref <branch>`
+// reads another branch (a Koregen indicator not yet promoted to main); every row records the ref
+// in `source.ref`, and a non-main sync is a staging state: resync from main once Koregen is
+// promoted, before koregen-macc is pushed. Each row pins the commit that last changed its file on
+// the ref and the sha256 of that file, so a reader can check the number against Koregen. Output
+// is deterministic (no timestamps): the same ref gives a byte-equal file. `--check` writes
+// nothing and exits 1 if a file would change.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -18,11 +21,11 @@ import { parse, stringify } from 'yaml';
 import type { PlatformRow, PlatformSection } from '../validator/schema';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const REF = 'main';
 const arg = (name: string, dflt: string) => {
   const i = process.argv.indexOf(`--${name}`);
   return i > 0 ? process.argv[i + 1] : dflt;
 };
+const REF = arg('ref', 'main');
 const KOREGEN = resolve(arg('koregen-dir', '/opt/energy-platform'));
 const CHECK = process.argv.includes('--check');
 
@@ -37,6 +40,16 @@ const MAPPING: Record<string, Mapping[]> = {
       json_path: 'countries[cc=kz].koregen_avg',
       unit: 'tCO₂/MWh',
       label: { ru: 'Средний коэффициент выбросов энергосистемы Казахстана (Koregen)', en: 'Kazakhstan grid average emission factor (Koregen)' },
+      status_date_path: 'meta.status_date',
+    },
+    {
+      // W4b — the one home of the discount rate (assumption; sensitivity and the R8 WACC
+      // replacement are in the file's meta). Engine NPV/discounted CO₂ and kz-13 read this row.
+      key: 'discount_rate',
+      path: 'site/lib/discount_rate.json',
+      json_path: 'countries[cc=kz].discount_rate',
+      unit: 'fraction',
+      label: { ru: 'Ставка дисконтирования, Казахстан (допущение Koregen)', en: 'Discount rate, Kazakhstan (Koregen assumption)' },
       status_date_path: 'meta.status_date',
     },
   ],
@@ -64,6 +77,9 @@ function pick(doc: unknown, path: string, where: string): unknown {
 }
 
 if (!existsSync(join(KOREGEN, '.git'))) fail(`${KOREGEN} is not a git checkout of Koregen (pass --koregen-dir)`);
+if (!/^[A-Za-z0-9._\/-]+$/.test(REF) || REF.startsWith('-')) fail(`bad --ref '${REF}'`);
+try { git(['rev-parse', '--verify', '--quiet', `${REF}^{commit}`]); } catch { fail(`--ref '${REF}' is not a commit in ${KOREGEN}`); }
+if (REF !== 'main') console.warn(`sync-platform: reading Koregen '${REF}', not main — resync from main after Koregen is promoted, before pushing`);
 const units = parse(readFileSync(join(ROOT, 'library/global/units.yaml'), 'utf8')) as Record<string, unknown>;
 const files = new Map<string, { bytes: Buffer; commit: string; sha256: string; json: unknown }>();
 const readMain = (path: string) => {

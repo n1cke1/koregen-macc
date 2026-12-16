@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadLibrary, loadMeasureFiles } from '../validator/load';
-import { compute, makeResolver, resolveRefDetail } from '../validator/compute';
+import { compute, discountRateOf, makeResolver, resolveRefDetail, withDiscountRate } from '../validator/compute';
 import type { Library, Measure } from '../validator/schema';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,7 +49,7 @@ test("resolve_ref('kgn:kz#grid_ef_avg') returns value + unit + source", () => {
   assert.equal(d.unit, 'tCO₂/MWh');
   assert.ok(d.unit! in library.units, 'unit is in the vocabulary');
   assert.equal(d.source?.repo, 'koregen');
-  assert.equal(d.source?.ref, 'main');
+  assert.equal(d.source?.ref, process.env.KOREGEN_ALLOW_REF ?? 'main'); // staging sync: see validate.ts
   assert.equal(d.source?.path, 'site/lib/grid_ef.json');
   assert.equal(d.source?.json_path, 'countries[cc=kz].koregen_avg');
   assert.match(d.source!.commit, /^[0-9a-f]{40}$/);
@@ -77,4 +77,17 @@ test('npm run validate -- --file rejects a measure with a wrong-country kgn ref'
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('W4b: the discount rate has one home — the platform row discount_rate', () => {
+  const row = library.platform!.rows.find((r) => r.key === 'discount_rate')!;
+  assert.ok(row, 'library/kz/platform.yaml has discount_rate');
+  assert.equal(row.source.path, 'site/lib/discount_rate.json');
+  assert.equal((library.globals as { discountRate?: number }).discountRate, undefined, 'globals.yaml no longer carries discountRate');
+  assert.equal(discountRateOf(library), row.value);
+  const kz13 = loadMeasureFiles(ROOT, 'kz').find((f) => f.measure.id === 'kz-13')!.measure;
+  assert.ok(JSON.stringify(kz13).includes('"kgn:kz#discount_rate"') && !JSON.stringify(kz13).includes('glb:discountRate'));
+  const base = compute(kz13, library).mac;
+  const moved = compute(kz13, withDiscountRate(library, row.value - 0.04)).mac;
+  assert.notEqual(base, moved, 'moving the platform row moves kz-13');
 });

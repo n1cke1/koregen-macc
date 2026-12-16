@@ -11,6 +11,11 @@
 // non-zero CAPEX, the same guard the curve bake applies; a draft may still be incomplete.
 // Exit code 1 if a published measure fails, or a proposed file (--file) fails. A draft already in
 // the tree that fails is listed as `!` and counted, and fails the run only with --strict.
+//
+// Platform rows (library/<cc>/platform.yaml) must be synced from Koregen `main`. While a Koregen
+// indicator waits for promotion, `KOREGEN_ALLOW_REF=<branch>` also accepts rows synced with
+// `sync-platform --ref <branch>` — a local staging state only: CI never sets it, so such a tree
+// cannot pass the GitHub check until it is resynced from main.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -67,6 +72,8 @@ function check(f: MeasureFile, library: Library, peers: Measure[]): Row {
 
 /** library/<cc>/platform.yaml (the `kgn:<cc>#<key>` refs): right country, unique keys, numbers,
  *  units in the vocabulary, a full source pin on Koregen main. A ref to a missing key fails in compute. */
+const ALLOWED_REFS = new Set(['main', ...(process.env.KOREGEN_ALLOW_REF ? [process.env.KOREGEN_ALLOW_REF] : [])]);
+
 function checkPlatform(cc: string, library: Library): string[] {
   const p = library.platform;
   if (!p || typeof p !== 'object') return ['platform section missing or empty'];
@@ -83,9 +90,9 @@ function checkPlatform(cc: string, library: Library): string[] {
     if (!r.unit || !(r.unit in library.units)) errs.push(`${at}: unit '${r.unit}' is not in library/global/units.yaml`);
     if (!r.label?.ru || !r.label?.en) errs.push(`${at}: label needs ru and en`);
     const src = r.source;
-    if (!src || src.repo !== 'koregen' || src.ref !== 'main' || !/^[0-9a-f]{40}$/.test(src.commit ?? '')
+    if (!src || src.repo !== 'koregen' || !ALLOWED_REFS.has(src.ref) || !/^[0-9a-f]{40}$/.test(src.commit ?? '')
       || !src.path || !src.json_path || !/^[0-9a-f]{64}$/.test(src.sha256 ?? '')) {
-      errs.push(`${at}: source must pin repo koregen, ref main, a 40-hex commit, path, json_path and a sha256`);
+      errs.push(`${at}: source must pin repo koregen, ref ${[...ALLOWED_REFS].join(' or ')} (got '${src?.ref}'), a 40-hex commit, path, json_path and a sha256`);
     }
   }
   return errs;

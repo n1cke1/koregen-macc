@@ -1,5 +1,5 @@
 # library section `platform` (kz) — Koregen platform numbers, cited as kgn:kz#<key>.
-# Written by scripts/sync-platform.ts from Koregen main; do not edit by hand.
+# Written by scripts/sync-platform.ts from Koregen w4b-discount; do not edit by hand.
 country: kz
 rows:
   - key: grid_ef_avg
@@ -11,8 +11,22 @@ rows:
     status_date: 2026-12-12
     source:
       repo: koregen
-      ref: main
+      ref: w4b-discount
       commit: ef57be83d0254cf5b1d4a85c11a4bbe64fd28bcc
       path: site/lib/grid_ef.json
       json_path: countries[cc=kz].koregen_avg
       sha256: ae8ecbf48d674a7a245e0e155d81c67168ebe04389a7f2e2591b936dbfc9bb25
+  - key: discount_rate
+    value: 0.12
+    unit: fraction
+    label:
+      ru: Ставка дисконтирования, Казахстан (допущение Koregen)
+      en: Discount rate, Kazakhstan (Koregen assumption)
+    status_date: 2026-12-16
+    source:
+      repo: koregen
+      ref: w4b-discount
+      commit: 24886d5572bf99161854f0249323a7ce36bae08c
+      path: site/lib/discount_rate.json
+      json_path: countries[cc=kz].discount_rate
+      sha256: cd67be8a58b9495ea3a30db7e12dc6bac8c3c64773c8072a637afc4e20139ff9

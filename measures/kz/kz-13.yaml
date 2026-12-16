@@ -251,7 +251,7 @@ computed:
       args:
         - op: pv
           args:
-            - ref: glb:discountRate
+            - ref: kgn:kz#discount_rate
             - ref: lifetime
             - ref: avoided_pmt
         - -1

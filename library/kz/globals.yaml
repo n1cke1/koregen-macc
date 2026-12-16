@@ -1,2 +1,3 @@
 # library section `globals` (kz)
-discountRate: 0.12
+# The discount rate moved to the Koregen platform (W4b): kgn:kz#discount_rate, library/kz/platform.yaml.
+{}

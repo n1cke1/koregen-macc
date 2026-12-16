@@ -14,8 +14,8 @@ and where every number comes from. The curve is computed from these files.
 measures/kz/<id>.yaml        one measure per file; `scope: published` is on the curve, `scope: draft` is not
 library/global/*.yaml        units, unit bridges, checks, formula templates, editor help
 library/kz/*.yaml            resources and prices, technologies, products, reference corridors,
-                             indicators, subsectors (BTR1 baselines), globals (discount rate)
-library/kz/platform.yaml     Koregen platform numbers (kgn:kz#<key>), synced from Koregen main
+                             indicators, subsectors (BTR1 baselines), globals (scalars; empty since W4b)
+library/kz/platform.yaml     Koregen platform numbers (kgn:kz#<key>: grid EF, discount rate), synced from Koregen main
                              by scripts/sync-platform.ts (commit + sha256 pinned per row)
 validator/                   the code that checks a measure against the library (TypeScript)
 scripts/validate.ts          run the validator over the tree or over one file
