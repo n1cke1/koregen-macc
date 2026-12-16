@@ -889,16 +889,15 @@
 - id: ind_coal_heat_supply
   kz_value: 200000
   kz_unit: тыс. Гкал/год
-  status: unknown
-  value: null
-  unit: null
-  year: null
-  source: null
-  url: null
+  status: country
+  value: 411
+  unit: тыс. Гкал/год
+  year: 2020
+  source: 'Dushanbe-2 CHP heat output 2020: 411 000 Gcal (with 1.4 TWh electricity); Asia-Plus, 2021-01-19. Dushanbe-1 and Yavan burn gas/mazut, not coal'
+  url: https://asiaplus.news/?p=304265
   confidence: low
-  method: null
-  note: KZ 200,000 kGcal (=200 M Gcal) is an expert estimate that looks inconsistent with KZ coal-heat CO2 (42 Mt placeholder). UZ total heat production 19.8 M Gcal Jan-Nov 2024 (trend.az, mostly gas);
-    no coal split. Recommend generator scales KZ value by coal-heat/KZ ratio or sets measure N/A.
+  method: single plant output (the only coal CHP of the country); critic-tj W6e, 2026-12-17
+  note: 'Only the coal CHP heat; coal boilers outside the CHP are not counted (no data). Replaces the scaled KZ proxy (2910 kGcal), which was 7x the plant output.'
 - id: ind_residential_heat
   kz_value: 500000
   kz_unit: тыс. Гкал/год
@@ -926,15 +925,15 @@
 - id: ind_whr_capacity
   kz_value: 5000
   kz_unit: МВт
-  status: unknown
-  value: null
-  unit: null
-  year: null
-  source: null
-  url: null
+  status: country
+  value: 19
+  unit: МВт
+  year: 2023
+  source: 'Cement waste-heat power: cement output 4.45 Mt (2023, Min. of Industry via CemNet/Asia-Plus) x ~30 kWh/t clinker-line WHR yield / 7000 h = ~19 MW; other industry (TALCO aluminium, coal kilns) not counted'
+  url: https://cemnet.com/News/story/178618/tajikistan-sees-2-drop-in-cement-production.html
   confidence: low
-  method: null
-  note: 'KZ value is an expert estimate; no country source. Suggested scaling: KZ x (country 1.A.2 emissions / KZ 1.A.2 emissions) = 0.06.'
+  method: engineering estimate; critic-tj W6e, 2026-12-17
+  note: 'Replaces the scaled KZ proxy (239 MW), which would be ~4% of national generation. 30 kWh/t is a typical dry-process WHR yield (assumption, not a TJ measurement).'
 - id: ind_industry_coal_heat_gas_capacity
   kz_value: 1163
   kz_unit: МВт(т)
