@@ -9,11 +9,13 @@
 // indicators (prices, LHV, …) reset to KZ, then with the grid EF reset to KZ; the reset that brings the
 // MAC closest back to KZ names the driver. If neither does, the driver is the volume structure
 // (inputs or amounts that do not scale with the pool: fixed costs, transferred shares, proxies).
+// W6d: a measure with a `review` block shows its status and note; a `rejected` one is listed with its
+// note but is off the sums, the pool check and the MAC flags (it is off every curve).
 import { writeFileSync } from 'node:fs';
 import { compute } from '../validator/compute';
 import { loadLibrary, loadMeasureFiles } from '../validator/load';
 import type { Library, Measure } from '../validator/schema';
-import { CLONE_COUNTRIES, COUNTRY_NAME, ROOT, loadCountryData, loadKz, planCountry, poolOf, type ClonePlan } from './clone-lib';
+import { CLONE_COUNTRIES, COUNTRY_NAME, FUEL_RULES, ROOT, fuelParams, loadCountryData, loadFuelCfg, loadKz, planCountry, poolOf, type ClonePlan } from './clone-lib';
 
 const out = (() => { const i = process.argv.indexOf('--out'); return i > 0 ? process.argv[i + 1] : null; })();
 
@@ -27,6 +29,7 @@ const INVENTORY: Record<string, { mt: number; src: string }> = {
 };
 
 interface Cell { abat: number; capex: number; mac: number }
+type Review = NonNullable<Measure['review']>;
 const calc = (m: Measure, lib: Library): Cell => { const c = compute(m, lib); return { abat: c.abatementKt, capex: c.capex, mac: c.mac }; };
 const f0 = (x: number) => (Math.abs(x) >= 100 ? x.toFixed(0) : Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(2));
 const fmac = (x: number) => x.toFixed(0);
@@ -48,7 +51,7 @@ const flags: Array<{ cc: string; id: string; kzMac: number; mac: number; why: st
 const summary: string[] = [];
 const poolLines: string[] = [];
 let overPool = 0;
-const perCountry: Record<string, { plans: ClonePlan[]; cells: Map<string, Cell> }> = {};
+const perCountry: Record<string, { plans: ClonePlan[]; cells: Map<string, Cell>; reviews: Map<string, Review>; gone: Map<string, ClonePlan> }> = {};
 
 for (const cc of CLONE_COUNTRIES) {
   const { plans } = planCountry(ROOT, cc);
@@ -56,11 +59,15 @@ for (const cc of CLONE_COUNTRIES) {
   const files = new Map(loadMeasureFiles(ROOT, cc).map((f) => [f.measure.id, f.measure]));
   const data = loadCountryData(ROOT, cc);
   const cells = new Map<string, Cell>();
+  const reviews = new Map<string, Review>();
   for (const p of plans) {
+    const f = files.get(p.id);
+    if (f?.review) reviews.set(p.kzId, f.review);
     if (p.status === 'n/a') continue;
-    const m = files.get(p.id);
+    const m = f;
     if (!m) throw new Error(`measures/${cc}/${p.id}.yaml missing — run npm run clone-country -- ${cc}`);
     const c = calc(m, lib);
+    if (m.review?.status === 'rejected') { cells.set(p.kzId, c); continue; }
     cells.set(p.kzId, c);
     const poolKt = (p.pool?.cc ?? 0) * 1000;
     if (c.abat > poolKt + 1e-6) { overPool++; console.error(`OVER POOL ${p.id}: ${c.abat.toFixed(1)} kt > pool ${poolKt.toFixed(1)} kt (${p.pool?.note})`); }
@@ -76,21 +83,30 @@ for (const cc of CLONE_COUNTRIES) {
         && lib.indicators.find((j) => j.id === i.id)!.value !== i.value).map((i) => `${i.owner_ref} ${i.key} ${i.value}→${lib.indicators.find((j) => j.id === i.id)!.value}`);
       const gridTxt = `grid EF ${kzGrid}→${lib.platform!.rows.find((r) => r.key === 'grid_ef_avg')!.value}`;
       let why: string;
-      if (dist(both) > 0.5 * dist(c.mac)) why = `volume structure (fixed or unscaled items, transferred inputs; MAC with KZ prices+EF ${fmac(both)})`;
+      const rule = FUEL_RULES[p.kzId];
+      const fp = rule ? fuelParams(kz, data, loadFuelCfg(ROOT, cc)) : null;
+      // The fuel savings of a rule measure are literals priced at the country's marginal fuel (W6d), so resetting
+      // the resource indicators does not move them: name the fuel instead.
+      if (rule && fp && dist(both) > 0.5 * dist(c.mac) && Object.values(rule.savings).length) {
+        const f = fp[Object.values(rule.savings)[0]];
+        why = `marginal fuel ${f.text}: ${fmac(f.rho)} $/tCO2 vs KZ coal ${fmac(fp.kz.rho)} (savings are literals repriced by the generator)`;
+      } else if (dist(both) > 0.5 * dist(c.mac)) why = `volume structure (fixed or unscaled items, transferred inputs; MAC with KZ prices+EF ${fmac(both)})`;
       else if (dist(fuel) <= dist(grid)) why = `price/fuel: ${fuelIds.join(', ') || 'resource indicators'} (MAC at KZ prices ${fmac(fuel)})`;
       else why = `${gridTxt} (MAC at KZ grid EF ${fmac(grid)})`;
       flags.push({ cc, id: p.id, kzMac: k.mac, mac: c.mac, why: `${flip ? 'sign flip' : `×${ratio.toFixed(1)}`}; ${why}`, size: flip ? 1e9 : Math.max(ratio, 1 / ratio) });
     }
   }
-  perCountry[cc] = { plans, cells };
+  perCountry[cc] = { plans, cells, reviews, gone: new Map() };
 
-  // Sums vs. pools and the inventory.
-  const total = [...cells.values()].reduce((s, c) => s + c.abat, 0);
+  // Sums vs. pools and the inventory (rejected measures are off).
+  const live = (id: string) => reviews.get(id)?.status !== 'rejected';
+  const total = [...cells].filter(([id]) => live(id)).reduce((s, [, c]) => s + c.abat, 0);
   const n = (s: string) => plans.filter((p) => p.status === s).length;
-  summary.push(`| ${cc.toUpperCase()} | ${plans.filter((p) => p.status !== 'n/a').length} | ${n('auto')} | ${n('scaled')} | ${n('research')} | ${n('n/a')} | ${f0(total / 1000)} | ${INVENTORY[cc].mt} (${INVENTORY[cc].src}) | ${(100 * total / 1000 / INVENTORY[cc].mt).toFixed(1)} % |`);
+  const rv = (s: string) => [...reviews.values()].filter((x) => x.status === s).length;
+  summary.push(`| ${cc.toUpperCase()} | ${plans.filter((p) => p.status !== 'n/a').length} | ${n('auto')} | ${n('scaled')} | ${n('research')} | ${n('n/a')} | ${rv('reviewed')} / ${rv('rejected')} / ${rv('needs_data')} | ${f0(total / 1000)} | ${INVENTORY[cc].mt} (${INVENTORY[cc].src}) | ${(100 * total / 1000 / INVENTORY[cc].mt).toFixed(1)} % |`);
   const bySub = new Map<string, { kt: number; ids: string[]; pool: number; note: string }>();
   for (const p of plans) {
-    if (p.status === 'n/a') continue;
+    if (p.status === 'n/a' || !live(p.kzId)) continue;
     const sub = p.pool!.sub;
     const e = bySub.get(sub) ?? { kt: 0, ids: [], pool: p.pool!.cc, note: p.pool!.status === 'proxy' ? ' (proxy)' : '' };
     e.kt += cells.get(p.kzId)!.abat; e.ids.push(p.id.split('-')[1]);
@@ -106,15 +122,16 @@ for (const cc of CLONE_COUNTRIES) {
 {
   const total = [...kzCells.values()].reduce((s, c) => s + c.abat, 0);
   const pub = kz.measures.filter((m) => m.scope === 'published').reduce((s, m) => s + kzCells.get(m.id)!.abat, 0);
-  summary.unshift(`| KZ (ref.) | ${kz.measures.length} | — | — | — | — | ${f0(total / 1000)} (published ${f0(pub / 1000)}) | ${INVENTORY.kz.mt} (${INVENTORY.kz.src}) | ${(100 * total / 1000 / INVENTORY.kz.mt).toFixed(1)} % |`);
+  summary.unshift(`| KZ (ref.) | ${kz.measures.length} | — | — | — | — | — | ${f0(total / 1000)} (published ${f0(pub / 1000)}) | ${INVENTORY.kz.mt} (${INVENTORY.kz.src}) | ${(100 * total / 1000 / INVENTORY.kz.mt).toFixed(1)} % |`);
 }
 
 const H = (s: string) => lines.push(s);
-H('# KZ measures cloned to UZ, KG, TJ, TM (W6b)');
+H('# KZ measures cloned to UZ, KG, TJ, TM (W6b, rules W6d)');
 H('');
-H('Generated by `koregen-macc/scripts/clones-table.ts` from the tree of branch `w6b-clones`; regenerate, do not edit.');
+H('Generated by `koregen-macc/scripts/clones-table.ts` from the tree of branch `w6d-rules`; regenerate, do not edit.');
 H('Every clone is `scope: draft` (`measures/<cc>/<cc>-N.yaml`, `derived_from: kz-N`), off every published curve.');
-H('Rules: `scripts/clone-lib.ts`. Pools from the national inventories (`sources/country-data/<cc>.yaml`).');
+H('Rules: `scripts/clone-lib.ts` (a-e of W6d: displaced fuel, nuclear, gas pools, amounts, 1.A.1 split). Pools from the national inventories (`sources/country-data/<cc>.yaml`, `marginal-fuel.yaml`).');
+H('A measure file with a `review` block (reviewed / rejected / needs_data) is never rewritten by the generator; `rejected` is struck through and is off the sums, the pool check and every curve.');
 H('');
 H('Status: **auto** = only pool / EF / price substitution · **scaled** = KZ absolute volumes (capacities, counts, mUSD amounts) × the pool ratio country/KZ ·');
 H('**research** = a key input is unknown for the country (scaled proxy) or transferred and decisive · **n/a** = not generated (reason).');
@@ -122,8 +139,8 @@ H('Cells: abatement kt/yr · CAPEX mUSD · MAC $/t.');
 H('');
 H('## Per country');
 H('');
-H('| country | generated | auto | scaled | research | n/a | abatement, Mt/yr | inventory total w/o LULUCF, Mt | share |');
-H('|---|---|---|---|---|---|---|---|---|');
+H('| country | generated | auto | scaled | research | n/a | review: reviewed / rejected / needs_data | abatement, Mt/yr | inventory total w/o LULUCF, Mt | share |');
+H('|---|---|---|---|---|---|---|---|---|---|');
 for (const s of summary) H(s);
 H('');
 H('The clones of one subsector overlap (KZ too): several measures draw on the same pool, so the sum is an upper bound, not an additive potential.');
@@ -137,8 +154,11 @@ for (const m of kz.measures) {
   const row = [`${m.id} ${m.name.en}${m.scope === 'draft' ? ' *(KZ draft)*' : ''}`, cell(kzCells.get(m.id)!)];
   for (const cc of CLONE_COUNTRIES) {
     const p = perCountry[cc].plans.find((x) => x.kzId === m.id)!;
-    if (p.status === 'n/a') row.push(`n/a: ${p.reasons.join('; ')}`);
-    else row.push(`${cell(perCountry[cc].cells.get(m.id)!)} · **${p.status}**`);
+    const rev = perCountry[cc].reviews.get(m.id);
+    const note = rev ? ` · review **${rev.status}**: ${rev.note}` : '';
+    if (p.status === 'n/a') row.push(`n/a: ${p.reasons.join('; ')}${note}`);
+    else if (rev?.status === 'rejected') row.push(`~~${cell(perCountry[cc].cells.get(m.id)!)}~~${note}`);
+    else row.push(`${cell(perCountry[cc].cells.get(m.id)!)} · **${p.status}**${note}`);
   }
   H(`| ${row.join(' | ')} |`);
 }

@@ -1,0 +1,78 @@
+# Marginal fuel of power and heat per country (W6d) — input of scripts/clone-lib.ts, read next to <cc>.yaml.
+#
+# fuel     the fuel that fuel-saving measures in the power / heat sector displace (coal | gas).
+# pool_mt  Mt CO2/yr of the power (heat) generation burning that fuel — the emission pool the measures of that
+#          sector draw on:
+#            fuel coal  → replaces the value of ind_coal_fleet_emissions (power) / ind_coal_heat_emissions (heat)
+#                         of <cc>.yaml: the inventory 1.A.1 total (power + heat, all fuels) is split once, so
+#                         power measures (kz-1…9) and heat measures (kz-6, kz-7) no longer share one pool;
+#            fuel gas   → new library rows ind_gas_power_emissions / ind_gas_heat_emissions (+ generation / heat
+#                         supply limits derived from the pool), subsectors 1.A.1.gas_power / 1.A.1.gas_heat.
+# boiler_ef  tCO2 per Gcal of heat from the marginal fuel (KZ coal boiler 0.55); gas = IPCC 56.1 kg/GJ
+#          (library ind_gas_comb) × 4.1868 GJ/Gcal / boiler efficiency 0.90 (assumption).
+# nuclear.cap_mw  unit size of the nuclear measure (kz-5) — a real project, not the coal-pool ratio.
+# Sources: the inventory split uses the Climate TRACE sub-sector numbers quoted in the notes of <cc>.yaml
+# (ind_coal_fleet_emissions, ind_coal_generation) as shares only; the totals are the national inventories.
+uz:
+  power:
+    fuel: gas
+    pool_mt: 31.5
+    source: >-
+      UZ BTR1 1.A.1 power and heat 42.5 Mt (39.2% x 108.382 Mt, p.15; all fuels) split power : heat = CT electricity
+      42.3 : CT heat-plants 6.25 (uz.yaml#ind_coal_fleet_emissions, #ind_coal_heat_emissions notes) -> power 37.0 Mt,
+      minus the coal estimate 5.5 Mt (ind_coal_fleet_emissions) = 31.5 Mt gas and other fuels
+    confidence: low
+  heat:
+    fuel: gas
+    pool_mt: 5.47
+    boiler_ef: 0.261
+    source: >-
+      UZ BTR1 1.A.1 42.5 Mt x 6.25 / (42.3 + 6.25) = 5.47 Mt (district heat plants, mostly gas); boiler EF 56.1 kg/GJ x
+      4.1868 GJ/Gcal / 0.90
+    confidence: low
+  nuclear:
+    cap_mw: 2000
+    source: >-
+      2 x VVER-1000 units of the Rosatom project (Jizzakh); the plan of up to 17 TWh/yr by 2034-35
+      (uz.yaml#ind_nuclear_gen) is 2.3 GW at 85% load factor; the small-reactor part is not modelled
+    confidence: low
+kg:
+  power:
+    fuel: coal
+    pool_mt: 1.95
+    source: >-
+      KG NID 2025 1.A.1 3.318 Mt (all fuels, Bishkek coal CHP; kg.yaml#ind_coal_fleet_emissions) split power : heat;
+      power = Climate TRACE electricity-generation 1.95 Mt (kg.yaml#ind_coal_generation note)
+    confidence: low
+  heat:
+    fuel: coal
+    pool_mt: 1.368
+    boiler_ef: 0.55
+    source: KG NID 2025 1.A.1 3.318 Mt minus power 1.95 Mt = 1.368 Mt (CHP heat and heat-only boilers); coal boiler EF as KZ
+    confidence: low
+tj:
+  power:
+    fuel: coal
+    pool_mt: 1.08
+    source: >-
+      TJ BTR1 1.A.1 1.691 Mt (all fuels incl. gas/mazut CHP; tj.yaml#ind_coal_fleet_emissions) split power : heat;
+      power = Climate TRACE electricity-generation 1.08 Mt (tj.yaml#ind_coal_generation note)
+    confidence: low
+  heat:
+    fuel: coal
+    pool_mt: 0.611
+    boiler_ef: 0.55
+    source: TJ BTR1 1.A.1 1.691 Mt minus power 1.08 Mt = 0.611 Mt (CHP heat and boilers); coal boiler EF as KZ
+    confidence: low
+tm:
+  power:
+    fuel: gas
+    pool_mt: 20.8
+    source: TM Climate TRACE electricity-generation 20.8 Mt, all gas (tm.yaml#ind_coal_fleet_emissions note); BTR1 does not split 1.A.1
+    confidence: low
+  heat:
+    fuel: gas
+    pool_mt: null
+    boiler_ef: 0.261
+    source: no 1.A.1 district-heat pool for TM in the data (heat is gas-based, residential 1.A.4 is in the inventory); measures on a heat pool are n/a
+    confidence: low
