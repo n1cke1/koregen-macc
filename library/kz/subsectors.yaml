@@ -2,80 +2,80 @@
 "2":
   - id: 2.cement
     label:
-      ru: Cement production
+      ru: Производство цемента
       en: Cement production
   - id: 2.metallurgy
     label:
-      ru: Metallurgy
+      ru: Металлургия
       en: Metallurgy
   - id: 2.eor
     label:
-      ru: Enhanced oil recovery (CCUS)
+      ru: Повышение нефтеотдачи (CCUS)
       en: Enhanced oil recovery (CCUS)
   - id: 2.ammonia
     label:
-      ru: Green ammonia
+      ru: Зелёный аммиак
       en: Green ammonia
 "3":
   - id: 3.enteric
     label:
-      ru: Cattle enteric fermentation
+      ru: Кишечная ферментация КРС
       en: Cattle enteric fermentation
   - id: 3.orchards
     label:
-      ru: Orchard cultivation
+      ru: Садоводство
       en: Orchard cultivation
   - id: 3.manure
     label:
-      ru: Manure management
+      ru: Управление навозом
       en: Manure management
   - id: 3.soils
     label:
-      ru: Agricultural soils & grassland
+      ru: Сельскохозяйственные почвы и пастбища
       en: Agricultural soils & grassland
 "4":
   - id: 4.forestry
     label:
-      ru: Afforestation & reforestation (LULUCF)
+      ru: Облесение и лесовосстановление (ЗИЗЛХ)
       en: Afforestation & reforestation (LULUCF)
 "5":
   - id: 5.solid_waste
     label:
-      ru: Solid waste (landfill gas)
+      ru: Твёрдые отходы (свалочный газ)
       en: Solid waste (landfill gas)
   - id: 5.wastewater
     label:
-      ru: Wastewater treatment
+      ru: Очистка сточных вод
       en: Wastewater treatment
 1.A.1:
   - id: 1.A.1.coal_power
     label:
-      ru: Coal power generation
+      ru: Угольная генерация
       en: Coal power generation
   - id: 1.A.1.gas_power
     label:
-      ru: Gas power generation
+      ru: Газовая генерация
       en: Gas power generation
   - id: 1.A.1.res_power
     label:
-      ru: Renewable power generation (solar + wind)
+      ru: Генерация ВИЭ (солнце и ветер)
       en: Renewable power generation (solar + wind)
   - id: 1.A.1.nuclear_power
     label:
-      ru: Nuclear power generation
+      ru: Атомная генерация
       en: Nuclear power generation
   - id: 1.A.1.coal_heat
     label:
-      ru: Coal-based district heat (CHP + heat-only boilers)
+      ru: Централизованное теплоснабжение на угле (ТЭЦ и котельные)
       en: Coal-based district heat (CHP + heat-only boilers)
 1.B:
   - id: 1.B.coal_methane
     label:
-      ru: Coal-mine methane (coalbed)
+      ru: Шахтный метан (угольные пласты)
       en: Coal-mine methane (coalbed)
   - id: 1.B.og_methane
     label:
-      ru: Oil & gas fugitive methane (venting, flaring, leaks)
+      ru: Неорганизованные выбросы метана в нефтегазе (стравливание, сжигание на факелах, утечки)
       en: Oil & gas fugitive methane (venting, flaring, leaks)
 1.A.2:
   - id: 1.A.2.industry_energy
@@ -90,5 +90,5 @@
 1.A.4:
   - id: 1.A.4.residential
     label:
-      ru: Residential & municipal heat
+      ru: Теплоснабжение жилого и коммунального сектора
       en: Residential & municipal heat
