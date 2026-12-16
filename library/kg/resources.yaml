@@ -97,7 +97,7 @@ coal:
     en: Coal
   unit: tCO₂/MWh
   ef: 1
-  price: 25
+  price: 53
 gas:
   id: gas
   name:
@@ -105,7 +105,7 @@ gas:
     en: Natural gas
   unit: tCO₂/MWh
   ef: 0.45
-  price: 190
+  price: 277
 feed_additive:
   id: feed_additive
   name:
