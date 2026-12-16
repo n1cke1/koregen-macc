@@ -4,6 +4,11 @@
     energy: 1
     time: -1
   scale: 1
+МВт(т):
+  dim:
+    energy: 1
+    time: -1
+  scale: 1
 кВт:
   dim:
     energy: 1
@@ -76,6 +81,16 @@ tCO₂/MWh (coal baseline):
     area: -1
     time: -1
   scale: 0.00011415525114155251
+tCO₂/Гкал:
+  dim:
+    mass_co2: 1
+    energy: -1
+  scale: 0.8598452278589853
+кг CO₂/ГДж:
+  dim:
+    mass_co2: 1
+    energy: -1
+  scale: 0.0036
 ГДж/т:
   dim:
     energy: 1

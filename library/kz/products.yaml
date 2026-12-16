@@ -2,7 +2,7 @@
 prod_process_heat:
   id: prod_process_heat
   name:
-    ru: Industrial process heat
+    ru: Промышленное технологическое тепло
     en: Industrial process heat
   unit: тыс. Гкал
   service_unit: Гкал
