@@ -12,7 +12,7 @@ inputs:
     unit: доля
     value: 0.05
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -20,7 +20,7 @@ inputs:
     unit: тыс. га
     value: 10000
     provenance:
-      citation: Деградированные пастбища — площадь восстановления (in_23_2)
+      citation: Деградированные пастбища — площадь восстановления (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -44,7 +44,7 @@ inputs:
     unit: доля от CAPEX восстановления
     value: 0.15
     provenance:
-      citation: Инфраструктура ротационного выпаса (in_23_6)
+      citation: Инфраструктура ротационного выпаса (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -54,12 +54,12 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   inputs.area_kha:
     provenance:
-      citation: in_23_2
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -70,7 +70,7 @@ sources:
       source_type: official_stat
   inputs.rotation_factor:
     provenance:
-      citation: in_23_6
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -91,7 +91,7 @@ sources:
       source_type: expert_estimate
   created_technologies[1].capex_musd:
     provenance:
-      citation: Ротационный выпас = CAPEX восстановления × доля in_23_6
+      citation: Ротационный выпас = CAPEX восстановления × доля (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
 computed:

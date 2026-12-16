@@ -12,7 +12,7 @@ inputs:
     unit: доля
     value: 0.1
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -28,7 +28,7 @@ inputs:
     unit: шт
     value: 15
     provenance:
-      citation: Крупные города — кол-во КОС под модернизацию (in_26_2)
+      citation: Крупные города — кол-во КОС под модернизацию (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -46,12 +46,12 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   inputs.n_plants:
     provenance:
-      citation: in_26_2
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific

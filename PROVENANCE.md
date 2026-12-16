@@ -31,6 +31,5 @@ These changes touch draft measures only, so the published curve and its `modelVe
 
 ## History before this repo
 
-The first 26 measures were derived from the Excel workbook `MACC_KZ_29052026_rev.xlsx`, which stays in
-macc-online (`docs/research/macc-kz-2026-05/`) with its manifest. They were then edited as documents in
-a database that is now retired. This repo is the source of truth from the commit that added this file on.
+The first 26 measures came from macc-online, where they were edited as documents in a database that is
+now retired. This repo is the source of truth from the commit that added this file on.

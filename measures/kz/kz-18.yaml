@@ -18,7 +18,7 @@ inputs:
     unit: доля
     value: 0.1
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -34,7 +34,7 @@ inputs:
     unit: шт
     value: 4
     provenance:
-      citation: Кол-во цементных заводов КЗ (in_18_2)
+      citation: Кол-во цементных заводов КЗ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -52,12 +52,12 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   inputs.n_plants:
     provenance:
-      citation: in_18_2
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific

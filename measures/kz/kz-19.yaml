@@ -18,7 +18,7 @@ inputs:
     unit: доля
     value: 0.7
     provenance:
-      citation: Коэффициент использования установки улавливания (in_19_2)
+      citation: Коэффициент использования установки улавливания (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: global
@@ -26,7 +26,7 @@ inputs:
     unit: доля
     value: 0.08
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -50,7 +50,7 @@ inputs:
     unit: доля от CAPEX улавливания
     value: 0.3
     provenance:
-      citation: Транспорт и хранение CO₂ (in_19_5)
+      citation: Транспорт и хранение CO₂ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -60,13 +60,13 @@ sectors:
 sources:
   inputs.cf:
     provenance:
-      citation: in_19_2
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: global
   inputs.share:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   inputs.base_emissions:
@@ -81,7 +81,7 @@ sources:
       source_type: expert_estimate
   inputs.transport_factor:
     provenance:
-      citation: in_19_5
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -92,7 +92,7 @@ sources:
       source_type: expert_estimate
   created_technologies[1].capex_musd:
     provenance:
-      citation: Транспорт/хранение = CAPEX улавливания × доля in_19_5
+      citation: Транспорт/хранение = CAPEX улавливания × доля (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
 computed:

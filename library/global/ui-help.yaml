@@ -21,7 +21,7 @@ fields:
   sector:
     help: The IPCC sector the measure belongs to (drives curve color/filter). CCS/CCUS may pick several.
   subsector:
-    help: Subsector within the sector (e.g. Energy → coal power). Base from the «Emissions» sheet, extendable.
+    help: Subsector within the sector (e.g. Energy → coal power). Base from the UNFCCC BTR1 inventory, extendable.
   produce:
     help: The product we produce, displacing conventional production. May be omitted for practices and capture (CCS).
   carbonFootprint:
@@ -41,7 +41,7 @@ fields:
   maintenanceCapex:
     help: Maintenance unit CAPEX of a retired object; subtracted as avoided cost.
   share:
-    help: Sub-category coverage share (0–1). Reduction = sub-category baseline × share. Source — the «Measures» sheet.
+    help: Sub-category coverage share (0–1). Reduction = sub-category baseline × share.
   activity:
     help: "Activity scale (head, million m³ …) the bottom-up reduction anchors to: reduction = activity × factor."
   materialResource:
@@ -141,13 +141,13 @@ sourcing:
     help: "A [min, max] corridor with a unit a check anchors to: factor — the reduction factor, capex_ud — the object unit CAPEX. Set reference_ref on the factor and on the object; the corridor's own source lives in its source field."
 formulas:
   principle:
-    help: "A formula is data, not code: stored as an AST over named keys (ref), not cell references. Keys survive row insertion; the AST compiles to HyperFormula, so Excel parity is bit-for-bit."
+    help: "A formula is data, not code: stored as an AST over named keys (ref), not cell references. Keys survive row insertion, and the same AST is evaluated by the validator and by the curve."
   operators:
     help: "Allowed arithmetic operators: add, sub, mul, div, sum, pv (present value), lookup. The set is closed for auditability — no other functions."
   predicates:
     help: "Predicate operators for the checks (return true/false): lte (≤), gte (≥), between (in corridor). Used by the factor/economics/pool/sector checks."
   signatures:
-    help: "Operator arity: add/sub/mul/div are variadic (≥2 args, folded left-to-right; sub/div as a running difference/quotient); sum(…) sums its args; pv(rate, nper, payment) is the Excel present value of a constant stream; lookup(table, key) selects from a table (reserved, unused in the prototype). Predicates: lte(a,b)/gte(a,b) binary; between(x,min,max) ternary."
+    help: "Operator arity: add/sub/mul/div are variadic (≥2 args, folded left-to-right; sub/div as a running difference/quotient); sum(…) sums its args; pv(rate, nper, payment) is the standard spreadsheet present value of a constant stream (negative for a positive payment); lookup(table, key) selects from a table (reserved, unused in the prototype). Predicates: lte(a,b)/gte(a,b) binary; between(x,min,max) ternary."
   leaves:
     help: "Tree leaves: {ref:<key>}, {slot:<name>}, {const:<number>}, or a bare number literal. A {slot} is a template slot bound per-measure via bindings before evaluation."
   namespace:

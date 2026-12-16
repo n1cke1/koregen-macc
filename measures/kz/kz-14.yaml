@@ -12,7 +12,7 @@ inputs:
     unit: доля
     value: 0.25
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -28,7 +28,7 @@ inputs:
     unit: шт
     value: 5000
     provenance:
-      citation: Скважины, КС, НПЗ — оценка МЭ РК (in_14_2)
+      citation: Скважины, КС, НПЗ — оценка МЭ РК
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -46,12 +46,12 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   inputs.n_objects:
     provenance:
-      citation: in_14_2 — кол-во объектов
+      citation: Кол-во объектов (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific

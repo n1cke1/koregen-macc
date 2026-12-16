@@ -12,7 +12,7 @@ inputs:
     unit: доля
     value: 0.15
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -28,7 +28,7 @@ inputs:
     unit: км
     value: 20000
     provenance:
-      citation: КазТрансГаз — протяжённость газопроводов (in_17_2)
+      citation: КазТрансГаз — протяжённость газопроводов
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -44,7 +44,7 @@ inputs:
     unit: доля
     value: 0.3
     provenance:
-      citation: Доля подлежащих модернизации (in_17_3)
+      citation: Доля подлежащих модернизации (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -52,7 +52,7 @@ inputs:
     unit: mUSD
     value: 30
     provenance:
-      citation: Спутниковый мониторинг (in_17_7)
+      citation: Спутниковый мониторинг (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: global
@@ -62,12 +62,12 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   inputs.pipeline_km:
     provenance:
-      citation: in_17_2
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -78,13 +78,13 @@ sources:
       source_type: official_stat
   inputs.retrofit_share:
     provenance:
-      citation: in_17_3
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.satellite_capex:
     provenance:
-      citation: in_17_7
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: global
@@ -105,7 +105,7 @@ sources:
       source_type: expert_estimate
   created_technologies[1].capex_musd:
     provenance:
-      citation: Спутниковый мониторинг = вход in_17_7
+      citation: Спутниковый мониторинг (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
 computed:

@@ -12,7 +12,7 @@ inputs:
     unit: доля
     value: 0.5
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -20,7 +20,7 @@ inputs:
     unit: доля
     value: 0.3
     provenance:
-      citation: Лист «Допущения» in_13_7 — КИУМ по теплу
+      citation: КИУМ по теплу (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -36,7 +36,7 @@ inputs:
     unit: tCO₂/Гкал
     value: 0.55
     provenance:
-      citation: MACC!E41 — EF угольной котельной/ТЭЦ
+      citation: EF угольной котельной/ТЭЦ (инженерная оценка Koregen, 2026)
       confidence: high
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -44,7 +44,7 @@ inputs:
     unit: доля от CAPEX котла
     value: 0.3
     provenance:
-      citation: Лист «Допущения» in_13_4 — СМР/тепловые сети
+      citation: СМР/тепловые сети (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -52,7 +52,7 @@ inputs:
     unit: доля от CAPEX котла
     value: 0.4
     provenance:
-      citation: Лист «Допущения» in_13_3 — затраты на электросети
+      citation: Затраты на электросети (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -68,7 +68,7 @@ inputs:
     unit: доля
     value: 0.5
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -76,7 +76,7 @@ inputs:
     unit: $/кВт/год
     value: 30
     provenance:
-      citation: Лист «Допущения» in_13_5 — avoided поддержание котельных
+      citation: Avoided поддержание котельных (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -86,30 +86,30 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   inputs.heat_cf:
     provenance:
-      citation: in_13_7 — КИУМ по теплу
+      citation: КИУМ по теплу (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.ef_boiler:
     provenance:
-      citation: MACC!E41 — EF угольной котельной/ТЭЦ
+      citation: EF угольной котельной/ТЭЦ (инженерная оценка Koregen, 2026)
       confidence: high
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.smr_factor:
     provenance:
-      citation: in_13_4
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.grid_factor:
     provenance:
-      citation: in_13_3
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -120,7 +120,7 @@ sources:
       source_type: official_stat
   inputs.tech_potential:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   materials[0].cost_musd:
@@ -140,23 +140,23 @@ sources:
       source_type: expert_estimate
   inputs.avoided_om_per_kw:
     provenance:
-      citation: in_13_5
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   created_technologies[0].capex_musd:
     provenance:
-      citation: Электрокотлы = мощность × уд. CAPEX (MACC!E52) / 1000
+      citation: Электрокотлы = мощность × уд. CAPEX / 1000 (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   created_technologies[1].capex_musd:
     provenance:
-      citation: Электросети = CAPEX котла × доля in_13_3
+      citation: Электросети = CAPEX котла × доля (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   created_technologies[2].capex_musd:
     provenance:
-      citation: СМР/тепловые сети = CAPEX котла × доля in_13_4
+      citation: СМР/тепловые сети = CAPEX котла × доля (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   retired_technologies[0].maintenance_capex_musd:

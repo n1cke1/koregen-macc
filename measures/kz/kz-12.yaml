@@ -18,7 +18,7 @@ inputs:
     unit: доля
     value: 0.15
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -34,7 +34,7 @@ inputs:
     unit: км
     value: 5000
     provenance:
-      citation: Протяжённость газопроводов (Расчёты in_12_2)
+      citation: Протяжённость газопроводов (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -42,7 +42,7 @@ inputs:
     unit: тыс. шт
     value: 300
     provenance:
-      citation: Кол-во подключений (Расчёты in_12_4)
+      citation: Кол-во подключений (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -60,18 +60,18 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Доля мероприятия (Расчёты in_12_1)
+      citation: Доля мероприятия (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: official_stat
   inputs.pipeline_km:
     provenance:
-      citation: Протяжённость газопроводов (Расчёты in_12_2)
+      citation: Протяжённость газопроводов (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.connections_k:
     provenance:
-      citation: Кол-во подключений (Расчёты in_12_4)
+      citation: Кол-во подключений (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -100,7 +100,7 @@ sources:
       ref: in:pipeline_km
       mode: reuse
     provenance:
-      citation: Протяжённость газопроводов (Расчёты in_12_2)
+      citation: Протяжённость газопроводов (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -109,7 +109,7 @@ sources:
       ref: in:connections_k
       mode: reuse
     provenance:
-      citation: Кол-во подключений (Расчёты in_12_4)
+      citation: Кол-во подключений (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific

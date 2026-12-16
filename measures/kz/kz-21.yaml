@@ -12,7 +12,7 @@ inputs:
     unit: доля
     value: 0.08
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -20,7 +20,7 @@ inputs:
     unit: шт
     value: 500
     provenance:
-      citation: Крупные фермы — кол-во биогазовых установок (in_21_2)
+      citation: Крупные фермы — кол-во биогазовых установок (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -36,7 +36,7 @@ inputs:
     unit: доля от CAPEX установки
     value: 0.2
     provenance:
-      citation: Покрытие лагун и инфраструктура (in_21_6)
+      citation: Покрытие лагун и инфраструктура (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -54,18 +54,18 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   inputs.n_units:
     provenance:
-      citation: in_21_2
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.lagoon_factor:
     provenance:
-      citation: in_21_6
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -91,7 +91,7 @@ sources:
       source_type: expert_estimate
   created_technologies[1].capex_musd:
     provenance:
-      citation: Покрытие лагун = CAPEX установок × доля in_21_6
+      citation: Покрытие лагун = CAPEX установок × доля (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
 computed:

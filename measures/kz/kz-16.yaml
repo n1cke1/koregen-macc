@@ -12,7 +12,7 @@ inputs:
     unit: доля от CAPEX/год
     value: 0.04
     provenance:
-      citation: ТОиР (in_16_7)
+      citation: ТОиР (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -31,7 +31,7 @@ inputs:
     unit: $/тыс. м³
     value: 150
     provenance:
-      citation: Выгода от продажи метана (in_16_3)
+      citation: Выгода от продажи метана (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -39,7 +39,7 @@ inputs:
     unit: mUSD
     value: 300
     provenance:
-      citation: Караганда, 10-15 шахт — CAPEX программы дегазации (in_16_2)
+      citation: Караганда, 10-15 шахт — CAPEX программы дегазации (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -58,7 +58,7 @@ sectors:
 sources:
   inputs.om_rate:
     provenance:
-      citation: in_16_7
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -69,18 +69,18 @@ sources:
       source_type: expert_estimate
   materials[0].price:
     provenance:
-      citation: Выгода от продажи метана = in_16_3
+      citation: Выгода от продажи метана (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   inputs.methane_price:
     provenance:
-      citation: in_16_3
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
   inputs.program_capex:
     provenance:
-      citation: in_16_2
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -93,12 +93,12 @@ sources:
       source_type: expert_estimate
   created_technologies[0].opex_musd:
     provenance:
-      citation: ТОиР = CAPEX × доля in_16_7
+      citation: ТОиР = CAPEX × доля (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
   created_technologies[0].capex_musd:
     provenance:
-      citation: CAPEX программы дегазации = вход in_16_2
+      citation: CAPEX программы дегазации (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
 computed:

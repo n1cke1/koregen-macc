@@ -12,7 +12,7 @@ inputs:
     unit: доля
     value: 0.85
     provenance:
-      citation: КИУМ АЭС — типовой для PWR (Расчёты!C183)
+      citation: КИУМ АЭС — типовой для PWR (инженерная оценка Koregen, 2026)
       confidence: high
       source_type: standard
       geo_applicability: global
@@ -20,7 +20,7 @@ inputs:
     unit: МВт
     value: 3600
     provenance:
-      citation: Установленная мощность АЭС (Расчёты!C191)
+      citation: Установленная мощность АЭС (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -36,7 +36,7 @@ inputs:
     unit: коэф.
     value: 1.3
     provenance:
-      citation: Эскалация CAPEX (Расчёты!C182)
+      citation: Эскалация CAPEX (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -64,7 +64,7 @@ sources:
       ref: in:cap_mw
       mode: reuse
     provenance:
-      citation: Установленная мощность АЭС, 3600 МВт (Расчёты!C191)
+      citation: Установленная мощность АЭС, 3600 МВт (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
 computed:

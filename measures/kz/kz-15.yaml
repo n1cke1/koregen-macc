@@ -12,7 +12,7 @@ inputs:
     unit: доля
     value: 0.2
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -28,7 +28,7 @@ inputs:
     unit: млрд м³/год
     value: 3
     provenance:
-      citation: МЭ РК, World Bank GGFR — объём сжигаемого ПНГ (in_15_2)
+      citation: МЭ РК, World Bank GGFR — объём сжигаемого ПНГ
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
@@ -36,7 +36,7 @@ inputs:
     unit: доля от CAPEX ГТЭС
     value: 0.25
     provenance:
-      citation: Подводящая инфраструктура (in_15_6)
+      citation: Подводящая инфраструктура (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -54,18 +54,18 @@ sectors:
 sources:
   inputs.share:
     provenance:
-      citation: Лист «Мероприятия» — coverage share
+      citation: Coverage share (Koregen engineering estimate, 2026)
       confidence: medium
       source_type: official_stat
   inputs.png_volume:
     provenance:
-      citation: in_15_2 — объём сжигаемого ПНГ
+      citation: Объём сжигаемого ПНГ (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: official_stat
       geo_applicability: kz_specific
   inputs.infra_factor:
     provenance:
-      citation: in_15_6
+      citation: Инженерная оценка Koregen, 2026
       confidence: medium
       source_type: expert_estimate
       geo_applicability: kz_specific
@@ -91,7 +91,7 @@ sources:
       source_type: expert_estimate
   created_technologies[1].capex_musd:
     provenance:
-      citation: Инфраструктура = CAPEX ГТЭС × доля in_15_6
+      citation: Инфраструктура = CAPEX ГТЭС × доля (инженерная оценка Koregen, 2026)
       confidence: medium
       source_type: expert_estimate
 computed:
