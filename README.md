@@ -20,8 +20,8 @@ library/kz/platform.yaml     Koregen platform numbers (kgn:kz#<key>: grid EF, di
 validator/                   the code that checks a measure against the library (TypeScript)
 scripts/validate.ts          run the validator over the tree or over one file
 scripts/issue-validate.ts    validate the YAML block of a proposal issue (used by .github/workflows/validate.yml)
-scripts/export-from-macc-online.ts   how this tree was produced from the curve repository
-PROVENANCE.md                which commit and model version this tree came from
+scripts/copy-validator.ts    copy validator/ from macc-online src/lib/measure (validator code is written there)
+PROVENANCE.md                which commit and model version this tree was first exported from
 ```
 
 The split of `library/` into `global/` and `kz/` follows one rule: a section moves to `global/`

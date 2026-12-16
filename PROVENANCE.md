@@ -1,6 +1,9 @@
 # Provenance
 
-This tree was exported from **macc-online** by `scripts/export-from-macc-online.ts`.
+This tree was exported once from **macc-online** by `scripts/export-from-macc-online.ts`. That script is
+retired (W3d, removed after commit `dea1f96`): this repo is the source of `measures/` and `library/`, and a
+re-export would overwrite fixes made here. Only the validator still comes from macc-online, through
+`scripts/copy-validator.ts`, which writes `validator/` and nothing else.
 
 | | |
 |---|---|
