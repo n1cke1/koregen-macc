@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/schema.ts @ 260c396821ca by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/schema.ts @ 4eea01fde810 by scripts/export-from-macc-online.ts — edit there, not here.
 // The measure-authoring data contract — the *input* side of the model.
 //
 // `data/schema.ts` defines the *output* (`MaccPoint`, one rendered bar). This file
@@ -279,6 +279,15 @@ export type Permanence = 'short_lived' | 'durable';
  *  optional in the type so a half-authored draft can still be constructed. */
 export type BaselineBasis = 'comparison' | 'standalone';
 
+/** W4c — a cross-link from a measure to a page on a known site. `path` is a route on the
+ *  site's public contour ('/briefs/cbam'); the data repo checks that it exists. */
+export type SeeAlsoSite = 'koregen';
+export interface SeeAlsoLink {
+  site: SeeAlsoSite;
+  path: string;
+  label: { ru: string; en: string };
+}
+
 /** §2 — the measure. One JSON Schema (`measure.schema.json`) mirrors this type. */
 export interface Measure {
   id: string;
@@ -303,6 +312,9 @@ export interface Measure {
   /** Year the abatement is realised, against the 2022 BTR1 baseline. One horizon for the
    *  whole curve (2035); the bake defaults a missing value to it. */
   horizon_year?: number;
+  /** W4c — pages elsewhere on the measure's subject (cross-links). Data only: compute() never
+   *  reads it. The UI turns `site` into a base URL (src/lib/config.ts `seeAlsoSites`). */
+  see_also?: SeeAlsoLink[];
   owner_ref?: string; // identity-claim from the write path (§9); required to persist
   maturity_stage: MaturityStage; // §5 — inferred, shown read-only
   review_status?: ReviewStatus; // governance; does NOT gate library at start (§7)

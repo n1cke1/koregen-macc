@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/ingest.ts @ 260c396821ca by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/ingest.ts @ 4eea01fde810 by scripts/export-from-macc-online.ts — edit there, not here.
 // R1 — the single ingest gate for measure writes (reused by stdio + Edge).
 //
 // A measure is a versioned document, not a patch. Every write is a FULL-DOCUMENT
@@ -182,6 +182,17 @@ export function ingest(
 ): IngestResult {
   const errors = schemaErrors(input);
   const warnings: string[] = [];
+  // W4c — see_also labels must be non-empty (kept out of the schema: `minLength` makes the
+  // standalone ajv output require a runtime helper, which the copied validator cannot load).
+  const seeAlso = (input as { see_also?: unknown })?.see_also;
+  if (Array.isArray(seeAlso)) {
+    seeAlso.forEach((l, i) => {
+      const lab = (l as { label?: { ru?: unknown; en?: unknown } })?.label;
+      for (const k of ['ru', 'en'] as const) {
+        if (lab && typeof lab[k] === 'string' && !(lab[k] as string).trim()) errors.push(`see_also[${i}].label.${k} is empty`);
+      }
+    });
+  }
 
   const { doc, dropped } = dropOrphanSources(input as Measure);
 

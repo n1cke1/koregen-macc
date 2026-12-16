@@ -27,6 +27,11 @@
     "baseline_basis": { "enum": ["comparison", "standalone"], "description": "§B axis (parallel to mechanism). comparison ⇒ service-unit baseline + comparison.service_unit_ref; standalone ⇒ absolute project footprint (CCS, agro). Optional until all measures are authored, then required." },
     "scope": { "enum": ["published", "draft"] },
     "horizon_year": { "type": "integer", "minimum": 2020, "maximum": 2100, "description": "Year the abatement is realised, measured against the 2022 BTR1 baseline. One horizon for the whole curve (2035)." },
+    "see_also": {
+      "type": "array", "maxItems": 8,
+      "description": "Pages elsewhere that discuss this measure's subject (cross-links, W4c). Data only — the curve does not read them. `site` names a known site (its base URL lives in the UI config); `path` is a route on that site's PUBLIC contour, checked against the site repo by the data repo's route check.",
+      "items": { "$ref": "#/$defs/seeAlsoLink" }
+    },
     "owner_ref": { "type": "string", "description": "Identity claim from the write path (§9); the creator. Set by the server." },
     "maturity_stage": { "enum": ["computed"] },
     "review_status": { "enum": ["open", "accepted", "rejected", "wontfix"] },
@@ -117,6 +122,14 @@
     "provenance_rollup": { "enum": ["high", "medium", "low"], "readOnly": true }
   },
   "$defs": {
+    "seeAlsoLink": {
+      "type": "object", "required": ["site", "path", "label"], "additionalProperties": false,
+      "properties": {
+        "site": { "enum": ["koregen"], "description": "koregen = koregen-energy.com." },
+        "path": { "type": "string", "pattern": "^(/[a-z0-9]+(-[a-z0-9]+)*)+$", "description": "Route path: starts with '/', lowercase segments, no trailing slash, query or hash, e.g. '/briefs/cbam'." },
+        "label": { "type": "object", "required": ["ru", "en"], "additionalProperties": false, "properties": { "ru": { "type": "string" }, "en": { "type": "string" } } }
+      }
+    },
     "localized": {
       "type": "object", "required": ["ru"], "additionalProperties": false,
       "properties": { "ru": { "type": "string" }, "en": { "type": "string" } }
