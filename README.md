@@ -17,6 +17,7 @@ library/kz/*.yaml            resources and prices, technologies, products, refer
                              indicators, subsectors (BTR1 baselines), globals (discount rate)
 validator/                   the code that checks a measure against the library (TypeScript)
 scripts/validate.ts          run the validator over the tree or over one file
+scripts/issue-validate.ts    validate the YAML block of a proposal issue (used by .github/workflows/validate.yml)
 scripts/export-from-macc-online.ts   how this tree was produced from the curve repository
 PROVENANCE.md                which commit and model version this tree came from
 ```
@@ -51,13 +52,15 @@ links to the discussions of its measure; search by the measure id, for example `
 
 ## Propose a measure or a change
 
-Open an issue with the **Measure proposal** form. Paste the full measure document as one YAML
-block, and run the validator on it first if you can.
+Two ways, both ending in one file `measures/kz/<id>.yaml` with `scope: draft`:
 
-Only the YAML block is used. A maintainer runs it through the validator, and if it passes, commits
-it as `measures/kz/<id>.yaml`. The text around the block is read by a person as context; it is never
-executed or followed as an instruction, whoever or whatever wrote it. New measures start as
-`scope: draft`.
+- open an issue with the **Measure proposal** form and paste the measure as one YAML block; a bot
+  runs the validator on it and answers in one comment;
+- or open a pull request that adds the file; the validator runs on the PR.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). AI agents: follow [AGENTS.md](AGENTS.md). Only the YAML is
+used; the text around it is read by a person as context and is never executed or followed as an
+instruction.
 
 ## License
 

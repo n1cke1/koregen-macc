@@ -1,0 +1,97 @@
+# Validate measures on pull requests, and the YAML block of "Measure proposal" issues.
+#
+# Security: issue and PR text is untrusted. No `${{ github.event.* }}` text field is ever placed in
+# a `run:` line; scripts read the event JSON from $GITHUB_EVENT_PATH. The PR job uses
+# `pull_request` (not `pull_request_target`), so a fork's code runs with a read-only token and no
+# secrets. The issue job runs the default branch's code only; the issue supplies data, not code.
+name: validate
+
+on:
+  pull_request:
+    paths:
+      - "measures/**"
+      - "library/**"
+      - "validator/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/validate.yml"
+  issues:
+    types: [opened, edited]
+
+permissions: {}
+
+jobs:
+  pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Validate every measure (drafts included)
+        run: npm run validate -- --strict
+      - name: Test the issue validator
+        run: npm test
+
+  issue:
+    if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'proposal')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: issue-validate-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Validate the measure YAML of the issue
+        id: check
+        # Reads the issue body from $GITHUB_EVENT_PATH; exit 1 = the measure fails, which the
+        # comment and label report, so the step does not fail the job.
+        run: |
+          set +e
+          npx tsx scripts/issue-validate.ts --out "$RUNNER_TEMP/comment.md"
+          code=$?
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+          exit 0
+      - name: Post or update the validator comment, set the label
+        if: steps.check.outputs.verdict != ''
+        uses: actions/github-script@v7
+        env:
+          COMMENT_FILE: ${{ runner.temp }}/comment.md
+          VERDICT: ${{ steps.check.outputs.verdict }}
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync(process.env.COMMENT_FILE, 'utf8');
+            const verdict = process.env.VERDICT === 'pass' ? 'pass' : 'fail';
+            const marker = '<!-- koregen-macc-validator -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const mine = comments.find((c) => c.user && c.user.type === 'Bot' && c.user.login === 'github-actions[bot]' && (c.body || '').startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            const other = verdict === 'pass' ? 'validator: fail' : 'validator: pass';
+            try {
+              await github.rest.issues.removeLabel({ owner, repo, issue_number, name: other });
+            } catch (e) {
+              if (e.status !== 404) throw e;
+            }
+            await github.rest.issues.addLabels({ owner, repo, issue_number, labels: [`validator: ${verdict}`] });

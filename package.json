@@ -6,7 +6,10 @@
   "type": "module",
   "scripts": {
     "validate": "tsx scripts/validate.ts",
-    "export": "tsx scripts/export-from-macc-online.ts"
+    "export": "tsx scripts/export-from-macc-online.ts",
+    "test": "tsx --test scripts/issue-validate.test.ts",
+    "test:issue": "tsx --test scripts/issue-validate.test.ts",
+    "issue-link": "tsx scripts/issue-link.ts"
   },
   "devDependencies": {
     "tsx": "^4.22.4",
