@@ -54,10 +54,10 @@ inputs:
       kz_reliability: transferred from KZ, not verified for tm
   satellite_capex:
     unit: mUSD
-    value: 30.836
+    value: 37.7456
     provenance:
       source_type: expert_estimate
-      citation: 'KZ 30 mUSD × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: Спутниковый мониторинг (in_17_7) ; W6e critic-tm: × 0.8169 (gas share of 1.B.2)'
+      citation: 'KZ 30 mUSD × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: Спутниковый мониторинг (in_17_7)'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
@@ -91,7 +91,7 @@ sources:
   inputs.satellite_capex:
     provenance:
       source_type: expert_estimate
-      citation: 'KZ 30 mUSD × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: Спутниковый мониторинг (in_17_7) ; W6e critic-tm: × 0.8169 (gas share of 1.B.2)'
+      citation: 'KZ 30 mUSD × pool ratio 1.25819 (ind_og_methane_emissions: tm 43.03 / kz 34.2 Мт CO₂eq/год) — KZ: Спутниковый мониторинг (in_17_7)'
       confidence: low
       geo_applicability: other_country
       kz_reliability: KZ volume scaled to tm; not verified for tm
@@ -169,6 +169,6 @@ created_technologies:
   technology_ref: obj_kz17_1
 review:
   status: reviewed
-  note: 'Проверено: газотранспортная система ТМ крупная (экспорт ~40 млрд м3, Туркменгаз; entities/tm/gas_pipelines.yaml), утечки на магистралях релевантны. Изменено: базовый пул = газовая часть 1.B.2 35.153 Мт (BTR1 Табл.4), а не весь 43.03 Мт; км труб, мониторинг и литералы стоимости x0.817. Результат 6455 -> 5273 кт, MAC без изменений ~86. Протяжённость сети 20.6 тыс. км - масштаб KZ, не проверена (в реестре есть длины отдельных магистралей).'
+  note: 'Проверено: газотранспортная система ТМ крупная (экспорт ~40 млрд м3, Туркменгаз; entities/tm/gas_pipelines.yaml), утечки на магистралях релевантны. Изменено: базовый пул = газовая часть 1.B.2 35.153 Мт (BTR1 Табл.4), а не весь 43.03 Мт; км труб и литералы стоимости x0.817 (спутниковый мониторинг без изменений). Результат 6455 -> 5273 кт, MAC без изменений ~86. Протяжённость сети 20.6 тыс. км - масштаб KZ, не проверена (в реестре есть длины отдельных магистралей).'
   date: '2026-12-17'
   by: critic-tm
