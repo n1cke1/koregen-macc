@@ -16,15 +16,14 @@ inputs:
       source_type: expert_estimate
   q_gas:
     unit: ГДж/тыс. м³
-    value: 33.5
+    value: 34
     binding:
       ref: res:gas#lhv
       mode: reuse
     provenance:
-      citation: ГОСТ 31369-2008 (ISO 6976); типичная NCV трубопроводного газа РК
+      citation: Natural gas LHV ~34 GJ per 1000 m³ (library ind_gas_lhv)
       confidence: medium
-      source_type: standard
-      geo_applicability: global
+      source_type: literature
   cap_mw:
     unit: МВт
     value: 1163
@@ -34,15 +33,14 @@ inputs:
       source_type: expert_estimate
   q_coal:
     unit: ГДж/т
-    value: 18.9
+    value: 20
     binding:
       ref: res:coal#lhv
       mode: reuse
     provenance:
-      citation: IPCC 2006 GL Vol.2 Table 1.2, суббитуминозный уголь NCV
+      citation: Ekibastuz steam coal LHV ~20 GJ/t (library ind_coal_lhv)
       confidence: medium
-      source_type: standard
-      geo_applicability: global
+      source_type: literature
   eff_gas:
     unit: доля
     value: 0.9
@@ -213,11 +211,13 @@ abatement:
 materials:
   - side: new
     unit: тыс. м³
-    price: 250
+    price:
+      ref: res:gas#price
     resource_ref: gas
   - side: retired
     unit: т
-    price: 15
+    price:
+      ref: res:coal#price
     resource_ref: coal
 mechanism: reduction
 potential:
@@ -227,7 +227,6 @@ potential:
   pool_ref: sub:1.A.2.industry_energy#max_emissions
   ceiling_dim: n_objects
 comparison:
-  is_substitution: false
   service_unit_ref: prod_process_heat
 sector_ref: 1.A.2
 product_ref: prod_process_heat
@@ -235,11 +234,11 @@ baseline_basis: comparison
 maturity_stage: computed
 schema_version: 1
 technology_ref: tech_coal_to_gas
-created_objects: []
 mechanism_subtype: fuel_switch
 created_technologies:
   - unit: МВт
-    capacity: 1163
+    capacity:
+      ref: in:cap_mw
     opex_musd: -31
     technology_ref: tech_coal_to_gas
     capex_ud_factor: 1000
