@@ -706,7 +706,7 @@
   owner_kind: object
   owner_ref: obj_kz15_0
   value: 500
-  unit: $/тыс.м³/год
+  unit: $/(тыс. м³/год)
   provenance:
     citation: Малые ГТУ — уд. CAPEX ГТЭС/компрессии (in_15_3)
     confidence: medium
@@ -739,7 +739,7 @@
   owner_kind: object
   owner_ref: obj_kz19_0
   value: 300
-  unit: $/т CO₂/год
+  unit: $/(т CO₂/год)
   provenance:
     citation: MACC!E56 capexCcus — TRL 6-7, первые проекты
     confidence: low

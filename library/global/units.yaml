@@ -202,3 +202,190 @@ mUSD/yr:
 fraction:
   dim: {}
   scale: 1
+# W3d: every unit string used in library/ and measures/ (length base: km; scale is to the canonical base units, see validator/dimensions.ts)
+шт:
+  dim:
+    count: 1
+  scale: 1
+тыс. шт:
+  dim:
+    count: 1
+  scale: 1000
+эт:
+  dim:
+    count: 1
+  scale: 1
+км:
+  dim:
+    length: 1
+  scale: 1
+м:
+  dim:
+    length: 1
+  scale: 0.001
+км/год:
+  dim:
+    length: 1
+    time: -1
+  scale: 0.00011415525114155251
+ткм:
+  dim:
+    mass: 1
+    length: 1
+  scale: 1
+млрд ткм:
+  dim:
+    mass: 1
+    length: 1
+  scale: 1000000000
+млрд м³/год:
+  dim:
+    volume: 1
+    time: -1
+  scale: 114155.25114155251
+л/100км:
+  dim:
+    volume: 1
+    length: -1
+  scale: 0.00001
+кгCO₂/л:
+  dim:
+    mass_co2: 1
+    volume: -1
+  scale: 1
+тыс. т CO₂/год:
+  dim:
+    mass_co2: 1
+    time: -1
+  scale: 0.1141552511415525
+tC/t:
+  dim:
+    mass_co2: 1
+    mass: -1
+  scale: 3.6666666666666665
+МВт(э):
+  dim:
+    energy: 1
+    time: -1
+  scale: 1
+"$/кВт":
+  dim:
+    currency: 1
+    energy: -1
+    time: 1
+  scale: 1000
+"$/кВт(т)":
+  dim:
+    currency: 1
+    energy: -1
+    time: 1
+  scale: 1000
+"$/кВт(э)":
+  dim:
+    currency: 1
+    energy: -1
+    time: 1
+  scale: 1000
+"$/кВт/год":
+  dim:
+    currency: 1
+    energy: -1
+  scale: 0.1141552511415525
+"$/авто":
+  dim:
+    currency: 1
+    count: -1
+  scale: 1
+"$/га":
+  dim:
+    currency: 1
+    area: -1
+  scale: 1
+"$/м²":
+  dim:
+    currency: 1
+    area: -1
+  scale: 10000
+"$/тыс. м³":
+  dim:
+    currency: 1
+    volume: -1
+  scale: 0.001
+"$/(тыс. м³/год)":
+  dim:
+    currency: 1
+    volume: -1
+    time: 1
+  scale: 8.76
+"$/(т CO₂/год)":
+  dim:
+    currency: 1
+    mass_co2: -1
+    time: 1
+  scale: 8760
+mUSD/км:
+  dim:
+    currency: 1
+    length: -1
+  scale: 1000000
+тыс. $/шт:
+  dim:
+    currency: 1
+    count: -1
+  scale: 1000
+тыс. $/объект:
+  dim:
+    currency: 1
+    count: -1
+  scale: 1000
+mUSD/завод:
+  dim:
+    currency: 1
+    count: -1
+  scale: 1000000
+mUSD/установку:
+  dim:
+    currency: 1
+    count: -1
+  scale: 1000000
+mUSD/полигон:
+  dim:
+    currency: 1
+    count: -1
+  scale: 1000000
+mUSD/шт:
+  dim:
+    currency: 1
+    count: -1
+  scale: 1000000
+COP:
+  dim: {}
+  scale: 1
+коэф.:
+  dim: {}
+  scale: 1
+доля от CAPEX котла:
+  dim: {}
+  scale: 1
+доля от CAPEX ГТЭС:
+  dim: {}
+  scale: 1
+доля от CAPEX улавливания:
+  dim: {}
+  scale: 1
+доля от CAPEX установки:
+  dim: {}
+  scale: 1
+доля от CAPEX восстановления:
+  dim: {}
+  scale: 1
+доля от CAPEX дегазации:
+  dim: {}
+  scale: 1
+доля от основного CAPEX:
+  dim: {}
+  scale: 1
+доля от CAPEX/год:
+  dim:
+    time: -1
+  scale: 0.00011415525114155251

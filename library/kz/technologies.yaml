@@ -173,7 +173,7 @@ obj_kz15_0:
     en: Gas-turbine plant & compressor equipment
   kind: structure
   capex_ud: 500
-  capex_ud_unit: $/тыс.м³/год
+  capex_ud_unit: $/(тыс. м³/год)
   indicators: []
 obj_kz15_1:
   id: obj_kz15_1
@@ -214,7 +214,7 @@ obj_kz19_0:
     en: CO₂ capture units
   kind: structure
   capex_ud: 300
-  capex_ud_unit: $/т CO₂/год
+  capex_ud_unit: $/(т CO₂/год)
   indicators: []
 obj_kz19_1:
   id: obj_kz19_1
