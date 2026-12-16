@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online data/schema.ts @ de7137e2697f by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online data/schema.ts @ 7feb98e350f5 by scripts/copy-validator.ts — edit there, not here.
 // Universal, country-agnostic dataset schema for the open MACC tool.
-// Both the v1 HyperFormula engine and the future v2 native port produce data
-// conforming to these types. `scripts/etl.py` emits `model.data.json` against
-// the `Dataset` shape and `workbook.engine.json` against `WorkbookEngine`.
+// `scripts/bake.ts` emits `model.data.json` against the `Dataset` shape and
+// `fingerprint.json` against `Fingerprint`.
 //
 // This file is the single source of truth for the data contract; keep it and
-// the ETL output in lockstep.
+// the bake output in lockstep.
 
 export type SectorCode =
   | '1.A.1' // Energy industries (power & heat generation)
@@ -25,43 +24,41 @@ export interface Localized {
   en: string;
 }
 
-/** A single CAPEX or OPEX line item, extracted from the Расчёты project block. */
+/** A single CAPEX or OPEX line item of a measure's breakdown. */
 export interface CostItem {
   label: Localized;
   value: number; // mUSD (CAPEX) or mUSD/yr (OPEX, signed)
-  cell: string;  // provenance, e.g. "Расчёты!C511"
+  cell: string;  // item key, e.g. "obj_kz22_0"
 }
 
 /**
  * A tangible, non-monetary scale indicator behind a measure's CAPEX — what the
  * money physically buys/builds (installed MW, hectares planted, km of pipeline,
- * head of cattle, capture capacity). Extracted from the Расчёты project block;
- * `unit` is kept verbatim from the workbook (RU). Sector baselines are excluded.
+ * head of cattle, capture capacity). Derived from the measure composition;
+ * `unit` is kept verbatim (RU). Sector baselines are excluded.
  */
 export interface PhysicalItem {
   label: Localized;
   value: number;
   unit: string; // e.g. "МВт", "тыс. га", "млн m3"
-  cell: string; // provenance, e.g. "Расчёты!C74"
+  cell: string; // item key, e.g. "obj_kz22_0"
 }
 
 /**
- * An editable per-measure assumption — a row tagged `IN-L` in the Расчёты
- * classifier column D: the engineering/economic premises behind a measure
- * (efficiency gain, capacity factor, lifetime, installed capacity, shares).
+ * An editable per-measure assumption: the engineering/economic premises behind a
+ * measure (efficiency gain, capacity factor, lifetime, installed capacity, shares).
  * Surfaced read-only in the drill-down so reviewers can see (and comment on)
- * what each result rests on. Centralizing these onto a «Допущения» sheet with
- * ranges is Phase C of the Excel restructure (see docs/excel-restructure-plan*).
+ * what each result rests on.
  */
 export interface LocalInput {
   label: Localized;
   value: number;
-  unit: string;   // verbatim from col E (RU), may be empty
-  source: string; // citation/note from col F (RU), may be empty
-  cell: string;   // provenance, e.g. "Расчёты!C8"
+  unit: string;   // verbatim (RU), may be empty
+  source: string; // citation/note (RU), may be empty
+  cell: string;   // override key, e.g. "in:kz-22#share"
 }
 
-/** One abatement measure = one bar of the curve. Mirrors MACC sheet cols A..K. */
+/** One abatement measure = one bar of the curve. */
 export interface MaccPoint {
   id: number;              // B — stable measure id (1..26)
   sector: SectorCode;      // A — IPCC sector code
@@ -84,29 +81,29 @@ export interface MaccPoint {
   displaced?: boolean;
   /** Year the abatement is realised (single curve horizon, 2035 vs the 2022 BTR1 baseline). */
   horizonYear?: number;
-  // Provenance: the Расчёты source cell feeding each MACC output.
+  // Legacy provenance of each output (not written by the bake).
   sourceCells?: { capex: string; opex: string; durationYrs: string; abatementKt: string };
-  // Breakdown of CAPEX / OPEX into their main line items (from the Расчёты block).
+  // Breakdown of CAPEX / OPEX into their main line items (from the measure composition).
   capexItems?: CostItem[];
   opexItems?: CostItem[];
   // Tangible physical-scale indicators behind the CAPEX (MW, ha, km, head, …).
   physicalItems?: PhysicalItem[];
-  // Editable per-measure assumptions (IN-L rows): the premises behind the result.
+  // Editable per-measure assumptions: the premises behind the result.
   localInputs?: LocalInput[];
 }
 
 /** Live levers the user can move (subset of `assumptions` where isLever=true). */
 export interface Levers {
-  coalPrice: number;        // MACC!E36 — $/t
-  gasPrice: number;         // MACC!E37 — $/1000 m³
-  electricityPrice: number; // MACC!E38 — $/MWh
-  discountRate: number;     // MACC!C2  — fraction (WACC)
+  coalPrice: number;        // $/t
+  gasPrice: number;         // $/1000 m³
+  electricityPrice: number; // $/MWh
+  discountRate: number;     // fraction (WACC)
 }
 
 /** Layer-1 "General input": price/emission/CAPEX assumptions. */
 export interface Assumption {
   key: string;              // stable anchor for assumption-level comments
-  cell: string;             // source cell, e.g. "MACC!E36"
+  cell: string;             // override key, e.g. "MACC!E36" (legacy id, kept: scenario URLs use it)
   label: Localized;
   value: number;
   unit: string;
@@ -125,9 +122,9 @@ export interface SectorMeta {
 
 export interface DatasetMeta {
   sourceFile: string;
-  sourceDate: string;            // ISO yyyy-mm-dd, parsed from the workbook
-  discountRate: number;          // baseline WACC (MACC!C2)
-  totalEmissionsMt: number;      // net incl. LULUCF (Выбросы!C33)
+  sourceDate: string;            // ISO yyyy-mm-dd, commit date of the measure tree
+  discountRate: number;          // baseline WACC
+  totalEmissionsMt: number;      // net incl. LULUCF (UNFCCC BTR1)
   totalEmissionsExclLulucfMt: number;
   emissionsSource: string;
   enTranslationStatus: 'machine-draft-pending-review' | 'reviewed';
@@ -169,17 +166,6 @@ export interface BakeProvenance {
   dataSha: string; // commit of the measure tree (suffix -dirty when measures/ or library/ had local changes)
 }
 
-/** `data/<country>/workbook.engine.json` — seeds HyperFormula.buildFromSheets. */
-export interface WorkbookEngine {
-  meta: {
-    sourceFile: string;
-    excelVersion: string; // the workbook's id (xlsx-…), not the curve's modelVersion
-    sheetOrder: string[];
-  };
-  // sheet name -> dense grid of cells (formula strings, literals, or null)
-  sheets: Record<string, Array<Array<string | number | boolean | null>>>;
-}
-
 /** `data/<country>/fingerprint.json` — written by the bake; the curve's one `modelVersion`
  *  (same string as model.data.json and both bundles). See TRUST.md. */
 export interface Fingerprint {
@@ -194,13 +180,6 @@ export interface Fingerprint {
   curveSha256: string; // baked bars (model.data.json projects)
   publishedMeasures: string[];
   previewMeasures: string[];
-  excelProvenance: {
-    file: string;
-    sha256: string;
-    sourceDate: string;
-    excelVersion: string; // the workbook's own id (xlsx-…), never the model version
-    role: string;
-  };
   display: string;
   _provenance?: BakeProvenance;
 }

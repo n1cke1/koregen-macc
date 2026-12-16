@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/eval.ts @ de7137e2697f by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/eval.ts @ 7feb98e350f5 by scripts/copy-validator.ts — edit there, not here.
 // §3 — pure-TS AST evaluation + economic core (NO HyperFormula).
 //
 // The measure calc path (compute/validate) runs here, not through HyperFormula. The
@@ -10,7 +10,7 @@
 //
 // HyperFormula stays the PARITY ORACLE, not the runtime: `compile.ts` keeps the
 // HF-backed twins of these functions, and `measure-golden` asserts this pure-TS path
-// equals the HF path (which reproduces the Excel cached values bit-for-bit, §10).
+// equals the HF path (§10).
 import {
   type Ast,
   type AstOp,
@@ -24,7 +24,7 @@ import {
 export type RefResolver = (key: string) => number;
 
 /**
- * Excel PV with `fv=0, type=0` — the only form the model uses:
+ * The standard spreadsheet PV with `fv=0, type=0` — the only form the model uses:
  *   PV(rate, nper, pmt) = -pmt · (1 − (1+rate)^(−nper)) / rate   (rate ≠ 0)
  *   PV(0,    nper, pmt) = -pmt · nper                            (rate = 0 guard)
  * Pinned equal to HyperFormula's PV by `measure-golden`.

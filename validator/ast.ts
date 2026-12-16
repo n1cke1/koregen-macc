@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/ast.ts @ de7137e2697f by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/ast.ts @ 7feb98e350f5 by scripts/copy-validator.ts — edit there, not here.
 // §3 — formula storage as an AST over named keys, not Excel cell refs.
 //
 // «Formula is data, not code»: the raw→computed maturity step is a substitution
 // of the abatement formula, so formulas must be stored, versioned and validated.
 // Named keys (`ref`) survive row insertion — the fragility that broke Excel cell
-// refs (`=C43*…`). The AST compiles back to HyperFormula (already in the stack),
-// so no bespoke interpreter is needed and `etl.py --check` stays a bit-for-bit
-// proof the translation lost nothing (§10). See `compile.ts`.
+// refs (`=C43*…`). The AST also compiles to HyperFormula (`compile.ts`), the
+// oracle `measure-golden` pins the pure-TS evaluator (`eval.ts`) against (§10).
 //
 //   was (Excel):  =C43*8760*C39*(C37-C38)*10^-3
 //   AST:          mul(ref:in_2_4, 8760, ref:in_2_2, sub(ref:ef_coal, ref:ef_gas), 1e-3)
