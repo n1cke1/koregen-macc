@@ -105,3 +105,18 @@ test('derived_from to a missing id fails; to an existing one passes', () => {
   const good = withTree((dir) => editMeasure(dir, 'kz-18', (m) => { m.derived_from = 'kz-1'; }));
   assert.equal(good.status, 0, good.out);
 });
+
+test('W6i: alternative_to must name a measure of the same country', () => {
+  const r = withTree((dir) => editMeasure(dir, 'kg-4', (m) => { m.alternative_to = ['kg-998']; }));
+  assert.equal(r.status, 1);
+  assert.match(r.out, /kg-4[\s\S]*alternative_to 'kg-998' is not a measure of this country/);
+});
+
+test('W6i: a pool overrun is a warning, and an alternative leaves the pool sum', () => {
+  const over = withTree((dir) => editMeasure(dir, 'kg-4', (m) => { delete m.alternative_to; }));
+  assert.equal(over.status, 0, over.out);
+  assert.match(over.out, /⚠ pool +sub:1\.A\.1\.coal_power#max_emissions: claimants sum \d+ kt > ceiling 1060 kt[\s\S]*kg-4/);
+  const alt = withTree((dir) => editMeasure(dir, 'kg-4', (m) => { m.alternative_to = ['kg-2']; }));
+  assert.equal(alt.status, 0, alt.out);
+  assert.doesNotMatch(alt.out, /⚠ pool +sub:1\.A\.1\.coal_power/);
+});

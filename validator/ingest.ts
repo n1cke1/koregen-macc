@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/ingest.ts @ af559b0d5fce by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/ingest.ts @ cb71c7736b9d by scripts/copy-validator.ts — edit there, not here.
 // R1 — the single ingest gate for measure writes (reused by stdio + Edge).
 //
 // A measure is a versioned document, not a patch. Every write is a FULL-DOCUMENT
@@ -230,6 +230,19 @@ export function ingest(
   const review = (input as { review?: { note?: unknown; by?: unknown } })?.review;
   if (review && typeof review === 'object') {
     for (const k of ['note', 'by'] as const) if (typeof review[k] === 'string' && !(review[k] as string).trim()) errors.push(`review.${k} is empty`);
+  }
+
+  // W6i — alternative_to names other measures of the same country, each once (existence is a tree check).
+  const alt = (input as { id?: unknown; country?: unknown; alternative_to?: unknown })?.alternative_to;
+  if (Array.isArray(alt)) {
+    const { id, country } = input as { id?: unknown; country?: unknown };
+    const seen = new Set<unknown>();
+    for (const a of alt) {
+      if (a === id) errors.push(`alternative_to names the measure itself ('${a}')`);
+      if (typeof a === 'string' && typeof country === 'string' && !a.startsWith(`${country}-`)) errors.push(`alternative_to '${a}' is not a measure of country '${country}'`);
+      if (seen.has(a)) errors.push(`alternative_to lists '${a}' twice`);
+      seen.add(a);
+    }
   }
 
   errors.push(...countryIssues(input as Measure, library));

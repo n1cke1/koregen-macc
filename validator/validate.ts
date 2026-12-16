@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/validate.ts @ af559b0d5fce by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/validate.ts @ cb71c7736b9d by scripts/copy-validator.ts — edit there, not here.
 // §7 — `validate()`: the guardrails that gate automatic promotion, plus the §4
 // per-panel completeness the authoring UI and MCP `validate` tool surface.
 //
@@ -553,4 +553,51 @@ export function validate(measure: Measure, library: Library, peers: Measure[] = 
     unchecked,
     classificationIssues,
   };
+}
+
+// ── W6i: alternatives and the pool sum (tree-level, advisory) ─────────────────
+
+/** True if the measure is an alternative to another one (`alternative_to`): off the totals and the pool sum. */
+export const isAlternative = (m: Measure): boolean => (m.alternative_to?.length ?? 0) > 0;
+
+/** `alternative_to` targets that are not measures of the set (pass the measures of the measure's country). */
+export function alternativeTargetIssues(measure: Measure, ids: Set<string>): string[] {
+  return (measure.alternative_to ?? []).filter((a) => !ids.has(a)).map((a) => `alternative_to '${a}' is not a measure of this country`);
+}
+
+export interface PoolOverrun {
+  poolRef: string;
+  ceilingKt: number;
+  /** Σ abatement of the measures that claim the pool (not rejected, not an alternative). */
+  sumKt: number;
+  /** The same without `review.status: needs_data` measures (they are off the page totals too). */
+  sumWithoutNeedsDataKt: number;
+  members: { id: string; abatementKt: number; needsData: boolean }[];
+}
+
+/**
+ * W6i — pools whose claimants sum above the pool (`sub:<subsector>#max_emissions`). Claimants are the
+ * measures that point at the pool and are neither rejected in review nor an alternative to another
+ * measure. Advisory: the curve still stacks each pool by MAC (stackPools); this names the overrun.
+ * Pass the measures of one country with that country's library. A measure that does not compute is skipped.
+ */
+export function poolOverruns(measures: Measure[], library: Library): PoolOverrun[] {
+  const groups = new Map<string, PoolOverrun['members']>();
+  for (const m of measures) {
+    const poolRef = m.potential?.pool_ref;
+    if (!poolRef || m.review?.status === 'rejected' || isAlternative(m)) continue;
+    let abatementKt: number;
+    try { abatementKt = compute(m, library).abatementKt; } catch { continue; }
+    (groups.get(poolRef) ?? groups.set(poolRef, []).get(poolRef)!).push({ id: m.id, abatementKt, needsData: m.review?.status === 'needs_data' });
+  }
+  const out: PoolOverrun[] = [];
+  for (const [poolRef, members] of groups) {
+    const ceilingKt = poolCeilingKt(poolRef, library);
+    if (ceilingKt == null) continue;
+    const sumKt = members.reduce((s, x) => s + x.abatementKt, 0);
+    if (sumKt > ceilingKt) {
+      out.push({ poolRef, ceilingKt, sumKt, sumWithoutNeedsDataKt: members.filter((x) => !x.needsData).reduce((s, x) => s + x.abatementKt, 0), members });
+    }
+  }
+  return out;
 }

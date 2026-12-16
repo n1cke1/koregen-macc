@@ -32,6 +32,11 @@
 // measures/<country>/, its refs resolve in library/global + library/<country> only (an id found
 // only in another country's stratum is named as such), `kgn:<cc>` is its own country, and a
 // `derived_from` target exists in measures/*/ (scripts/country-checks.ts + validator/ingest.ts).
+//
+// Alternatives and pools (W6i): an `alternative_to` target must be a measure of the same country (error
+// of the measure). Per country, a pool whose claimants — measures not rejected in review and not an
+// alternative to another measure — sum above the pool ceiling is printed as `⚠ pool` (a warning: it
+// never fails the run; the curve still stacks the pool by MAC).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,7 +44,7 @@ import { parse } from 'yaml';
 import { loadLibrary, loadMeasureFiles, type MeasureFile } from '../validator/load';
 import { ingest } from '../validator/ingest';
 import { compute } from '../validator/compute';
-import { validate } from '../validator/validate';
+import { alternativeTargetIssues, poolOverruns, validate } from '../validator/validate';
 import type { Library, Measure } from '../validator/schema';
 import { nonRussianNames, overlayUnitIssues, unitVocabulary, unknownUnits } from '../validator/hygiene';
 import { checkSeeAlso, KOREGEN_REF, loadKoregenRoutes } from './see-also-routes';
@@ -163,6 +168,7 @@ const strata = countryStrata(ROOT);
 const measureIds = allMeasureIds(ROOT);
 let failed = 0;
 let draftsFailing = 0;
+let poolWarnings = 0;
 for (const cc of single ? [singleCountry()] : countries()) {
   const library = loadLibrary(ROOT, cc);
   const files: MeasureFile[] = single ? [{ file: single, measure: singleDoc! }] : loadMeasureFiles(ROOT, cc);
@@ -173,6 +179,9 @@ for (const cc of single ? [singleCountry()] : countries()) {
   const ownIds = libraryIds(library);
   for (const [i, f] of files.entries()) rows[i].errors.push(...countryTreeIssues(f.measure, { cc, ownIds, strata, measureIds, checkDir: !single }));
   if (routes) for (const [i, f] of files.entries()) rows[i].errors.push(...checkSeeAlso(f.measure, routes));
+  const tree = existsSync(join(ROOT, 'measures', cc)) ? loadMeasureFiles(ROOT, cc).map((f) => f.measure) : [];
+  const ccIds = new Set(tree.map((m) => m.id));
+  for (const [i, f] of files.entries()) rows[i].errors.push(...alternativeTargetIssues(f.measure, ccIds));
   const links = files.reduce((s, f) => s + (f.measure.see_also?.length ?? 0), 0);
   console.log(`\n${cc}: ${rows.length} measure file(s)`);
   const platformErrors = checkPlatform(cc, library);
@@ -190,6 +199,14 @@ for (const cc of single ? [singleCountry()] : countries()) {
     for (const e of r.errors) console.log(`      error: ${e}`);
     for (const n of r.notes) console.log(`      note:  ${n}`);
   }
+  const overruns = single ? [] : poolOverruns(tree, library);
+  for (const o of overruns) {
+    const pct = (x: number) => `${((100 * x) / o.ceilingKt).toFixed(0)} %`;
+    const nd = o.members.some((x) => x.needsData) ? `; without needs_data ${o.sumWithoutNeedsDataKt.toFixed(0)} kt (${pct(o.sumWithoutNeedsDataKt)})` : '';
+    console.log(`  ⚠ pool      ${o.poolRef}: claimants sum ${o.sumKt.toFixed(0)} kt > ceiling ${o.ceilingKt.toFixed(0)} kt (${pct(o.sumKt)})${nd} — ` +
+      o.members.map((x) => `${x.id} ${x.abatementKt.toFixed(0)}${x.needsData ? ' (needs_data)' : ''}`).join(', '));
+  }
+  poolWarnings += overruns.length;
   const pub = rows.filter((r) => r.scope === 'published');
   const bad = rows.filter(blocking);
   const draftBad = rows.filter((r) => r.errors.length && !blocking(r));
@@ -199,6 +216,7 @@ for (const cc of single ? [singleCountry()] : countries()) {
     `${rows.length - bad.length - draftBad.length} pass · ${bad.length} failing · ${draftBad.length} draft(s) not ingestible · ` +
     `${rows.reduce((s, r) => s + r.todo, 0)} citation(s) todo · ${links} see_also link(s)${routes ? '' : ' (routes unchecked)'} · library sections ${Object.keys(library).length}`);
 }
+if (poolWarnings) console.log(`\n${poolWarnings} pool(s) overrun by their claimants (⚠ pool) — a warning, not a failure.`);
 if (draftsFailing) console.log(`\n${draftsFailing} draft(s) do not pass the validator yet (marked !); --strict fails on them.`);
 console.log(failed ? `\nFAIL (${failed})` : '\nPASS');
 process.exit(failed ? 1 : 0);

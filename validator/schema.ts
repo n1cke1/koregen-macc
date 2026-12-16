@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/schema.ts @ af559b0d5fce by scripts/copy-validator.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/schema.ts @ cb71c7736b9d by scripts/copy-validator.ts — edit there, not here.
 // The measure-authoring data contract — the *input* side of the model.
 //
 // `data/schema.ts` defines the *output* (`MaccPoint`, one rendered bar). This file
@@ -327,6 +327,9 @@ export interface Measure {
   /** W6d — review lock: the clone generator never rewrites a measure that has it. `rejected` is off every curve
    *  and off the drafts preview. note = RU reason / what was checked. */
   review?: { status: ReviewLockStatus; note: string; date: string; by: string };
+  /** W6i — ids of measures (same country) this one is an alternative to: they cannot both happen. An
+   *  alternative stays on the curve, drawn apart, but is off the country totals and off the pool sum. */
+  alternative_to?: string[];
   review_status?: ReviewStatus; // governance; does NOT gate library at start (§7)
 
   // §2 comparison — service-unit baseline; present for baseline_basis='comparison'.
