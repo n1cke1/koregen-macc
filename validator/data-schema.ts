@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online data/schema.ts @ 4eea01fde810 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online data/schema.ts @ de7137e2697f by scripts/copy-validator.ts — edit there, not here.
 // Universal, country-agnostic dataset schema for the open MACC tool.
 // Both the v1 HyperFormula engine and the future v2 native port produce data
 // conforming to these types. `scripts/etl.py` emits `model.data.json` against

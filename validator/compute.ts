@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/compute.ts @ 4eea01fde810 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/compute.ts @ de7137e2697f by scripts/copy-validator.ts — edit there, not here.
 // §0/§5 — turn a `Measure` into a plottable result.
 //
 // One economic core (§0) for every maturity stage; abatement is derived per stage

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/ingest.ts @ 4eea01fde810 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/ingest.ts @ de7137e2697f by scripts/copy-validator.ts — edit there, not here.
 // R1 — the single ingest gate for measure writes (reused by stdio + Edge).
 //
 // A measure is a versioned document, not a patch. Every write is a FULL-DOCUMENT

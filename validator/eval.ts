@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/eval.ts @ 4eea01fde810 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/eval.ts @ de7137e2697f by scripts/copy-validator.ts — edit there, not here.
 // §3 — pure-TS AST evaluation + economic core (NO HyperFormula).
 //
 // The measure calc path (compute/validate) runs here, not through HyperFormula. The

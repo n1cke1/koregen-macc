@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copied from macc-online src/lib/measure/schema.ts @ 4eea01fde810 by scripts/export-from-macc-online.ts — edit there, not here.
+// Copied from macc-online src/lib/measure/schema.ts @ de7137e2697f by scripts/copy-validator.ts — edit there, not here.
 // The measure-authoring data contract — the *input* side of the model.
 //
 // `data/schema.ts` defines the *output* (`MaccPoint`, one rendered bar). This file
