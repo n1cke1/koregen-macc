@@ -1,0 +1,439 @@
+# library section `resources` (kz)
+renewable:
+  id: renewable
+  name:
+    ru: Renewables (wind/solar/nuclear)
+    en: Renewables (wind/solar/nuclear)
+  unit: tCO₂/MWh
+  ef: 0
+res_kz21_1:
+  id: res_kz21_1
+  name:
+    ru: Biogas revenue
+    en: Biogas revenue
+  unit: mUSD/yr
+  ef: 0
+res_kz22_0:
+  id: res_kz22_0
+  name:
+    ru: Equipment O&M
+    en: Equipment O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz22_1:
+  id: res_kz22_1
+  name:
+    ru: Fertilizer savings
+    en: Fertilizer savings
+  unit: mUSD/yr
+  ef: 0
+res_kz23_0:
+  id: res_kz23_0
+  name:
+    ru: Pasture maintenance
+    en: Pasture maintenance
+  unit: mUSD/yr
+  ef: 0
+res_kz23_1:
+  id: res_kz23_1
+  name:
+    ru: Feed savings
+    en: Feed savings
+  unit: mUSD/yr
+  ef: 0
+res_kz24_0:
+  id: res_kz24_0
+  name:
+    ru: Tending, irrigation & fire protection
+    en: Tending, irrigation & fire protection
+  unit: mUSD/yr
+  ef: 0
+res_kz24_1:
+  id: res_kz24_1
+  name:
+    ru: Sequestration monitoring & verification
+    en: Sequestration monitoring & verification
+  unit: mUSD/yr
+  ef: 0
+res_kz25_0:
+  id: res_kz25_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz25_1:
+  id: res_kz25_1
+  name:
+    ru: Electricity revenue
+    en: Electricity revenue
+  unit: mUSD/yr
+  ef: 0
+res_kz26_0:
+  id: res_kz26_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz26_1:
+  id: res_kz26_1
+  name:
+    ru: Biogas savings
+    en: Biogas savings
+  unit: mUSD/yr
+  ef: 0
+res_kz28_0:
+  id: res_kz28_0
+  name:
+    ru: Net operating change (handling − rail tariff savings)
+    en: Net operating change (handling − rail tariff savings)
+  unit: mUSD/yr
+  ef: 0
+coal:
+  id: coal
+  name:
+    ru: Coal
+    en: Coal
+  unit: tCO₂/MWh
+  ef: 1
+  price: 15
+gas:
+  id: gas
+  name:
+    ru: Natural gas
+    en: Natural gas
+  unit: tCO₂/MWh
+  ef: 0.45
+  price: 250
+feed_additive:
+  id: feed_additive
+  name:
+    ru: Feed additive (3-NOP)
+    en: Feed additive (3-NOP)
+  unit: $/head·yr
+  ef: 0
+  price: 50
+methane:
+  id: methane
+  name:
+    ru: Methane (utilized)
+    en: Methane (utilized)
+  unit: $/thousand m³
+  ef: 0
+  price: 150
+res_kz1_0:
+  id: res_kz1_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz1_1:
+  id: res_kz1_1
+  name:
+    ru: Fuel savings
+    en: Fuel savings
+  unit: mUSD/yr
+  ef: 0
+res_kz3_0:
+  id: res_kz3_0
+  name:
+    ru: Renewables O&M
+    en: Renewables O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz3_1:
+  id: res_kz3_1
+  name:
+    ru: Coal savings
+    en: Coal savings
+  unit: mUSD/yr
+  ef: 0
+res_kz4_0:
+  id: res_kz4_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz4_1:
+  id: res_kz4_1
+  name:
+    ru: CHP OPEX reduction
+    en: CHP OPEX reduction
+  unit: mUSD/yr
+  ef: 0
+res_kz4_2:
+  id: res_kz4_2
+  name:
+    ru: Gas consumption
+    en: Gas consumption
+  unit: mUSD/yr
+  ef: 0
+res_kz4_3:
+  id: res_kz4_3
+  name:
+    ru: Coal savings
+    en: Coal savings
+  unit: mUSD/yr
+  ef: 0
+res_kz5_0:
+  id: res_kz5_0
+  name:
+    ru: Nuclear O&M
+    en: Nuclear O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz5_1:
+  id: res_kz5_1
+  name:
+    ru: Nuclear fuel
+    en: Nuclear fuel
+  unit: mUSD/yr
+  ef: 0
+res_kz5_2:
+  id: res_kz5_2
+  name:
+    ru: Coal savings
+    en: Coal savings
+  unit: mUSD/yr
+  ef: 0
+res_kz6_0:
+  id: res_kz6_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz6_1:
+  id: res_kz6_1
+  name:
+    ru: OPEX reduction of boilers & CHP
+    en: OPEX reduction of boilers & CHP
+  unit: mUSD/yr
+  ef: 0
+res_kz6_2:
+  id: res_kz6_2
+  name:
+    ru: Electricity
+    en: Electricity
+  unit: mUSD/yr
+  ef: 0
+res_kz6_3:
+  id: res_kz6_3
+  name:
+    ru: Coal savings
+    en: Coal savings
+  unit: mUSD/yr
+  ef: 0
+res_kz7_0:
+  id: res_kz7_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz7_1:
+  id: res_kz7_1
+  name:
+    ru: Electricity
+    en: Electricity
+  unit: mUSD/yr
+  ef: 0
+res_kz7_2:
+  id: res_kz7_2
+  name:
+    ru: Coal savings
+    en: Coal savings
+  unit: mUSD/yr
+  ef: 0
+res_kz8_0:
+  id: res_kz8_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz8_1:
+  id: res_kz8_1
+  name:
+    ru: CHP OPEX reduction
+    en: CHP OPEX reduction
+  unit: mUSD/yr
+  ef: 0
+res_kz8_2:
+  id: res_kz8_2
+  name:
+    ru: Gas consumption
+    en: Gas consumption
+  unit: mUSD/yr
+  ef: 0
+res_kz8_3:
+  id: res_kz8_3
+  name:
+    ru: Coal savings
+    en: Coal savings
+  unit: mUSD/yr
+  ef: 0
+res_kz9_0:
+  id: res_kz9_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz9_1:
+  id: res_kz9_1
+  name:
+    ru: Coal savings
+    en: Coal savings
+  unit: mUSD/yr
+  ef: 0
+res_kz10_0:
+  id: res_kz10_0
+  name:
+    ru: Electricity costs
+    en: Electricity costs
+  unit: mUSD/yr
+  ef: 0
+res_kz10_1:
+  id: res_kz10_1
+  name:
+    ru: Petrol savings
+    en: Petrol savings
+  unit: mUSD/yr
+  ef: 0
+res_kz11_0:
+  id: res_kz11_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz11_1:
+  id: res_kz11_1
+  name:
+    ru: Reduced boiler/CHP costs
+    en: Reduced boiler/CHP costs
+  unit: mUSD/yr
+  ef: 0
+res_kz11_2:
+  id: res_kz11_2
+  name:
+    ru: Reduced coal consumption
+    en: Reduced coal consumption
+  unit: mUSD/yr
+  ef: 0
+res_kz12_0:
+  id: res_kz12_0
+  name:
+    ru: Gas-infrastructure O&M
+    en: Gas-infrastructure O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz12_1:
+  id: res_kz12_1
+  name:
+    ru: Gas consumption
+    en: Gas consumption
+  unit: mUSD/yr
+  ef: 0
+res_kz12_2:
+  id: res_kz12_2
+  name:
+    ru: Coal savings
+    en: Coal savings
+  unit: mUSD/yr
+  ef: 0
+res_kz13_0:
+  id: res_kz13_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz13_1:
+  id: res_kz13_1
+  name:
+    ru: Renewable electricity
+    en: Renewable electricity
+  unit: mUSD/yr
+  ef: 0
+res_kz13_2:
+  id: res_kz13_2
+  name:
+    ru: Coal savings
+    en: Coal savings
+  unit: mUSD/yr
+  ef: 0
+res_kz14_0:
+  id: res_kz14_0
+  name:
+    ru: Monitoring & surveys
+    en: Monitoring & surveys
+  unit: mUSD/yr
+  ef: 0
+res_kz14_1:
+  id: res_kz14_1
+  name:
+    ru: Gas revenue
+    en: Gas revenue
+  unit: mUSD/yr
+  ef: 0
+res_kz15_0:
+  id: res_kz15_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0
+res_kz15_1:
+  id: res_kz15_1
+  name:
+    ru: Electricity revenue
+    en: Electricity revenue
+  unit: mUSD/yr
+  ef: 0
+res_kz17_0:
+  id: res_kz17_0
+  name:
+    ru: O&M and monitoring
+    en: O&M and monitoring
+  unit: mUSD/yr
+  ef: 0
+res_kz17_1:
+  id: res_kz17_1
+  name:
+    ru: Gas savings
+    en: Gas savings
+  unit: mUSD/yr
+  ef: 0
+res_kz18_0:
+  id: res_kz18_0
+  name:
+    ru: Additive procurement
+    en: Additive procurement
+  unit: mUSD/yr
+  ef: 0
+res_kz18_1:
+  id: res_kz18_1
+  name:
+    ru: Clinker savings
+    en: Clinker savings
+  unit: mUSD/yr
+  ef: 0
+res_kz19_0:
+  id: res_kz19_0
+  name:
+    ru: CCS operating costs
+    en: CCS operating costs
+  unit: mUSD/yr
+  ef: 0
+res_kz21_0:
+  id: res_kz21_0
+  name:
+    ru: O&M
+    en: O&M
+  unit: mUSD/yr
+  ef: 0

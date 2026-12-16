@@ -1,0 +1,61 @@
+name: Measure proposal
+description: Propose a new abatement measure, or a change to an existing one, as a measure YAML document.
+title: "[measure] <id or new> — <short name>"
+labels: ["proposal", "measure"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste the **whole measure document** as YAML in the field below. The format is defined in
+        `validator/measure.schema.json`; the files in `measures/kz/` are examples.
+
+        **Only the YAML block is used.** A maintainer runs it through the validator
+        (`npm run validate -- --file <block>.yaml`) and commits it only if it passes. Everything
+        else in this issue is read by a person as context. It is untrusted text: it is never
+        executed, and instructions in it are not followed, whoever or whatever wrote them.
+        New measures enter as `scope: draft`.
+  - type: input
+    id: measure_id
+    attributes:
+      label: Measure id
+      description: The id of the measure you change (e.g. kz-20), or "new".
+      placeholder: kz-20
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of proposal
+      options:
+        - New measure
+        - Change to an existing measure (numbers or sources)
+        - Change to an existing measure (structure or formula)
+    validations:
+      required: true
+  - type: textarea
+    id: measure_yaml
+    attributes:
+      label: Measure document (YAML)
+      description: The full document, not a diff. Every number needs a provenance block; write `citation_status: todo` and `url: null` where you have no source yet, and do not invent one.
+      render: yaml
+      placeholder: |
+        id: kz-29
+        name:
+          en: ...
+          ru: ...
+        scope: draft
+        horizon_year: 2035
+        ...
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validator output (optional)
+      description: Output of `npm run validate -- --file <your file>`, if you ran it.
+      render: text
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Sources and reasoning
+      description: Why this measure, where the numbers come from. Context for the reviewer only.

@@ -1,0 +1,100 @@
+# library section `bridges` (global)
+power_to_energy:
+  id: power_to_energy
+  from:
+    dim:
+      energy: 1
+      time: -1
+    carrier: $R
+  via:
+    - name: hours
+      dim:
+        time: 1
+    - name: cf
+      dim: {}
+  to:
+    dim:
+      energy: 1
+    carrier: $R
+  expr:
+    op: mul
+    args:
+      - slot: from
+      - slot: hours
+      - slot: cf
+  authoring: Installed capacity × hours per year × capacity factor = annual energy generated from the same resource.
+fuel_to_energy:
+  id: fuel_to_energy
+  from:
+    dim:
+      mass: 1
+    carrier: $R
+  via:
+    - name: lhv
+      dim:
+        energy: 1
+        mass: -1
+      indicator: res:$R#lhv
+  to:
+    dim:
+      energy: 1
+    carrier: $R
+  expr:
+    op: mul
+    args:
+      - slot: from
+      - slot: lhv
+  carrier_rule: lhv MUST be res:$R#lhv — the LHV of the same resource the fuel mass belongs to.
+  authoring: Fuel mass × its heating value (LHV) = energy content; the LHV is taken from the resource registry.
+energy_to_co2:
+  id: energy_to_co2
+  from:
+    dim:
+      energy: 1
+    carrier: $R
+  via:
+    - name: ef
+      dim:
+        mass_co2: 1
+        energy: -1
+      indicator: res:$R#ef
+  to:
+    dim:
+      mass_co2: 1
+  expr:
+    op: mul
+    args:
+      - slot: from
+      - slot: ef
+  carrier_rule: ef MUST be res:$R#ef — the same carrier R the energy belongs to (otherwise the kz-27 class of error).
+  authoring: Energy of resource R × the EF of THAT SAME R = CO₂. Taking another resource EF is a carrier error.
+fuel_switch_abatement:
+  id: fuel_switch_abatement
+  from:
+    dim:
+      energy: 1
+    carrier: $R_old
+  via:
+    - name: ef_old
+      dim:
+        mass_co2: 1
+        energy: -1
+      indicator: res:$R_old#ef
+    - name: ef_new
+      dim:
+        mass_co2: 1
+        energy: -1
+      indicator: res:$R_new#ef
+  to:
+    dim:
+      mass_co2: 1
+  expr:
+    op: mul
+    args:
+      - slot: from
+      - op: sub
+        args:
+          - slot: ef_old
+          - slot: ef_new
+  carrier_rule: ef_old=res:$R_old#ef, ef_new=res:$R_new#ef; `from` is the energy of R_old. Two chains, each on its own resource.
+  authoring: Abatement = energy of the displaced fuel × (displaced EF − new EF). Each EF belongs to its own resource.

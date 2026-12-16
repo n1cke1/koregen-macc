@@ -1,0 +1,67 @@
+# library section `formulaTemplates` (global)
+delta_ef:
+  id: delta_ef
+  label:
+    ru: Разница факторов выбросов при замене топлива
+    en: Emission-factor delta on fuel switch
+  description:
+    ru: Снижение = установленная мощность × часы в году × КИУМ × (EF замещаемого − EF нового топлива) × 10⁻³.
+    en: Reduction = capacity × hours/yr × capacity factor × (displaced EF − new EF) × 10⁻³.
+  output: abatement
+  expr:
+    op: mul
+    args:
+      - slot: capacity
+      - 8760
+      - slot: cf
+      - op: sub
+        args:
+          - slot: ef_in
+          - slot: ef_out
+      - 0.001
+  slots:
+    - name: capacity
+      accepts: input
+      label:
+        ru: мощность
+        en: capacity
+    - name: cf
+      accepts: input
+      label:
+        ru: КИУМ
+        en: capacity factor
+    - name: ef_in
+      accepts: resource.ef
+      label:
+        ru: EF замещаемого
+        en: displaced EF
+    - name: ef_out
+      accepts: resource.ef
+      label:
+        ru: EF нового
+        en: new EF
+share:
+  id: share
+  label:
+    ru: Доля от базовых выбросов подкатегории
+    en: Share of the sub-category baseline
+  description:
+    ru: Снижение = базовые выбросы подкатегории × охват (доля).
+    en: Reduction = sub-category baseline emissions × coverage share.
+  output: abatement
+  expr:
+    op: mul
+    args:
+      - slot: baseline
+      - slot: share
+  slots:
+    - name: baseline
+      accepts: input
+      label:
+        ru: базовые выбросы
+        en: baseline
+    - name: share
+      accepts: input
+      label:
+        ru: доля
+        en: share

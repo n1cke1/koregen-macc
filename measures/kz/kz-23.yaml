@@ -1,0 +1,153 @@
+# kz-23 — Improved pasture management
+# scope: published · licence: CC BY 4.0 (see LICENSE)
+id: kz-23
+name:
+  en: Improved pasture management
+  ru: Улучшение управления пастбищами
+scope: published
+horizon_year: 2035
+inputs:
+  share:
+    unit: доля
+    value: 0.05
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  area_kha:
+    unit: тыс. га
+    value: 10000
+    provenance:
+      citation: Деградированные пастбища — площадь восстановления (in_23_2)
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  lifetime:
+    unit: лет
+    value: 20
+    provenance:
+      citation: Срок службы / срок проекта
+      confidence: high
+      source_type: expert_estimate
+      geo_applicability: global
+  base_emissions:
+    unit: Мт CO₂eq/год
+    value: 11.6
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+      geo_applicability: kz_specific
+  rotation_factor:
+    unit: доля от CAPEX восстановления
+    value: 0.15
+    provenance:
+      citation: Инфраструктура ротационного выпаса (in_23_6)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+sectors:
+  - sector_ref: "3"
+    subsector_ref: 3.soils
+sources:
+  inputs.share:
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+  inputs.area_kha:
+    provenance:
+      citation: in_23_2
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  inputs.base_emissions:
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+  inputs.rotation_factor:
+    provenance:
+      citation: in_23_6
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  materials[0].cost_musd:
+    provenance:
+      citation: Поддержание пастбищ
+      confidence: medium
+      source_type: expert_estimate
+  materials[1].cost_musd:
+    provenance:
+      citation: Экономия кормов
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].capex_musd:
+    provenance:
+      citation: Восстановление = площадь × уд. CAPEX (нормировка тыс. га→га, $→mUSD)
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[1].capex_musd:
+    provenance:
+      citation: Ротационный выпас = CAPEX восстановления × доля in_23_6
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  created_technologies[0].capex_musd:
+    label:
+      en: Pasture restoration CAPEX
+      ru: CAPEX восстановления пастбищ
+    formula:
+      op: div
+      args:
+        - op: mul
+          args:
+            - ref: area_kha
+            - ref: obj:obj_kz23_0#capex_ud
+            - 1000
+        - 1000000
+  created_technologies[1].capex_musd:
+    label:
+      en: Rotational grazing infrastructure CAPEX
+      ru: CAPEX инфраструктуры ротационного выпаса
+    formula:
+      op: mul
+      args:
+        - ref: created_technologies[0].capex_musd
+        - ref: rotation_factor
+abatement:
+  formula:
+    op: mul
+    args:
+      - ref: base_emissions
+      - ref: share
+      - 1000
+  formula_label:
+    en: sector baseline × share × 1000
+    ru: выбросы сектора × доля × 1000
+materials:
+  - side: new
+    cost_musd: 4.6000000000000005
+    resource_ref: res_kz23_0
+  - side: new
+    cost_musd: -50
+    resource_ref: res_kz23_1
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_ag_soils_emissions
+    consumption_ref: base_emissions
+  pool_ref: sub:3.soils#max_emissions
+  ceiling_dim: activity
+sector_ref: "3"
+baseline_basis: standalone
+maturity_stage: computed
+schema_version: 1
+mechanism_subtype: process_change
+created_technologies:
+  - unit: тыс. га
+    capacity:
+      ref: area_kha
+    technology_ref: obj_kz23_0
+  - technology_ref: obj_kz23_1

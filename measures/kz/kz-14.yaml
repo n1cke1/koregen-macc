@@ -1,0 +1,144 @@
+# kz-14 — LDAR: methane leak detection and repair (oil & gas)
+# scope: published · licence: CC BY 4.0 (see LICENSE)
+id: kz-14
+name:
+  en: "LDAR: methane leak detection and repair (oil & gas)"
+  ru: "LDAR: обнаружение и устранение утечек метана (нефтегаз)"
+scope: published
+horizon_year: 2035
+inputs:
+  share:
+    unit: доля
+    value: 0.25
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  lifetime:
+    unit: лет
+    value: 10
+    provenance:
+      citation: Срок службы / срок проекта
+      confidence: high
+      source_type: expert_estimate
+      geo_applicability: global
+  n_objects:
+    unit: шт
+    value: 5000
+    provenance:
+      citation: Скважины, КС, НПЗ — оценка МЭ РК (in_14_2)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  base_emissions:
+    unit: Мт CO₂eq/год
+    value: 34.2
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+      geo_applicability: kz_specific
+sectors:
+  - sector_ref: 1.B
+    subsector_ref: 1.B.og_methane
+sources:
+  inputs.share:
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+  inputs.n_objects:
+    provenance:
+      citation: in_14_2 — кол-во объектов
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  inputs.base_emissions:
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+  materials[0].cost_musd:
+    provenance:
+      citation: Мониторинг и обследования
+      confidence: medium
+      source_type: expert_estimate
+  materials[1].cost_musd:
+    provenance:
+      citation: Выручка от газа
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].capex_musd:
+    provenance:
+      citation: Обследование+ремонт = кол-во объектов × уд. CAPEX / 1000
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[1].capex_musd:
+    provenance:
+      citation: OGI оборудование = кол-во объектов × уд. CAPEX / 1000
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  created_technologies[0].capex_musd:
+    label:
+      en: Survey & repair CAPEX
+      ru: CAPEX обследования и ремонта
+    formula:
+      op: div
+      args:
+        - op: mul
+          args:
+            - ref: n_objects
+            - ref: obj:obj_kz14_0#capex_ud
+        - 1000
+  created_technologies[1].capex_musd:
+    label:
+      en: OGI equipment CAPEX
+      ru: CAPEX OGI-оборудования
+    formula:
+      op: div
+      args:
+        - op: mul
+          args:
+            - ref: n_objects
+            - ref: obj:obj_kz14_1#capex_ud
+        - 1000
+abatement:
+  formula:
+    op: mul
+    args:
+      - ref: base_emissions
+      - ref: share
+      - 1000
+  formula_label:
+    en: sector baseline × share × 1000
+    ru: выбросы сектора × доля × 1000
+materials:
+  - side: new
+    cost_musd: 10
+    resource_ref: res_kz14_0
+  - side: new
+    cost_musd: -7.5
+    resource_ref: res_kz14_1
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_og_methane_emissions
+    consumption_ref: base_emissions
+  pool_ref: sub:1.B.og_methane#max_emissions
+  ceiling_dim: cut_resource
+sector_ref: 1.B
+baseline_basis: standalone
+maturity_stage: computed
+schema_version: 1
+mechanism_subtype: non_co2
+created_technologies:
+  - unit: шт
+    capacity:
+      ref: n_objects
+    technology_ref: obj_kz14_0
+  - unit: шт
+    capacity:
+      ref: n_objects
+    technology_ref: obj_kz14_1

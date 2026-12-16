@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Discuss a measure
+    url: https://github.com/n1cke1/koregen-macc/discussions
+    about: Questions and comments on a measure go to Discussions; search by its id, e.g. kz-20.
+  - name: See the curve
+    url: https://macc-online.pages.dev
+    about: The live curve built from this repository.

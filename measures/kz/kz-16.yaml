@@ -1,0 +1,157 @@
+# kz-16 — Coal-mine methane degassing (coalbed methane)
+# scope: draft · licence: CC BY 4.0 (see LICENSE)
+id: kz-16
+name:
+  en: Coal-mine methane degassing (coalbed methane)
+  ru: Дегазация угольных шахт (метан угольных пластов)
+scope: draft
+horizon_year: 2035
+inputs:
+  om_rate:
+    unit: доля от CAPEX/год
+    value: 0.04
+    provenance:
+      citation: ТОиР (in_16_7)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  activity:
+    unit: млн м³
+    value: 9.791795506081222
+    binding:
+      ref: created_technologies[0].capacity
+      mode: reuse
+    provenance:
+      citation: Объём метана к дегазации, ~9.8 млн м³
+      confidence: low
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  methane_price:
+    unit: $/тыс. м³
+    value: 150
+    provenance:
+      citation: Выгода от продажи метана (in_16_3)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  program_capex:
+    unit: mUSD
+    value: 300
+    provenance:
+      citation: Караганда, 10-15 шахт — CAPEX программы дегазации (in_16_2)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  emission_factor:
+    unit: kt CO₂eq/(млн м³)
+    value: 194.03999999999996
+    provenance:
+      citation: Удельный фактор постулирован; превышает коридор ref_degas_factor → мера остаётся draft
+      confidence: low
+      source_type: assumption
+      geo_applicability: kz_specific
+    reference_ref: ref_degas_factor
+sectors:
+  - sector_ref: 1.B
+    subsector_ref: 1.B.coal_methane
+sources:
+  inputs.om_rate:
+    provenance:
+      citation: in_16_7
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  materials[0].qty:
+    provenance:
+      citation: Объём метана = активность × 1000 (млн→тыс. м³)
+      confidence: medium
+      source_type: expert_estimate
+  materials[0].price:
+    provenance:
+      citation: Выгода от продажи метана = in_16_3
+      confidence: medium
+      source_type: expert_estimate
+  inputs.methane_price:
+    provenance:
+      citation: in_16_3
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  inputs.program_capex:
+    provenance:
+      citation: in_16_2
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  created_technologies[0].capacity:
+    binding:
+      mode: new
+    provenance:
+      citation: Объём метана к дегазации, ~9.8 млн м³
+      confidence: low
+      source_type: expert_estimate
+  created_technologies[0].opex_musd:
+    provenance:
+      citation: ТОиР = CAPEX × доля in_16_7
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].capex_musd:
+    provenance:
+      citation: CAPEX программы дегазации = вход in_16_2
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  materials[0].qty:
+    label:
+      en: Recovered methane, k m³
+      ru: Объём утилизированного метана, тыс. м³
+    formula:
+      op: mul
+      args:
+        - ref: activity
+        - 1000
+  created_technologies[0].opex_musd:
+    label:
+      en: Degas O&M
+      ru: ТОиР систем дегазации
+    formula:
+      op: mul
+      args:
+        - ref: program_capex
+        - ref: om_rate
+abatement:
+  formula:
+    op: mul
+    args:
+      - ref: activity
+      - ref: emission_factor
+  factor_ref: emission_factor
+  formula_label:
+    en: methane volume × per-volume CO₂eq factor
+    ru: объём метана × удельный фактор CO₂eq
+materials:
+  - side: retired
+    unit: тыс. м³
+    price:
+      ref: methane_price
+    resource_ref: methane
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_cmm_volume
+    consumption_ref: activity
+  pool_ref: sub:1.B.coal_methane#max_emissions
+  ceiling_dim: cut_resource
+sector_ref: 1.B
+baseline_basis: standalone
+maturity_stage: computed
+schema_version: 1
+technology_ref: tech_mine_degas
+mechanism_subtype: non_co2
+created_technologies:
+  - unit: млн м³
+    capacity:
+      ref: activity
+    capex_musd:
+      ref: program_capex
+    technology_ref: tech_mine_degas

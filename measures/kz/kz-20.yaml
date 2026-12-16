@@ -1,0 +1,116 @@
+# kz-20 — Feed additives reducing enteric fermentation (CH₄)
+# scope: published · licence: CC BY 4.0 (see LICENSE)
+id: kz-20
+name:
+  en: Feed additives reducing enteric fermentation (CH₄)
+  ru: Кормовые добавки для снижения энтеральной ферментации (CH₄)
+scope: published
+horizon_year: 2035
+inputs:
+  activity:
+    unit: тыс. голов
+    value: 2550
+    provenance:
+      citation: Поголовье под программу, 2550 тыс. голов
+      confidence: high
+      source_type: official_stat
+      geo_applicability: kz_specific
+  emission_factor:
+    unit: kt CO₂eq/(тыс. голов·год)
+    value: 0.6980392156862745
+    provenance:
+      citation: Удельное снижение энтерального CH₄ на тыс. голов от кормовых добавок (в коридоре ref_enteric_factor)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+    reference_ref: ref_enteric_factor
+  capex_denominator:
+    unit: голов
+    value: 2550000
+    provenance:
+      citation: Поголовье под программу 2550 тыс. голов
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+sectors:
+  - sector_ref: "3"
+    subsector_ref: 3.enteric
+sources:
+  materials[0].qty:
+    binding:
+      ref: in:capex_denominator
+      mode: reuse
+    provenance:
+      citation: 1 доза кормовой добавки на голову в год
+      confidence: medium
+      source_type: expert_estimate
+  materials[0].price:
+    binding:
+      ref: res:feed_additive#price
+      mode: reuse
+    provenance:
+      citation: Цена кормовой добавки ~50 $/голову/год
+      confidence: medium
+      source_type: literature
+  created_technologies[0].capacity:
+    binding:
+      ref: in:capex_denominator
+      mode: reuse
+    provenance:
+      citation: Поголовье под программу, 2550 тыс. голов
+      confidence: medium
+      source_type: official_stat
+  created_technologies[1].capacity:
+    binding:
+      mode: new
+    provenance:
+      citation: Охват ~5100 хозяйств
+      confidence: low
+      source_type: expert_estimate
+  created_technologies[1].opex_musd:
+    binding:
+      mode: new
+    provenance:
+      citation: Обучение и сопровождение, ~5 тыс.$/хозяйство/год
+      confidence: medium
+      source_type: expert_estimate
+abatement:
+  formula:
+    op: mul
+    args:
+      - ref: activity
+      - ref: emission_factor
+  factor_ref: emission_factor
+  formula_label:
+    en: head count × per-head CH₄ reduction
+    ru: поголовье × удельное снижение CH₄
+materials:
+  - qty:
+      ref: in:capex_denominator
+    side: new
+    unit: голов
+    price:
+      ref: res:feed_additive#price
+    resource_ref: feed_additive
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_cattle_population
+    consumption_ref: activity
+  pool_ref: sub:3.enteric#max_emissions
+  ceiling_dim: activity
+sector_ref: "3"
+baseline_basis: standalone
+maturity_stage: computed
+schema_version: 1
+technology_ref: tech_feed_additive
+mechanism_subtype: non_co2
+created_technologies:
+  - unit: голов
+    capacity:
+      ref: in:capex_denominator
+    technology_ref: tech_feed_dosing
+  - unit: хозяйств
+    capacity: 5100
+    opex_musd: 25.5
+    technology_ref: tech_feed_training

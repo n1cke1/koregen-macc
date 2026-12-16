@@ -1,0 +1,275 @@
+# kz-11 — Building thermal retrofit (facade insulation, windows, roofing)
+# scope: published · licence: CC BY 4.0 (see LICENSE)
+id: kz-11
+name:
+  en: Building thermal retrofit (facade insulation, windows, roofing)
+  ru: Термомодернизация зданий (утепление фасадов, окна, кровля)
+scope: published
+horizon_year: 2035
+inputs:
+  floors:
+    unit: эт
+    value: 5
+    provenance:
+      citation: Этажность типового МКД (Расчёты O361)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  derating:
+    unit: доля
+    value: 0.2
+    provenance:
+      citation: Engineering premise (workbook «Расчёты»)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: global
+  lifetime:
+    unit: лет
+    value: 30
+    provenance:
+      citation: Срок службы / срок проекта
+      confidence: high
+      source_type: expert_estimate
+      geo_applicability: global
+  ef_boiler:
+    unit: тCO₂/Гкал
+    value: 0.55
+    provenance:
+      citation: Emission factor (workbook globals, MACC sheet)
+      confidence: high
+      source_type: standard
+      geo_applicability: kz_specific
+  window_factor:
+    unit: доля
+    value: 0.2
+    provenance:
+      citation: Замена окон/дверей, 20% от утепления (Расчёты in_11_11)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  building_width:
+    unit: м
+    value: 15
+    provenance:
+      citation: Ширина типового МКД (Расчёты L361)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  building_length:
+    unit: м
+    value: 45
+    provenance:
+      citation: Длина типового МКД (Расчёты M361)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  num_buildings_k:
+    unit: тыс. шт
+    value: 50
+    provenance:
+      citation: Кол-во зданий, жилфонд сов. постройки (Расчёты in_11_1)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  heat_after_kgcal:
+    unit: тыс. Гкал/год
+    value: 20948.275862069
+    provenance:
+      citation: Engineering premise (workbook «Расчёты»)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  heat_before_kgcal:
+    unit: тыс. Гкал/год
+    value: 41896.5517241379
+    provenance:
+      citation: Engineering premise (workbook «Расчёты»)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+sectors:
+  - sector_ref: 1.A.4
+    subsector_ref: 1.A.4.residential
+sources:
+  inputs.floors:
+    provenance:
+      citation: Этажность типового МКД (Расчёты O361)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  inputs.derating:
+    provenance:
+      citation: Просадка КПД ТЭЦ (Расчёты in_11_5)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  inputs.ef_boiler:
+    provenance:
+      citation: EF угольной котельной (MACC!E41)
+      confidence: high
+      source_type: standard
+  inputs.window_factor:
+    provenance:
+      citation: Доля окон/дверей (Расчёты in_11_11)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  inputs.building_width:
+    provenance:
+      citation: Геометрия типового МКД (Расчёты L361)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  inputs.building_length:
+    provenance:
+      citation: Геометрия типового МКД (Расчёты M361)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  inputs.num_buildings_k:
+    provenance:
+      citation: Кол-во зданий (Расчёты in_11_1)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  materials[0].cost_musd:
+    provenance:
+      citation: ТОиР
+      confidence: medium
+      source_type: expert_estimate
+  materials[1].cost_musd:
+    provenance:
+      citation: Снижение затрат на котельные/ТЭЦ
+      confidence: medium
+      source_type: expert_estimate
+  materials[2].cost_musd:
+    provenance:
+      citation: Снижение потребления угля
+      confidence: medium
+      source_type: expert_estimate
+  inputs.heat_after_kgcal:
+    provenance:
+      citation: Потребление тепла после (Расчёты C357)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  inputs.heat_before_kgcal:
+    provenance:
+      citation: Потребление тепла до проекта (Расчёты C355)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  created_technologies[0].capex_musd:
+    binding:
+      mode: derived
+    provenance:
+      citation: Число зданий × площадь × уд. CAPEX × доля фасада
+      confidence: medium
+      source_type: literature
+  created_technologies[1].capex_musd:
+    binding:
+      mode: derived
+    provenance:
+      citation: Окна/двери = window_factor × CAPEX утепления
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  avg_area_m2:
+    label:
+      en: Average building floor area
+      ru: Средняя площадь здания
+    formula:
+      op: mul
+      args:
+        - ref: building_width
+        - ref: building_length
+        - ref: floors
+  facade_ratio:
+    label:
+      en: Facade-to-floor area ratio
+      ru: Площадь фасада к площади дома
+    formula:
+      op: div
+      args:
+        - op: mul
+          args:
+            - op: add
+              args:
+                - ref: building_width
+                - ref: building_length
+            - op: mul
+              args:
+                - 3
+                - ref: floors
+            - 2
+        - op: mul
+          args:
+            - ref: building_width
+            - ref: building_length
+            - ref: floors
+  created_technologies[0].capex_musd:
+    label:
+      en: Facade & roof insulation CAPEX
+      ru: CAPEX утепления фасадов и кровли
+    formula:
+      op: div
+      args:
+        - op: mul
+          args:
+            - ref: num_buildings_k
+            - 1000
+            - ref: avg_area_m2
+            - ref: obj:obj_kz11_0#capex_ud
+            - ref: facade_ratio
+        - 1000000
+  created_technologies[1].capex_musd:
+    label:
+      en: Window & door replacement CAPEX
+      ru: CAPEX замены окон и дверей
+    formula:
+      op: mul
+      args:
+        - ref: created_technologies[0].capex_musd
+        - ref: window_factor
+abatement:
+  formula:
+    op: mul
+    args:
+      - op: sub
+        args:
+          - ref: heat_before_kgcal
+          - ref: heat_after_kgcal
+      - ref: ef_boiler
+      - op: sub
+        args:
+          - 1
+          - ref: derating
+  formula_label:
+    en: (heat_before − heat_after) × EF_coal_boiler × (1−derating)
+    ru: (тепло_до − тепло_после) × EF_котельной × (1−просадка КПД ТЭЦ)
+materials:
+  - side: new
+    cost_musd: 54
+    resource_ref: res_kz11_0
+  - side: new
+    cost_musd: -729
+    resource_ref: res_kz11_1
+  - side: new
+    cost_musd: -94.26724137931035
+    resource_ref: res_kz11_2
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_residential_heat
+    consumption_ref: heat_before_kgcal
+  pool_ref: sub:1.A.4.residential#max_emissions
+  ceiling_dim: output_product
+sector_ref: 1.A.4
+product_ref: prod_heat
+baseline_basis: standalone
+maturity_stage: computed
+schema_version: 1
+mechanism_subtype: demand_reduction
+created_technologies:
+  - technology_ref: obj_kz11_0
+  - technology_ref: obj_kz11_1

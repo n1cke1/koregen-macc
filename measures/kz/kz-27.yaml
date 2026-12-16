@@ -1,0 +1,245 @@
+# kz-27 — Coal-to-gas fuel switch in industrial process heat
+# scope: draft · licence: CC BY 4.0 (see LICENSE)
+id: kz-27
+name:
+  en: Coal-to-gas fuel switch in industrial process heat
+  ru: Переход с угля на газ в промышленном теплоснабжении
+scope: draft
+horizon_year: 2035
+inputs:
+  kium:
+    unit: доля
+    value: 0.6
+    provenance:
+      citation: Коэффициент использования тепловой мощности пром. установок
+      confidence: medium
+      source_type: expert_estimate
+  q_gas:
+    unit: ГДж/тыс. м³
+    value: 33.5
+    binding:
+      ref: res:gas#lhv
+      mode: reuse
+    provenance:
+      citation: ГОСТ 31369-2008 (ISO 6976); типичная NCV трубопроводного газа РК
+      confidence: medium
+      source_type: standard
+      geo_applicability: global
+  cap_mw:
+    unit: МВт
+    value: 1163
+    provenance:
+      citation: Газодоступная замещаемая тепловая мощность промкотлов ≈1000 Гкал/ч (≈1163 МВт-т), ограничена наличием газа
+      confidence: low
+      source_type: expert_estimate
+  q_coal:
+    unit: ГДж/т
+    value: 18.9
+    binding:
+      ref: res:coal#lhv
+      mode: reuse
+    provenance:
+      citation: IPCC 2006 GL Vol.2 Table 1.2, суббитуминозный уголь NCV
+      confidence: medium
+      source_type: standard
+      geo_applicability: global
+  eff_gas:
+    unit: доля
+    value: 0.9
+    provenance:
+      citation: КПД газового котла
+      confidence: medium
+      source_type: expert_estimate
+  comb_gas:
+    unit: кг CO₂/ГДж
+    value: 56.1
+    binding:
+      ref: res:gas#comb_factor
+      mode: reuse
+    provenance:
+      citation: IPCC 2006 GL Vol.2 Table 1.4, природный газ
+      confidence: high
+      source_type: standard
+      geo_applicability: global
+  eff_coal:
+    unit: доля
+    value: 0.75
+    provenance:
+      citation: КПД угольного котла
+      confidence: medium
+      source_type: expert_estimate
+  comb_coal:
+    unit: кг CO₂/ГДж
+    value: 96.1
+    binding:
+      ref: res:coal#comb_factor
+      mode: reuse
+    provenance:
+      citation: IPCC 2006 GL Vol.2 Table 1.4, суббитуминозный уголь
+      confidence: medium
+      source_type: standard
+      geo_applicability: global
+  capex_denominator:
+    unit: кВт
+    value: 1163000
+    provenance:
+      citation: Замещаемая мощность 1163 МВт = 1163000 кВт
+      confidence: low
+      source_type: expert_estimate
+sectors:
+  - sector_ref: 1.A.2
+    subsector_ref: 1.A.2.industry_energy
+sources:
+  materials[0].price:
+    binding:
+      ref: res:gas#price
+      mode: reuse
+    provenance:
+      citation: Цена газа — реестр
+      confidence: high
+      source_type: standard
+  materials[1].price:
+    binding:
+      ref: res:coal#price
+      mode: reuse
+    provenance:
+      citation: Цена угля — реестр
+      confidence: high
+      source_type: standard
+  created_technologies[0].capacity:
+    binding:
+      ref: in:cap_mw
+      mode: reuse
+    provenance:
+      citation: Тепловая мощность газовых котлов
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].opex_musd:
+    binding:
+      mode: new
+    provenance:
+      citation: Изменение неэнергетического OPEX
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  heat_mwh:
+    label:
+      en: Useful heat
+      ru: Полезное тепло
+    formula:
+      op: mul
+      args:
+        - ref: cap_mw
+        - ref: kium
+        - const: 8760
+  ef_useful_gas:
+    label:
+      en: Gas useful-heat EF
+      ru: EF газа на полезное тепло
+    formula:
+      op: div
+      args:
+        - ref: comb_gas
+        - ref: eff_gas
+  gas_intensity:
+    label:
+      en: Gas intensity
+      ru: Удельный расход газа
+    formula:
+      op: div
+      args:
+        - const: 3.6
+        - op: mul
+          args:
+            - ref: eff_gas
+            - ref: q_gas
+  coal_intensity:
+    label:
+      en: Coal intensity
+      ru: Удельный расход угля
+    formula:
+      op: div
+      args:
+        - const: 3.6
+        - op: mul
+          args:
+            - ref: eff_coal
+            - ref: q_coal
+  ef_useful_coal:
+    label:
+      en: Coal useful-heat EF
+      ru: EF угля на полезное тепло
+    formula:
+      op: div
+      args:
+        - ref: comb_coal
+        - ref: eff_coal
+  materials[0].qty:
+    label:
+      en: Gas consumption
+      ru: Расход газа
+    formula:
+      op: mul
+      args:
+        - ref: cap_mw
+        - ref: kium
+        - const: 8760
+        - ref: gas_intensity
+  materials[1].qty:
+    label:
+      en: Released coal
+      ru: Высвобождаемый уголь
+    formula:
+      op: mul
+      args:
+        - ref: cap_mw
+        - ref: kium
+        - const: 8760
+        - ref: coal_intensity
+abatement:
+  formula:
+    op: mul
+    args:
+      - ref: heat_mwh
+      - op: sub
+        args:
+          - ref: ef_useful_coal
+          - ref: ef_useful_gas
+      - const: 3.6
+      - const: 0.000001
+  formula_label:
+    en: Useful heat × (coal−gas useful-heat EF) × 3.6 × 1e-6
+    ru: Полезное тепло × (EF уголь−газ на полезное тепло) × 3.6 × 1e-6
+materials:
+  - side: new
+    unit: тыс. м³
+    price: 250
+    resource_ref: gas
+  - side: retired
+    unit: т
+    price: 15
+    resource_ref: coal
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_industry_coal_heat_gas_capacity
+    consumption_ref: cap_mw
+  pool_ref: sub:1.A.2.industry_energy#max_emissions
+  ceiling_dim: n_objects
+comparison:
+  is_substitution: false
+  service_unit_ref: prod_process_heat
+sector_ref: 1.A.2
+product_ref: prod_process_heat
+baseline_basis: comparison
+maturity_stage: computed
+schema_version: 1
+technology_ref: tech_coal_to_gas
+created_objects: []
+mechanism_subtype: fuel_switch
+created_technologies:
+  - unit: МВт
+    capacity: 1163
+    opex_musd: -31
+    technology_ref: tech_coal_to_gas
+    capex_ud_factor: 1000

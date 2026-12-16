@@ -1,0 +1,157 @@
+# kz-17 — Leak reduction in the gas transmission system
+# scope: published · licence: CC BY 4.0 (see LICENSE)
+id: kz-17
+name:
+  en: Leak reduction in the gas transmission system
+  ru: Снижение утечек в газотранспортной системе
+scope: published
+horizon_year: 2035
+inputs:
+  share:
+    unit: доля
+    value: 0.15
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  lifetime:
+    unit: лет
+    value: 20
+    provenance:
+      citation: Срок службы / срок проекта
+      confidence: high
+      source_type: expert_estimate
+      geo_applicability: global
+  pipeline_km:
+    unit: км
+    value: 20000
+    provenance:
+      citation: КазТрансГаз — протяжённость газопроводов (in_17_2)
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  base_emissions:
+    unit: Мт CO₂eq/год
+    value: 34.2
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+      geo_applicability: kz_specific
+  retrofit_share:
+    unit: доля
+    value: 0.3
+    provenance:
+      citation: Доля подлежащих модернизации (in_17_3)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  satellite_capex:
+    unit: mUSD
+    value: 30
+    provenance:
+      citation: Спутниковый мониторинг (in_17_7)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: global
+sectors:
+  - sector_ref: 1.B
+    subsector_ref: 1.B.og_methane
+sources:
+  inputs.share:
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+  inputs.pipeline_km:
+    provenance:
+      citation: in_17_2
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  inputs.base_emissions:
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+  inputs.retrofit_share:
+    provenance:
+      citation: in_17_3
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  inputs.satellite_capex:
+    provenance:
+      citation: in_17_7
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: global
+  materials[0].cost_musd:
+    provenance:
+      citation: ТОиР и мониторинг
+      confidence: medium
+      source_type: expert_estimate
+  materials[1].cost_musd:
+    provenance:
+      citation: Экономия газа
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].capex_musd:
+    provenance:
+      citation: Модернизация = протяжённость × доля × уд. CAPEX
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[1].capex_musd:
+    provenance:
+      citation: Спутниковый мониторинг = вход in_17_7
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  created_technologies[0].capex_musd:
+    label:
+      en: Pipeline & compressor retrofit CAPEX
+      ru: CAPEX модернизации газопроводов и КС
+    formula:
+      op: mul
+      args:
+        - ref: pipeline_km
+        - ref: retrofit_share
+        - ref: obj:obj_kz17_0#capex_ud
+abatement:
+  formula:
+    op: mul
+    args:
+      - ref: base_emissions
+      - ref: share
+      - 1000
+  formula_label:
+    en: sector baseline × share × 1000
+    ru: выбросы сектора × доля × 1000
+materials:
+  - side: new
+    cost_musd: 18.9
+    resource_ref: res_kz17_0
+  - side: new
+    cost_musd: 335.78181818181815
+    resource_ref: res_kz17_1
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_og_methane_emissions
+    consumption_ref: base_emissions
+  pool_ref: sub:1.B.og_methane#max_emissions
+  ceiling_dim: cut_resource
+sector_ref: 1.B
+baseline_basis: standalone
+maturity_stage: computed
+schema_version: 1
+mechanism_subtype: non_co2
+created_technologies:
+  - unit: км
+    capacity:
+      ref: pipeline_km
+    technology_ref: obj_kz17_0
+  - capex_musd:
+      ref: satellite_capex
+    technology_ref: obj_kz17_1

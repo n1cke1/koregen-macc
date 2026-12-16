@@ -1,0 +1,70 @@
+# library section `checks` (global)
+_comment: §7 guardrails stored as AST notation (not hardcoded in validate()). Each check defines the formula that computes the checked quantity (slots bound at validation time) and the predicate it must satisfy. validate() binds slots, evaluates both via HyperFormula, and renders them for the UI.
+factor:
+  id: factor
+  label:
+    ru: "Физика: удельный фактор vs коридор"
+    en: "Physics: per-unit factor vs corridor"
+  quantity:
+    slot: factor
+  predicate:
+    op: between
+    args:
+      - slot: value
+      - slot: min
+      - slot: max
+economics:
+  id: economics
+  label:
+    ru: "Экономика: удельный CAPEX vs диапазон технологии"
+    en: "Economics: implied unit CAPEX vs technology band"
+  quantity:
+    op: div
+    args:
+      - op: mul
+        args:
+          - slot: capex
+          - 1000000
+      - slot: denominator
+  predicate:
+    op: between
+    args:
+      - slot: value
+      - slot: min
+      - slot: max
+pool:
+  id: pool
+  label:
+    ru: "Пул: сумма снижений ≤ потолок пула"
+    en: "Pool: summed reductions ≤ pool ceiling"
+  quantity:
+    slot: sum_pool
+  predicate:
+    op: lte
+    args:
+      - slot: value
+      - slot: ceiling
+sector:
+  id: sector
+  label:
+    ru: "Сектор: снижение ≤ базовые выбросы подкатегории"
+    en: "Sector: reduction ≤ sub-category baseline"
+  quantity:
+    slot: abatement
+  predicate:
+    op: lte
+    args:
+      - slot: value
+      - slot: baseline
+limit:
+  id: limit
+  label:
+    ru: "Лимит: потребление меры ≤ отраслевой потолок"
+    en: "Limit: measure consumption ≤ industry ceiling"
+  quantity:
+    slot: consumption
+  predicate:
+    op: lte
+    args:
+      - slot: value
+      - slot: ceiling

@@ -1,0 +1,152 @@
+# kz-24 — Afforestation and reforestation
+# scope: published · licence: CC BY 4.0 (see LICENSE)
+id: kz-24
+name:
+  en: Afforestation and reforestation
+  ru: Лесонасаждение (афорестация и лесовосстановление)
+scope: published
+horizon_year: 2035
+inputs:
+  area_kha:
+    unit: тыс. га
+    value: 1000
+    provenance:
+      citation: Engineering premise (workbook «Расчёты»)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  lifetime:
+    unit: лет
+    value: 30
+    provenance:
+      citation: Срок службы / срок проекта
+      confidence: high
+      source_type: expert_estimate
+      geo_applicability: global
+  seq_rate:
+    unit: тCO₂/(га·год)
+    value: 3
+    provenance:
+      citation: Engineering premise (workbook «Расчёты»)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  survival:
+    unit: доля
+    value: 0.7
+    provenance:
+      citation: Engineering premise (workbook «Расчёты»)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  nursery_factor:
+    unit: доля от основного CAPEX
+    value: 0.1
+    provenance:
+      citation: Питомники и логистика (in_24_6)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+sectors:
+  - sector_ref: "4"
+    subsector_ref: 4.forestry
+sources:
+  inputs.area_kha:
+    provenance:
+      citation: Engineering premise (workbook «Расчёты»)
+      confidence: medium
+      source_type: expert_estimate
+  inputs.seq_rate:
+    provenance:
+      citation: Engineering premise (workbook «Расчёты»)
+      confidence: medium
+      source_type: expert_estimate
+  inputs.survival:
+    provenance:
+      citation: Engineering premise (workbook «Расчёты»)
+      confidence: medium
+      source_type: expert_estimate
+  inputs.nursery_factor:
+    provenance:
+      citation: in_24_6
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  materials[0].cost_musd:
+    provenance:
+      citation: Уход, полив, противопожарная защита
+      confidence: medium
+      source_type: expert_estimate
+  materials[1].cost_musd:
+    provenance:
+      citation: Мониторинг и верификация секвестрации
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].capex_musd:
+    provenance:
+      citation: Посадка = площадь × уд. CAPEX (capexAfforestation) / 1000
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[1].capex_musd:
+    provenance:
+      citation: Питомники = основной CAPEX × доля in_24_6
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  created_technologies[0].capex_musd:
+    label:
+      en: Planting CAPEX (seedlings, prep, planting)
+      ru: CAPEX посадки (саженцы, подготовка, посадка)
+    formula:
+      op: div
+      args:
+        - op: mul
+          args:
+            - ref: area_kha
+            - ref: obj:obj_kz24_0#capex_ud
+        - 1000
+  created_technologies[1].capex_musd:
+    label:
+      en: Nurseries & logistics CAPEX
+      ru: CAPEX питомников и логистики
+    formula:
+      op: mul
+      args:
+        - ref: created_technologies[0].capex_musd
+        - ref: nursery_factor
+abatement:
+  formula:
+    op: mul
+    args:
+      - ref: area_kha
+      - ref: survival
+      - ref: seq_rate
+  formula_label:
+    en: target area × survival rate × sequestration rate
+    ru: целевая площадь × доля выживаемости × уд. секвестрация
+materials:
+  - side: new
+    cost_musd: 100
+    resource_ref: res_kz24_0
+  - side: new
+    cost_musd: 11
+    resource_ref: res_kz24_1
+mechanism: removal
+potential:
+  limit:
+    indicator_ref: ind_afforestation_area
+    consumption_ref: area_kha
+  pool_ref: sub:4.forestry#max_emissions
+  ceiling_dim: activity
+permanence: short_lived
+sector_ref: "4"
+baseline_basis: standalone
+maturity_stage: computed
+schema_version: 1
+mechanism_subtype: nature_based
+created_technologies:
+  - unit: тыс. га
+    capacity:
+      ref: area_kha
+    technology_ref: obj_kz24_0
+  - technology_ref: obj_kz24_1

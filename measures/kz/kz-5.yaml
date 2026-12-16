@@ -1,0 +1,132 @@
+# kz-5 — Nuclear power (replacing baseload coal)
+# scope: published · licence: CC BY 4.0 (see LICENSE)
+id: kz-5
+name:
+  en: Nuclear power (replacing baseload coal)
+  ru: Атомная энергетика (замещение базовой угольной нагрузки)
+scope: published
+horizon_year: 2035
+inputs:
+  kium:
+    unit: доля
+    value: 0.85
+    provenance:
+      citation: КИУМ АЭС — типовой для PWR (Расчёты!C183)
+      confidence: high
+      source_type: standard
+      geo_applicability: global
+  cap_mw:
+    unit: МВт
+    value: 3600
+    provenance:
+      citation: Установленная мощность АЭС (Расчёты!C191)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  lifetime:
+    unit: лет
+    value: 60
+    provenance:
+      citation: Срок службы / срок проекта
+      confidence: high
+      source_type: expert_estimate
+      geo_applicability: global
+  escalation:
+    unit: ""
+    value: 1.3
+    provenance:
+      citation: Эскалация CAPEX (Расчёты!C182)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+sectors:
+  - sector_ref: 1.A.1
+    subsector_ref: 1.A.1.nuclear_power
+sources:
+  materials[0].cost_musd:
+    provenance:
+      citation: ТОиР АЭС
+      confidence: medium
+      source_type: expert_estimate
+  materials[1].cost_musd:
+    provenance:
+      citation: Ядерное топливо
+      confidence: medium
+      source_type: expert_estimate
+  materials[2].cost_musd:
+    provenance:
+      citation: Экономия угля
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].capacity:
+    binding:
+      ref: in:cap_mw
+      mode: reuse
+    provenance:
+      citation: Установленная мощность АЭС, 3600 МВт (Расчёты!C191)
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  gen_mwh:
+    label:
+      en: Nuclear generation
+      ru: Выработка АЭС
+    formula:
+      op: mul
+      args:
+        - ref: cap_mw
+        - 8760
+        - ref: kium
+  created_technologies[0].capex_musd:
+    label:
+      en: Nuclear plant CAPEX
+      ru: CAPEX строительства АЭС
+    formula:
+      op: div
+      args:
+        - op: mul
+          args:
+            - ref: cap_mw
+            - ref: obj:obj_kz5_0#capex_ud
+            - ref: escalation
+        - 1000
+abatement:
+  formula:
+    op: mul
+    args:
+      - ref: gen_mwh
+      - ref: res:coal#ef
+      - 0.001
+  formula_label:
+    en: nuclear generation × EF_coal × 10⁻³
+    ru: выработка АЭС × EF_угля × 10⁻³
+materials:
+  - side: new
+    cost_musd: 402.084
+    resource_ref: res_kz5_0
+  - side: new
+    cost_musd: 134.028
+    resource_ref: res_kz5_1
+  - side: new
+    cost_musd: -274.14818181818185
+    resource_ref: res_kz5_2
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_nuclear_gen
+    consumption_ref: gen_mwh
+  pool_ref: sub:1.A.1.coal_power#max_emissions
+  ceiling_dim: output_product
+comparison:
+  service_unit_ref: prod_mwh
+sector_ref: 1.A.1
+product_ref: prod_mwh
+baseline_basis: comparison
+maturity_stage: computed
+schema_version: 1
+mechanism_subtype: fuel_switch
+created_technologies:
+  - unit: МВт
+    capacity:
+      ref: cap_mw
+    technology_ref: obj_kz5_0

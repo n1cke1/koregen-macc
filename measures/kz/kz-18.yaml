@@ -1,0 +1,120 @@
+# kz-18 — Clinker-factor reduction in cement production
+# scope: published · licence: CC BY 4.0 (see LICENSE)
+id: kz-18
+name:
+  en: Clinker-factor reduction in cement production
+  ru: Снижение клинкерного фактора в цементном производстве
+scope: published
+horizon_year: 2035
+inputs:
+  share:
+    unit: доля
+    value: 0.1
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  lifetime:
+    unit: лет
+    value: 30
+    provenance:
+      citation: Срок службы / срок проекта
+      confidence: high
+      source_type: expert_estimate
+      geo_applicability: global
+  n_plants:
+    unit: шт
+    value: 4
+    provenance:
+      citation: Кол-во цементных заводов КЗ (in_18_2)
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  base_emissions:
+    unit: Мт CO₂eq/год
+    value: 8.6
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+      geo_applicability: kz_specific
+sectors:
+  - sector_ref: "2"
+    subsector_ref: 2.cement
+sources:
+  inputs.share:
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+  inputs.n_plants:
+    provenance:
+      citation: in_18_2
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  inputs.base_emissions:
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+  materials[0].cost_musd:
+    provenance:
+      citation: Закупка добавок
+      confidence: medium
+      source_type: expert_estimate
+  materials[1].cost_musd:
+    provenance:
+      citation: Экономия на клинкере
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].capex_musd:
+    provenance:
+      citation: Модернизация = кол-во заводов × уд. CAPEX
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  created_technologies[0].capex_musd:
+    label:
+      en: Plant retrofit CAPEX
+      ru: CAPEX модернизации заводов
+    formula:
+      op: mul
+      args:
+        - ref: n_plants
+        - ref: obj:obj_kz18_0#capex_ud
+abatement:
+  formula:
+    op: mul
+    args:
+      - ref: base_emissions
+      - ref: share
+      - 1000
+  formula_label:
+    en: sector baseline × share × 1000
+    ru: выбросы сектора × доля × 1000
+materials:
+  - side: new
+    cost_musd: 40
+    resource_ref: res_kz18_0
+  - side: new
+    cost_musd: -20
+    resource_ref: res_kz18_1
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_cement_emissions
+    consumption_ref: base_emissions
+  pool_ref: sub:2.cement#max_emissions
+  ceiling_dim: activity
+sector_ref: "2"
+baseline_basis: standalone
+maturity_stage: computed
+schema_version: 1
+mechanism_subtype: process_change
+created_technologies:
+  - unit: шт
+    capacity:
+      ref: n_plants
+    technology_ref: obj_kz18_0

@@ -1,0 +1,566 @@
+# library section `technologies` (kz)
+obj_kz6_0:
+  id: obj_kz6_0
+  name:
+    ru: Heat pumps
+    en: Heat pumps
+  kind: structure
+  capex_ud: 1750
+  capex_ud_unit: $/кВт(э)
+  indicators: []
+obj_kz6_1:
+  id: obj_kz6_1
+  name:
+    ru: Heat-network upgrade
+    en: Heat-network upgrade
+  kind: structure
+  indicators: []
+obj_kz7_0:
+  id: obj_kz7_0
+  name:
+    ru: Electric boilers
+    en: Electric boilers
+  kind: structure
+  capex_ud: 150
+  capex_ud_unit: $/кВт
+  indicators: []
+obj_kz9_0:
+  id: obj_kz9_0
+  name:
+    ru: Generators
+    en: Generators
+  kind: structure
+  capex_ud: 2500
+  capex_ud_unit: $/кВт
+  indicators: []
+obj_kz10_0:
+  id: obj_kz10_0
+  name:
+    ru: Incremental cost of the EV fleet
+    en: Incremental cost of the EV fleet
+  kind: structure
+  indicators:
+    - key: capex_per_vehicle
+      label:
+        ru: capex_per_vehicle
+        en: capex_per_vehicle
+      value: 5000
+      unit: $/авто
+obj_kz10_1:
+  id: obj_kz10_1
+  name:
+    ru: Charging infrastructure
+    en: Charging infrastructure
+  kind: structure
+  indicators: []
+obj_kz1_0:
+  id: obj_kz1_0
+  name:
+    ru: Turbine & boiler upgrade
+    en: Turbine & boiler upgrade
+  kind: structure
+  capex_ud: 500
+  capex_ud_unit: $/kW
+  indicators: []
+obj_kz1_1:
+  id: obj_kz1_1
+  name:
+    ru: Engineering & commissioning
+    en: Engineering & commissioning
+  kind: structure
+  indicators: []
+obj_kz7_1:
+  id: obj_kz7_1
+  name:
+    ru: Grid expansion
+    en: Grid expansion
+  kind: structure
+  indicators: []
+obj_kz11_0:
+  id: obj_kz11_0
+  name:
+    ru: Facade & roof insulation
+    en: Facade & roof insulation
+  kind: structure
+  capex_ud: 100
+  capex_ud_unit: $/м²
+  indicators: []
+obj_kz11_1:
+  id: obj_kz11_1
+  name:
+    ru: Window & door replacement
+    en: Window & door replacement
+  kind: structure
+  indicators: []
+obj_kz12_0:
+  id: obj_kz12_0
+  name:
+    ru: Trunk & distribution gas pipelines
+    en: Trunk & distribution gas pipelines
+  kind: structure
+  indicators:
+    - key: capex_ud_km
+      label:
+        ru: capex_ud_km
+        en: capex_ud_km
+      value: 0.5
+      unit: mUSD/км
+obj_kz12_1:
+  id: obj_kz12_1
+  name:
+    ru: Consumer connections
+    en: Consumer connections
+  kind: structure
+  indicators:
+    - key: capex_ud_conn
+      label:
+        ru: capex_ud_conn
+        en: capex_ud_conn
+      value: 2
+      unit: тыс. $/шт
+obj_kz13_0:
+  id: obj_kz13_0
+  name:
+    ru: Electric boilers
+    en: Electric boilers
+  kind: structure
+  capex_ud: 150
+  capex_ud_unit: $/кВт
+  indicators: []
+obj_kz13_1:
+  id: obj_kz13_1
+  name:
+    ru: Grid expansion
+    en: Grid expansion
+  kind: structure
+  indicators: []
+obj_kz13_2:
+  id: obj_kz13_2
+  name:
+    ru: Construction works & heat networks
+    en: Construction works & heat networks
+  kind: structure
+  indicators: []
+obj_kz13_3:
+  id: obj_kz13_3
+  name:
+    ru: "Savings: boiler-house closures"
+    en: "Savings: boiler-house closures"
+  kind: modernization
+  indicators: []
+obj_kz14_0:
+  id: obj_kz14_0
+  name:
+    ru: Survey & repair
+    en: Survey & repair
+  kind: structure
+  capex_ud: 8
+  capex_ud_unit: тыс. $/объект
+  indicators: []
+obj_kz14_1:
+  id: obj_kz14_1
+  name:
+    ru: OGI cameras & equipment
+    en: OGI cameras & equipment
+  kind: structure
+  capex_ud: 3
+  capex_ud_unit: тыс. $/объект
+  indicators: []
+obj_kz15_0:
+  id: obj_kz15_0
+  name:
+    ru: Gas-turbine plant & compressor equipment
+    en: Gas-turbine plant & compressor equipment
+  kind: structure
+  capex_ud: 500
+  capex_ud_unit: $/тыс.м³/год
+  indicators: []
+obj_kz15_1:
+  id: obj_kz15_1
+  name:
+    ru: Feeder infrastructure
+    en: Feeder infrastructure
+  kind: structure
+  indicators: []
+obj_kz17_0:
+  id: obj_kz17_0
+  name:
+    ru: Gas-pipeline & compressor-station upgrade
+    en: Gas-pipeline & compressor-station upgrade
+  kind: structure
+  capex_ud: 0.1
+  capex_ud_unit: mUSD/км
+  indicators: []
+obj_kz17_1:
+  id: obj_kz17_1
+  name:
+    ru: Satellite monitoring
+    en: Satellite monitoring
+  kind: structure
+  indicators: []
+obj_kz18_0:
+  id: obj_kz18_0
+  name:
+    ru: Plant upgrade
+    en: Plant upgrade
+  kind: structure
+  capex_ud: 50
+  capex_ud_unit: mUSD/завод
+  indicators: []
+obj_kz19_0:
+  id: obj_kz19_0
+  name:
+    ru: CO₂ capture units
+    en: CO₂ capture units
+  kind: structure
+  capex_ud: 300
+  capex_ud_unit: $/т CO₂/год
+  indicators: []
+obj_kz19_1:
+  id: obj_kz19_1
+  name:
+    ru: Transport & storage
+    en: Transport & storage
+  kind: structure
+  indicators: []
+obj_kz21_0:
+  id: obj_kz21_0
+  name:
+    ru: Biogas plants
+    en: Biogas plants
+  kind: structure
+  capex_ud: 0.5
+  capex_ud_unit: mUSD/установку
+  indicators: []
+obj_kz21_1:
+  id: obj_kz21_1
+  name:
+    ru: Lagoon covers & infrastructure
+    en: Lagoon covers & infrastructure
+  kind: structure
+  indicators: []
+obj_kz22_0:
+  id: obj_kz22_0
+  name:
+    ru: GPS navigation & sensors
+    en: GPS navigation & sensors
+  kind: structure
+  capex_ud: 30
+  capex_ud_unit: $/га
+  indicators: []
+obj_kz22_1:
+  id: obj_kz22_1
+  name:
+    ru: Training & agronomic support
+    en: Training & agronomic support
+  kind: structure
+  indicators: []
+obj_kz23_0:
+  id: obj_kz23_0
+  name:
+    ru: Pasture restoration
+    en: Pasture restoration
+  kind: structure
+  capex_ud: 20
+  capex_ud_unit: $/га
+  indicators: []
+obj_kz23_1:
+  id: obj_kz23_1
+  name:
+    ru: Rotational-grazing infrastructure
+    en: Rotational-grazing infrastructure
+  kind: structure
+  indicators: []
+obj_kz24_0:
+  id: obj_kz24_0
+  name:
+    ru: Seedlings, soil prep & planting
+    en: Seedlings, soil prep & planting
+  kind: structure
+  capex_ud: 2000
+  capex_ud_unit: $/га
+  indicators: []
+obj_kz24_1:
+  id: obj_kz24_1
+  name:
+    ru: Nurseries & logistics
+    en: Nurseries & logistics
+  kind: structure
+  indicators: []
+obj_kz25_0:
+  id: obj_kz25_0
+  name:
+    ru: Degassing systems
+    en: Degassing systems
+  kind: structure
+  capex_ud: 5
+  capex_ud_unit: mUSD/полигон
+  indicators: []
+obj_kz25_1:
+  id: obj_kz25_1
+  name:
+    ru: Reciprocating gas-engine generators
+    en: Reciprocating gas-engine generators
+  kind: structure
+  indicators: []
+obj_kz26_0:
+  id: obj_kz26_0
+  name:
+    ru: Wastewater-treatment-plant upgrade
+    en: Wastewater-treatment-plant upgrade
+  kind: structure
+  capex_ud: 10
+  capex_ud_unit: mUSD/шт
+  indicators: []
+obj_kz28_0:
+  id: obj_kz28_0
+  name:
+    ru: Intermodal terminals & rolling stock
+    en: Intermodal terminals & rolling stock
+  kind: infrastructure
+  description:
+    ru: Intermodal terminals and rail rolling stock receiving freight shifted off the roads.
+    en: Intermodal terminals and rail rolling stock receiving freight shifted off the roads.
+  rules:
+    ru: "Modal-shift infrastructure: CAPEX is stated as a lump sum per shifted volume."
+    en: "Modal-shift infrastructure: CAPEX is stated as a lump sum per shifted volume."
+  lifetimeYrs: 25
+  indicators: []
+tech_coal_to_gas:
+  id: tech_coal_to_gas
+  name:
+    ru: Gas turbine / boiler equipment
+    en: Gas turbine / boiler equipment
+  kind: modernization
+  description:
+    ru: Converting existing coal CHP/boilers to natural gas.
+    en: Converting existing coal CHP/boilers to natural gas.
+  rules:
+    ru: "Upgrade of an existing asset: expects a unit CAPEX ($/kW) and installed capacity as denominator."
+    en: "Upgrade of an existing asset: expects a unit CAPEX ($/kW) and installed capacity as denominator."
+  lifetimeYrs: 20
+  capex_ud: 1500
+  capex_ud_unit: $/kW
+  capex_ud_reference_ref: ref_capex_coal_to_gas
+  maintenance_capex_ud: 50
+  eff: 0.5
+  indicators:
+    - key: eff
+      label:
+        ru: eff
+        en: eff
+      value: 0.5
+      unit: fraction
+tech_gas_pipeline:
+  id: tech_gas_pipeline
+  name:
+    ru: Gas pipelines & connection
+    en: Gas pipelines & connection
+  kind: infrastructure
+  description:
+    ru: Supply pipelines and grid connection.
+    en: Supply pipelines and grid connection.
+  rules:
+    ru: "Gas-supply infrastructure: CAPEX as a share of the generating object."
+    en: "Gas-supply infrastructure: CAPEX as a share of the generating object."
+  lifetimeYrs: 20
+  capex_ud: 600
+  capex_ud_unit: $/kW
+  indicators: []
+tech_feed_dosing:
+  id: tech_feed_dosing
+  name:
+    ru: Dosing equipment
+    en: Dosing equipment
+  kind: structure
+  description:
+    ru: Per-head feed-additive dosing systems.
+    en: Per-head feed-additive dosing systems.
+  rules:
+    ru: "Per-head capital asset: CAPEX = head × unit CAPEX."
+    en: "Per-head capital asset: CAPEX = head × unit CAPEX."
+  lifetimeYrs: 10
+  capex_ud: 15
+  capex_ud_unit: $/head
+  indicators: []
+tech_feed_training:
+  id: tech_feed_training
+  name:
+    ru: Training & rollout
+    en: Training & rollout
+  kind: practice
+  description:
+    ru: Farm training and programme rollout.
+    en: Farm training and programme rollout.
+  rules:
+    ru: "Operational practice: CAPEX = farms × unit rollout cost."
+    en: "Operational practice: CAPEX = farms × unit rollout cost."
+  lifetimeYrs: 10
+  capex_ud: 20000
+  capex_ud_unit: $/farm
+  indicators: []
+tech_feed_additive:
+  id: tech_feed_additive
+  name:
+    ru: Feed additives (3-NOP)
+    en: Feed additives (3-NOP)
+  kind: practice
+  description:
+    ru: Cattle feed additives reducing enteric methane.
+    en: Cattle feed additives reducing enteric methane.
+  rules:
+    ru: "Operational practice: low CAPEX (dosing/training); the main cost is additive OPEX."
+    en: "Operational practice: low CAPEX (dosing/training); the main cost is additive OPEX."
+  lifetimeYrs: 10
+  capex_ud: 55
+  capex_ud_unit: $/head
+  capex_ud_reference_ref: ref_capex_feed_additive
+  indicators: []
+tech_mine_degas:
+  id: tech_mine_degas
+  name:
+    ru: Degassing & utilization systems
+    en: Degassing & utilization systems
+  kind: infrastructure
+  description:
+    ru: Coal-mine methane capture and utilization systems.
+    en: Coal-mine methane capture and utilization systems.
+  rules:
+    ru: "Capture infrastructure: CAPEX for degassing systems; methane-utilization revenue offsets OPEX."
+    en: "Capture infrastructure: CAPEX for degassing systems; methane-utilization revenue offsets OPEX."
+  lifetimeYrs: 20
+  indicators: []
+obj_kz3_0:
+  id: obj_kz3_0
+  name:
+    ru: Renewables
+    en: Renewables
+  kind: structure
+  indicators:
+    - key: capex_ud_solar
+      label:
+        ru: capex_ud_solar
+        en: capex_ud_solar
+      value: 500
+      unit: $/кВт
+    - key: capex_ud_wind
+      label:
+        ru: capex_ud_wind
+        en: capex_ud_wind
+      value: 900
+      unit: $/кВт
+obj_kz3_1:
+  id: obj_kz3_1
+  name:
+    ru: Grid & connection
+    en: Grid & connection
+  kind: structure
+  indicators: []
+obj_kz4_0:
+  id: obj_kz4_0
+  name:
+    ru: Renewables (solar + wind)
+    en: Renewables (solar + wind)
+  kind: structure
+  indicators:
+    - key: capex_ud_solar
+      label:
+        ru: capex_ud_solar
+        en: capex_ud_solar
+      value: 500
+      unit: $/кВт
+    - key: capex_ud_wind
+      label:
+        ru: capex_ud_wind
+        en: capex_ud_wind
+      value: 900
+      unit: $/кВт
+obj_kz4_1:
+  id: obj_kz4_1
+  name:
+    ru: Gas-turbine peaker
+    en: Gas-turbine peaker
+  kind: structure
+  capex_ud: 1000
+  capex_ud_unit: $/кВт
+  indicators: []
+obj_kz4_2:
+  id: obj_kz4_2
+  name:
+    ru: Avoided CHP upgrade
+    en: Avoided CHP upgrade
+  kind: modernization
+  capex_ud: 1000
+  capex_ud_unit: $/кВт
+  indicators: []
+obj_kz4_3:
+  id: obj_kz4_3
+  name:
+    ru: Boiler house
+    en: Boiler house
+  kind: structure
+  capex_ud: 100
+  capex_ud_unit: $/кВт(т)
+  indicators: []
+obj_kz5_0:
+  id: obj_kz5_0
+  name:
+    ru: Nuclear plant construction
+    en: Nuclear plant construction
+  kind: structure
+  capex_ud: 7700
+  capex_ud_unit: $/kW
+  indicators: []
+obj_kz8_0:
+  id: obj_kz8_0
+  name:
+    ru: Renewables (solar + wind)
+    en: Renewables (solar + wind)
+  kind: structure
+  indicators:
+    - key: capex_ud_solar
+      label:
+        ru: capex_ud_solar
+        en: capex_ud_solar
+      value: 500
+      unit: $/кВт
+    - key: capex_ud_wind
+      label:
+        ru: capex_ud_wind
+        en: capex_ud_wind
+      value: 900
+      unit: $/кВт
+obj_kz8_1:
+  id: obj_kz8_1
+  name:
+    ru: Grid expansion (for peakers)
+    en: Grid expansion (for peakers)
+  kind: structure
+  indicators: []
+obj_kz8_2:
+  id: obj_kz8_2
+  name:
+    ru: Avoided CHP construction
+    en: Avoided CHP construction
+  kind: modernization
+  capex_ud: 3000
+  capex_ud_unit: $/кВт
+  indicators: []
+obj_kz8_3:
+  id: obj_kz8_3
+  name:
+    ru: Gas-turbine peaker
+    en: Gas-turbine peaker
+  kind: structure
+  capex_ud: 1000
+  capex_ud_unit: $/кВт
+  indicators: []
+obj_kz8_4:
+  id: obj_kz8_4
+  name:
+    ru: Boiler house
+    en: Boiler house
+  kind: structure
+  capex_ud: 200
+  capex_ud_unit: $/кВт(т)
+  indicators: []

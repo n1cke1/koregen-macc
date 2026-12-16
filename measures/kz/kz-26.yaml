@@ -1,0 +1,120 @@
+# kz-26 — Wastewater-treatment upgrade (CH₄ reduction)
+# scope: published · licence: CC BY 4.0 (see LICENSE)
+id: kz-26
+name:
+  en: Wastewater-treatment upgrade (CH₄ reduction)
+  ru: Модернизация очистных сооружений (снижение CH₄)
+scope: published
+horizon_year: 2035
+inputs:
+  share:
+    unit: доля
+    value: 0.1
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  lifetime:
+    unit: лет
+    value: 25
+    provenance:
+      citation: Срок службы / срок проекта
+      confidence: high
+      source_type: expert_estimate
+      geo_applicability: global
+  n_plants:
+    unit: шт
+    value: 15
+    provenance:
+      citation: Крупные города — кол-во КОС под модернизацию (in_26_2)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  base_emissions:
+    unit: Мт CO₂eq/год
+    value: 3.2
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+      geo_applicability: kz_specific
+sectors:
+  - sector_ref: "5"
+    subsector_ref: 5.wastewater
+sources:
+  inputs.share:
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+  inputs.n_plants:
+    provenance:
+      citation: in_26_2
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  inputs.base_emissions:
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+  materials[0].cost_musd:
+    provenance:
+      citation: ТОиР
+      confidence: medium
+      source_type: expert_estimate
+  materials[1].cost_musd:
+    provenance:
+      citation: Экономия от биогаза
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].capex_musd:
+    provenance:
+      citation: Модернизация КОС = кол-во × уд. CAPEX
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  created_technologies[0].capex_musd:
+    label:
+      en: WWTP retrofit CAPEX
+      ru: CAPEX модернизации КОС
+    formula:
+      op: mul
+      args:
+        - ref: n_plants
+        - ref: obj:obj_kz26_0#capex_ud
+abatement:
+  formula:
+    op: mul
+    args:
+      - ref: base_emissions
+      - ref: share
+      - 1000
+  formula_label:
+    en: sector baseline × share × 1000
+    ru: выбросы сектора × доля × 1000
+materials:
+  - side: new
+    cost_musd: 4.5
+    resource_ref: res_kz26_0
+  - side: new
+    cost_musd: -15
+    resource_ref: res_kz26_1
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_wastewater_emissions
+    consumption_ref: base_emissions
+  pool_ref: sub:5.wastewater#max_emissions
+  ceiling_dim: cut_resource
+sector_ref: "5"
+baseline_basis: standalone
+maturity_stage: computed
+schema_version: 1
+mechanism_subtype: non_co2
+created_technologies:
+  - unit: шт
+    capacity:
+      ref: n_plants
+    technology_ref: obj_kz26_0

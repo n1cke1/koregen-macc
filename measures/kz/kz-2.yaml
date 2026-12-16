@@ -1,0 +1,212 @@
+# kz-2 — Conversion of coal CHP and boilers to natural gas
+# scope: draft · licence: CC BY 4.0 (see LICENSE)
+id: kz-2
+name:
+  en: Conversion of coal CHP and boilers to natural gas
+  ru: Перевод угольных ТЭЦ и котельных на природный газ
+scope: draft
+horizon_year: 2035
+inputs:
+  kium:
+    unit: доля
+    value: 0.5
+    provenance:
+      citation: КИУМ
+      confidence: high
+      source_type: standard
+      geo_applicability: kz_specific
+  q_gas:
+    unit: ГДж/тыс. м³
+    value: 33.6548572
+    provenance:
+      url: null
+      citation_status: todo
+      citation: "Низшая теплотворность природного газа (LHV) — TODO: подставить ГОСТ 31369/справочник"
+      confidence: low
+      source_type: placeholder
+      geo_applicability: global
+  cap_mw:
+    unit: МВт
+    value: 5000
+    provenance:
+      citation: Замещаемая мощность
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  q_coal:
+    unit: ГДж/т
+    value: 20
+    provenance:
+      url: null
+      citation_status: todo
+      citation: "Низшая теплотворность угля (LHV) — TODO: подставить справочник по марке"
+      confidence: low
+      source_type: placeholder
+      geo_applicability: global
+  eff_gas:
+    unit: доля
+    value: 0.5
+    provenance:
+      url: null
+      citation_status: todo
+      citation: "КПД газового блока (нетто) — TODO: подставить стандарт/ГОСТ"
+      confidence: low
+      source_type: placeholder
+      geo_applicability: global
+  eff_coal:
+    unit: доля
+    value: 0.48
+    provenance:
+      url: null
+      citation_status: todo
+      citation: "КПД угольного блока (нетто) — TODO: подставить стандарт"
+      confidence: low
+      source_type: placeholder
+      geo_applicability: global
+  capex_denominator:
+    unit: кВт
+    value: 5000000
+    provenance:
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+sectors:
+  - sector_ref: 1.A.1
+    subsector_ref: 1.A.1.coal_power
+sources:
+  materials[0].price:
+    binding:
+      ref: res:gas#price
+      mode: reuse
+    provenance:
+      citation: Цена газа 250 $/тыс. м³ — реестр ресурсов
+      confidence: high
+      source_type: standard
+  materials[1].price:
+    binding:
+      ref: res:coal#price
+      mode: reuse
+    provenance:
+      citation: Цена угля 15 $/т — реестр ресурсов
+      confidence: high
+      source_type: standard
+  created_technologies[0].capacity:
+    binding:
+      ref: in:cap_mw
+      mode: reuse
+    provenance:
+      citation: Замещаемая мощность угольных ТЭЦ, 5000 МВт
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[1].capacity:
+    binding:
+      ref: in:cap_mw
+      mode: reuse
+    provenance:
+      citation: Газопровод под мощность станции
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].opex_musd:
+    binding:
+      mode: new
+    provenance:
+      citation: Экономия OPEX при переходе на газ
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  gas_intensity:
+    label:
+      en: Gas intensity
+      ru: Удельный расход газа
+    formula:
+      op: div
+      args:
+        - const: 3.6
+        - op: mul
+          args:
+            - ref: eff_gas
+            - ref: q_gas
+  coal_intensity:
+    label:
+      en: Coal intensity
+      ru: Удельный расход угля
+    formula:
+      op: div
+      args:
+        - const: 3.6
+        - op: mul
+          args:
+            - ref: eff_coal
+            - ref: q_coal
+  materials[0].qty:
+    label:
+      en: Gas consumption
+      ru: Расход газа
+    formula:
+      op: mul
+      args:
+        - ref: cap_mw
+        - ref: kium
+        - const: 8760
+        - ref: gas_intensity
+  materials[1].qty:
+    label:
+      en: Released coal
+      ru: Высвобождаемый уголь
+    formula:
+      op: mul
+      args:
+        - ref: cap_mw
+        - ref: kium
+        - const: 8760
+        - ref: coal_intensity
+abatement:
+  computed:
+    bindings:
+      cf:
+        ref: kium
+      ef_in:
+        ref: res:coal
+      ef_out:
+        ref: res:gas
+      capacity:
+        ref: cap_mw
+    formula_ref: delta_ef
+materials:
+  - side: new
+    unit: тыс. м³
+    price:
+      ref: res:gas#price
+    resource_ref: gas
+  - side: retired
+    unit: т
+    price:
+      ref: res:coal#price
+    resource_ref: coal
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_coal_power_capacity
+    consumption_ref: cap_mw
+  pool_ref: sub:1.A.1.coal_power#max_emissions
+  ceiling_dim: n_objects
+comparison:
+  service_unit_ref: prod_mwh
+sector_ref: 1.A.1
+product_ref: prod_mwh
+baseline_basis: comparison
+maturity_stage: computed
+schema_version: 1
+technology_ref: tech_coal_to_gas
+created_technologies:
+  - unit: МВт
+    capacity:
+      ref: in:cap_mw
+    opex_musd: -120
+    technology_ref: tech_coal_to_gas
+    capex_ud_factor: 1000
+  - unit: МВт
+    capacity:
+      ref: in:cap_mw
+    technology_ref: tech_gas_pipeline
+    capex_ud_factor: 1000

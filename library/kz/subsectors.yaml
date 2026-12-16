@@ -1,0 +1,94 @@
+# library section `subsectors` (kz)
+"2":
+  - id: 2.cement
+    label:
+      ru: Cement production
+      en: Cement production
+  - id: 2.metallurgy
+    label:
+      ru: Metallurgy
+      en: Metallurgy
+  - id: 2.eor
+    label:
+      ru: Enhanced oil recovery (CCUS)
+      en: Enhanced oil recovery (CCUS)
+  - id: 2.ammonia
+    label:
+      ru: Green ammonia
+      en: Green ammonia
+"3":
+  - id: 3.enteric
+    label:
+      ru: Cattle enteric fermentation
+      en: Cattle enteric fermentation
+  - id: 3.orchards
+    label:
+      ru: Orchard cultivation
+      en: Orchard cultivation
+  - id: 3.manure
+    label:
+      ru: Manure management
+      en: Manure management
+  - id: 3.soils
+    label:
+      ru: Agricultural soils & grassland
+      en: Agricultural soils & grassland
+"4":
+  - id: 4.forestry
+    label:
+      ru: Afforestation & reforestation (LULUCF)
+      en: Afforestation & reforestation (LULUCF)
+"5":
+  - id: 5.solid_waste
+    label:
+      ru: Solid waste (landfill gas)
+      en: Solid waste (landfill gas)
+  - id: 5.wastewater
+    label:
+      ru: Wastewater treatment
+      en: Wastewater treatment
+1.A.1:
+  - id: 1.A.1.coal_power
+    label:
+      ru: Coal power generation
+      en: Coal power generation
+  - id: 1.A.1.gas_power
+    label:
+      ru: Gas power generation
+      en: Gas power generation
+  - id: 1.A.1.res_power
+    label:
+      ru: Renewable power generation (solar + wind)
+      en: Renewable power generation (solar + wind)
+  - id: 1.A.1.nuclear_power
+    label:
+      ru: Nuclear power generation
+      en: Nuclear power generation
+  - id: 1.A.1.coal_heat
+    label:
+      ru: Coal-based district heat (CHP + heat-only boilers)
+      en: Coal-based district heat (CHP + heat-only boilers)
+1.B:
+  - id: 1.B.coal_methane
+    label:
+      ru: Coal-mine methane (coalbed)
+      en: Coal-mine methane (coalbed)
+  - id: 1.B.og_methane
+    label:
+      ru: Oil & gas fugitive methane (venting, flaring, leaks)
+      en: Oil & gas fugitive methane (venting, flaring, leaks)
+1.A.2:
+  - id: 1.A.2.industry_energy
+    label:
+      ru: Industrial energy use (manufacturing & construction)
+      en: Industrial energy use (manufacturing & construction)
+1.A.3:
+  - id: 1.A.3.road
+    label:
+      ru: Road transport
+      en: Road transport
+1.A.4:
+  - id: 1.A.4.residential
+    label:
+      ru: Residential & municipal heat
+      en: Residential & municipal heat

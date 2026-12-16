@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: MIT
+// The on-disk layout of this repo: where each library section and each measure lives.
+//
+//   measures/<cc>/<id>.yaml            one measure document per file (published and drafts; `scope` says which)
+//   library/global/<section>.yaml      sections that do not depend on the country
+//   library/<cc>/<section>.yaml        country-specific sections
+//
+// SECTIONS is also the key order of the assembled library object; the curve bake
+// (macc-online) reproduces its bundles byte for byte only if this order is kept.
+
+export type SectionScope = 'global' | 'country';
+
+export interface Section {
+  key: string; // key in the assembled library object
+  file: string; // file name under library/global/ or library/<cc>/
+  scope: SectionScope;
+}
+
+export const SECTIONS: Section[] = [
+  { key: 'resources', file: 'resources.yaml', scope: 'country' },
+  { key: 'technologies', file: 'technologies.yaml', scope: 'country' },
+  { key: 'products', file: 'products.yaml', scope: 'country' },
+  { key: 'references', file: 'references.yaml', scope: 'country' },
+  { key: 'checks', file: 'checks.yaml', scope: 'global' },
+  { key: 'indicators', file: 'indicators.yaml', scope: 'country' },
+  { key: 'subsectors', file: 'subsectors.yaml', scope: 'country' },
+  { key: 'uiHelp', file: 'ui-help.yaml', scope: 'global' },
+  { key: 'formulaTemplates', file: 'formula-templates.yaml', scope: 'global' },
+  { key: 'globals', file: 'globals.yaml', scope: 'country' },
+  { key: 'units', file: 'units.yaml', scope: 'global' },
+  { key: 'bridges', file: 'bridges.yaml', scope: 'global' },
+];
+
+/** Natural id order: kz-1, kz-2, …, kz-10. */
+export const byNaturalId = (a: { id: string }, b: { id: string }) =>
+  a.id.localeCompare(b.id, 'en', { numeric: true });

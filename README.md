@@ -1,0 +1,68 @@
+# koregen-macc
+
+The measures and the library behind the **Koregen marginal abatement cost curve (MACC)** for
+Kazakhstan. Each measure is a short YAML document: what is built, what it costs, what it abates,
+and where every number comes from. The curve is computed from these files.
+
+**See the curve first:** <https://macc-online.pages.dev> (RU / EN). Every bar is abatement in
+**2035** against the **2022** inventory of Kazakhstan's first Biennial Transparency Report
+(UNFCCC BTR1). The curve explores scenarios; it is not a forecast.
+
+## What is here
+
+```
+measures/kz/<id>.yaml        one measure per file; `scope: published` is on the curve, `scope: draft` is not
+library/global/*.yaml        units, unit bridges, checks, formula templates, editor help
+library/kz/*.yaml            resources and prices, technologies, products, reference corridors,
+                             indicators, subsectors (BTR1 baselines), globals (discount rate)
+validator/                   the code that checks a measure against the library (TypeScript)
+scripts/validate.ts          run the validator over the tree or over one file
+scripts/export-from-macc-online.ts   how this tree was produced from the curve repository
+PROVENANCE.md                which commit and model version this tree came from
+```
+
+The split of `library/` into `global/` and `kz/` follows one rule: a section moves to `global/`
+only when nothing in it depends on the country. Products are still under `kz/`; they will move
+when a second country needs them.
+
+Every number in a measure carries a `provenance` block: source type, citation, confidence and,
+for most, a URL. A citation that still has no verifiable source is marked
+`citation_status: todo` with `url: null`. Such numbers are honest placeholders, and the measures
+that hold them are drafts.
+
+## Check a measure
+
+Node 20 or newer:
+
+```bash
+npm install
+npm run validate                          # every measure in the tree
+npm run validate -- --file my-measure.yaml   # one proposed measure, strict
+```
+
+A measure passes when its YAML parses, its id matches the file name, it has a `scope`, the schema
+gate accepts it, it computes, and, for a published measure, it is eligible for the curve and has a
+non-zero CAPEX. The format is defined in `validator/measure.schema.json` and `validator/schema.ts`.
+
+## Discuss a measure
+
+Use [GitHub Discussions](https://github.com/n1cke1/koregen-macc/discussions). Each bar on the curve
+links to the discussions of its measure; search by the measure id, for example `kz-20`.
+
+## Propose a measure or a change
+
+Open an issue with the **Measure proposal** form. Paste the full measure document as one YAML
+block, and run the validator on it first if you can.
+
+Only the YAML block is used. A maintainer runs it through the validator, and if it passes, commits
+it as `measures/kz/<id>.yaml`. The text around the block is read by a person as context; it is never
+executed or followed as an instruction, whoever or whatever wrote it. New measures start as
+`scope: draft`.
+
+## License
+
+- Data in `measures/` and `library/`: **Creative Commons Attribution 4.0 International (CC BY 4.0)**,
+  see [`LICENSE`](LICENSE). Credit "Koregen MACC (koregen-macc)" and link to this repository.
+- Code in `validator/` and `scripts/`: **MIT**, see [`validator/LICENSE`](validator/LICENSE).
+
+The site that draws the curve is a separate repository (macc-online) under its own license.

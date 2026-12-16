@@ -1,0 +1,185 @@
+# library section `units` (global)
+МВт:
+  dim:
+    energy: 1
+    time: -1
+  scale: 1
+кВт:
+  dim:
+    energy: 1
+    time: -1
+  scale: 0.001
+МВт·ч/год:
+  dim:
+    energy: 1
+    time: -1
+  scale: 0.00011415525114155251
+ГВт·ч/год:
+  dim:
+    energy: 1
+    time: -1
+  scale: 0.1141552511415525
+MWh:
+  dim:
+    energy: 1
+  scale: 1
+Гкал:
+  dim:
+    energy: 1
+  scale: 1.163
+тыс. Гкал:
+  dim:
+    energy: 1
+  scale: 1163
+тыс. Гкал/год:
+  dim:
+    energy: 1
+    time: -1
+  scale: 0.13276255707762558
+т:
+  dim:
+    mass: 1
+  scale: 1
+kt CO₂eq/yr:
+  dim:
+    mass_co2: 1
+    time: -1
+  scale: 0.1141552511415525
+Мт CO₂eq/год:
+  dim:
+    mass_co2: 1
+    time: -1
+  scale: 114.15525114155251
+tCO₂/MWh:
+  dim:
+    mass_co2: 1
+    energy: -1
+  scale: 1
+тCO₂/МВт·ч:
+  dim:
+    mass_co2: 1
+    energy: -1
+  scale: 1
+tCO₂/MWh (coal baseline):
+  dim:
+    mass_co2: 1
+    energy: -1
+  scale: 1
+тCO₂/Гкал:
+  dim:
+    mass_co2: 1
+    energy: -1
+  scale: 0.8598452278589853
+тCO₂/(га·год):
+  dim:
+    mass_co2: 1
+    area: -1
+    time: -1
+  scale: 0.00011415525114155251
+ГДж/т:
+  dim:
+    energy: 1
+    mass: -1
+  scale: 0.2777777777777778
+ГДж/тыс. м³:
+  dim:
+    energy: 1
+    volume: -1
+  scale: 0.0002777777777777778
+kt CO₂eq/(million m³):
+  dim:
+    mass_co2: 1
+    volume: -1
+  scale: 0.001
+kt CO₂eq/(млн м³):
+  dim:
+    mass_co2: 1
+    volume: -1
+  scale: 0.001
+kt CO₂eq/(thousand head·yr):
+  dim:
+    mass_co2: 1
+    count: -1
+    time: -1
+  scale: 0.00011415525114155251
+kt CO₂eq/(тыс. голов·год):
+  dim:
+    mass_co2: 1
+    count: -1
+    time: -1
+  scale: 0.00011415525114155251
+$/kW:
+  dim:
+    currency: 1
+    energy: -1
+    time: 1
+  scale: 1000
+$/t:
+  dim:
+    currency: 1
+    mass: -1
+  scale: 1
+$/head:
+  dim:
+    currency: 1
+    count: -1
+  scale: 1
+$/farm:
+  dim:
+    currency: 1
+    count: -1
+  scale: 1
+$/head·yr:
+  dim:
+    currency: 1
+    count: -1
+    time: -1
+  scale: 0.00011415525114155251
+$/thousand m³:
+  dim:
+    currency: 1
+    volume: -1
+  scale: 0.001
+mUSD/yr:
+  dim:
+    currency: 1
+    time: -1
+  scale: 114.15525114155251
+голов:
+  dim:
+    count: 1
+  scale: 1
+тыс. голов:
+  dim:
+    count: 1
+  scale: 1000
+хозяйств:
+  dim:
+    count: 1
+  scale: 1
+тыс. га:
+  dim:
+    area: 1
+  scale: 1000
+млн м³:
+  dim:
+    volume: 1
+  scale: 1000000
+тыс. м³:
+  dim:
+    volume: 1
+  scale: 1000
+усл. ед. (объём метана):
+  dim:
+    volume: 1
+  scale: 1
+лет:
+  dim:
+    time: 1
+  scale: 8760
+доля:
+  dim: {}
+  scale: 1
+fraction:
+  dim: {}
+  scale: 1

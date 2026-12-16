@@ -1,0 +1,39 @@
+# library section `products` (kz)
+prod_process_heat:
+  id: prod_process_heat
+  name:
+    ru: Industrial process heat
+    en: Industrial process heat
+  unit: тыс. Гкал
+  service_unit: Гкал
+  sector_ref: 1.A.2
+  carbon_footprint:
+    value: 0.536
+    unit: tCO₂/Гкал
+prod_mwh:
+  id: prod_mwh
+  name:
+    ru: Electricity
+    en: Electricity
+  unit: MWh
+  service_unit: MWh
+  sector_ref: 1.A.1
+  carbon_footprint:
+    value: 1
+    unit: tCO₂/MWh (coal baseline)
+prod_heat:
+  id: prod_heat
+  name:
+    ru: District heat
+    en: District heat
+  unit: тыс. Гкал
+  service_unit: Гкал
+  sector_ref: 1.A.1
+prod_tkm:
+  id: prod_tkm
+  name:
+    ru: Freight turnover (tonne-km)
+    en: Freight turnover (tonne-km)
+  unit: млрд ткм
+  service_unit: ткм
+  sector_ref: 1.A.3

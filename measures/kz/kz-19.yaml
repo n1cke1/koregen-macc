@@ -1,0 +1,163 @@
+# kz-19 — CCS in metallurgy and cement
+# scope: published · licence: CC BY 4.0 (see LICENSE)
+id: kz-19
+name:
+  en: CCS in metallurgy and cement
+  ru: CCS в металлургии и цементе
+scope: published
+horizon_year: 2035
+inputs:
+  cf:
+    unit: доля
+    value: 0.7
+    provenance:
+      citation: Коэффициент использования установки улавливания (in_19_2)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: global
+  share:
+    unit: доля
+    value: 0.08
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+      geo_applicability: kz_specific
+  lifetime:
+    unit: лет
+    value: 25
+    provenance:
+      citation: Срок службы / срок проекта
+      confidence: high
+      source_type: expert_estimate
+      geo_applicability: global
+  base_emissions:
+    unit: Мт CO₂eq/год
+    value: 27
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+      geo_applicability: kz_specific
+  transport_factor:
+    unit: доля от CAPEX улавливания
+    value: 0.3
+    provenance:
+      citation: Транспорт и хранение CO₂ (in_19_5)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+sectors:
+  - sector_ref: "2"
+    subsector_ref: 2.metallurgy
+sources:
+  inputs.cf:
+    provenance:
+      citation: in_19_2
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: global
+  inputs.share:
+    provenance:
+      citation: Лист «Мероприятия» — coverage share
+      confidence: medium
+      source_type: official_stat
+  inputs.base_emissions:
+    provenance:
+      citation: UNFCCC BTR1 Kazakhstan — sector/sub-category baseline (Mt CO₂eq)
+      confidence: high
+      source_type: official_stat
+  materials[0].cost_musd:
+    provenance:
+      citation: Операционные затраты CCUS
+      confidence: medium
+      source_type: expert_estimate
+  inputs.transport_factor:
+    provenance:
+      citation: in_19_5
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  created_technologies[0].capex_musd:
+    provenance:
+      citation: Улавливание = мощность × уд. CAPEX (capexCcus) / 1000
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[1].capex_musd:
+    provenance:
+      citation: Транспорт/хранение = CAPEX улавливания × доля in_19_5
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  abatement_kt:
+    label:
+      en: Abatement
+      ru: Снижение выбросов
+    formula:
+      op: mul
+      args:
+        - ref: base_emissions
+        - ref: share
+        - 1000
+  capture_capacity:
+    label:
+      en: Capture capacity, kt CO₂/yr
+      ru: Мощность улавливания, тыс. т CO₂/год
+    formula:
+      op: div
+      args:
+        - ref: abatement_kt
+        - ref: cf
+  created_technologies[0].capex_musd:
+    label:
+      en: Capture units CAPEX
+      ru: CAPEX установок улавливания
+    formula:
+      op: div
+      args:
+        - op: mul
+          args:
+            - ref: capture_capacity
+            - ref: obj:obj_kz19_0#capex_ud
+        - 1000
+  created_technologies[1].capex_musd:
+    label:
+      en: Transport & storage CAPEX
+      ru: CAPEX транспорта и хранения
+    formula:
+      op: mul
+      args:
+        - ref: created_technologies[0].capex_musd
+        - ref: transport_factor
+abatement:
+  formula:
+    op: mul
+    args:
+      - ref: base_emissions
+      - ref: share
+      - 1000
+  formula_label:
+    en: sector baseline × share × 1000
+    ru: выбросы сектора × доля × 1000
+materials:
+  - side: new
+    cost_musd: 185.14285714285717
+    resource_ref: res_kz19_0
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_metals_emissions
+    consumption_ref: base_emissions
+  pool_ref: sub:2.metallurgy#max_emissions
+  ceiling_dim: activity
+sector_ref: "2"
+baseline_basis: standalone
+maturity_stage: computed
+schema_version: 1
+mechanism_subtype: process_change
+created_technologies:
+  - unit: тыс. т CO₂/год
+    capacity:
+      ref: capture_capacity
+    technology_ref: obj_kz19_0
+  - technology_ref: obj_kz19_1

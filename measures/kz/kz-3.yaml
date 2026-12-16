@@ -1,0 +1,210 @@
+# kz-3 — Renewables: solar and wind power plants
+# scope: published · licence: CC BY 4.0 (see LICENSE)
+id: kz-3
+name:
+  en: "Renewables: solar and wind power plants"
+  ru: "ВИЭ: солнечные и ветровые станции"
+scope: published
+horizon_year: 2035
+inputs:
+  cf:
+    unit: доля
+    value: 0.35
+    provenance:
+      url: https://en.wikipedia.org/wiki/Renewable_energy_in_Kazakhstan
+      citation: Средневзвешенный КИУМ ВИЭ РК (микс ВЭС~0.4/СЭС~0.17) ≈0.35
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  cap_mw:
+    unit: МВт
+    value: 10000
+    provenance:
+      url: https://www.power-technology.com/analyst-comment/kazakhstan-renewable-power-capacity-2035/
+      citation: Вводимая мощность ВИЭ РК (сценарный объём); план ≈12,9 ГВт к 2035, потенциал кратно выше
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  lifetime:
+    unit: лет
+    value: 25
+    provenance:
+      citation: Срок службы / срок проекта ВИЭ (СЭС/ВЭС)
+      confidence: high
+      source_type: expert_estimate
+      geo_applicability: global
+  curtailment:
+    unit: доля
+    value: 0.1
+    provenance:
+      citation: Ограничение выдачи мощности ВИЭ (curtailment) при росте доли ВИЭ в сети РК
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  grid_factor:
+    unit: доля
+    value: 0.15
+    provenance:
+      citation: Затраты на сети и подключение, % от CAPEX оборудования (Расчёты in_3_4)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+  solar_share:
+    unit: доля
+    value: 0.25
+    provenance:
+      citation: Доля солнца в ВИЭ-миксе (Расчёты in_3_3)
+      confidence: medium
+      source_type: expert_estimate
+      geo_applicability: kz_specific
+sectors:
+  - sector_ref: 1.A.1
+    subsector_ref: 1.A.1.res_power
+sources:
+  inputs.cf:
+    provenance:
+      citation: Средневзвешенный КИУМ ВИЭ РК ≈0.35
+      confidence: medium
+      source_type: expert_estimate
+  inputs.cap_mw:
+    provenance:
+      citation: Вводимая мощность ВИЭ (Расчёты in_3_6)
+      confidence: medium
+      source_type: expert_estimate
+  inputs.curtailment:
+    provenance:
+      citation: Доля curtailment ВИЭ (Расчёты in_3_2)
+      confidence: medium
+      source_type: expert_estimate
+  inputs.grid_factor:
+    provenance:
+      citation: Затраты на сети, % от CAPEX (Расчёты in_3_4)
+      confidence: medium
+      source_type: expert_estimate
+  inputs.solar_share:
+    provenance:
+      citation: Доля солнца в миксе (Расчёты in_3_3)
+      confidence: medium
+      source_type: expert_estimate
+  materials[0].cost_musd:
+    provenance:
+      citation: ТОиР ВИЭ, 1.5% от CAPEX (Расчёты in_3_9)
+      confidence: medium
+      source_type: expert_estimate
+  materials[1].cost_musd:
+    provenance:
+      citation: Экономия угля (снижение CO₂ → т угля × цена)
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].capacity:
+    binding:
+      ref: in:cap_mw
+      mode: reuse
+    provenance:
+      citation: Вводимая мощность ВИЭ, 10000 МВт (Расчёты in_3_6)
+      confidence: medium
+      source_type: expert_estimate
+  created_technologies[0].capex_musd:
+    binding:
+      mode: derived
+    provenance:
+      citation: Уд. CAPEX солнце/ветер (IRENA 2023, MACC!E47/E48) × мощность
+      confidence: medium
+      source_type: literature
+  created_technologies[1].capex_musd:
+    binding:
+      mode: derived
+    provenance:
+      citation: Сети и подключение = grid_factor × CAPEX ВИЭ
+      confidence: medium
+      source_type: expert_estimate
+computed:
+  abatement_kt:
+    label:
+      en: Renewables abatement
+      ru: Снижение выбросов ВИЭ
+    formula:
+      op: mul
+      args:
+        - ref: cap_mw
+        - 8760
+        - ref: cf
+        - op: sub
+          args:
+            - 1
+            - ref: curtailment
+        - ref: res:coal#ef
+        - 0.001
+  blended_capex_ud:
+    label:
+      en: Blended renewables capex/kW
+      ru: Средневзвешенный уд. CAPEX ВИЭ
+    formula:
+      op: add
+      args:
+        - op: mul
+          args:
+            - ref: obj:obj_kz3_0#capex_ud_wind
+            - op: sub
+              args:
+                - 1
+                - ref: solar_share
+        - op: mul
+          args:
+            - ref: obj:obj_kz3_0#capex_ud_solar
+            - ref: solar_share
+  created_technologies[0].capex_musd:
+    label:
+      en: Renewables generation CAPEX
+      ru: CAPEX ВИЭ (генерация)
+    formula:
+      op: div
+      args:
+        - op: mul
+          args:
+            - ref: blended_capex_ud
+            - ref: cap_mw
+        - 1000
+  created_technologies[1].capex_musd:
+    label:
+      en: Grid & connection CAPEX
+      ru: CAPEX сетей и подключения
+    formula:
+      op: mul
+      args:
+        - ref: created_technologies[0].capex_musd
+        - ref: grid_factor
+abatement:
+  formula:
+    ref: abatement_kt
+  formula_label:
+    en: capacity × 8760 × CF × (1−curtailment) × EF_coal × 10⁻³
+    ru: мощность × 8760 × КИУМ × (1−curtailment) × EF_угля × 10⁻³
+materials:
+  - side: new
+    cost_musd: 138
+    resource_ref: res_kz3_0
+  - side: new
+    cost_musd: -282.2113636363636
+    resource_ref: res_kz3_1
+mechanism: reduction
+potential:
+  limit:
+    indicator_ref: ind_res_potential
+    consumption_ref: cap_mw
+  pool_ref: sub:1.A.1.coal_power#max_emissions
+  ceiling_dim: n_objects
+comparison:
+  service_unit_ref: prod_mwh
+sector_ref: 1.A.1
+product_ref: prod_mwh
+baseline_basis: comparison
+maturity_stage: computed
+schema_version: 1
+mechanism_subtype: fuel_switch
+created_technologies:
+  - unit: МВт
+    capacity:
+      ref: cap_mw
+    technology_ref: obj_kz3_0
+  - technology_ref: obj_kz3_1

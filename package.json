@@ -1,0 +1,15 @@
+{
+  "name": "koregen-macc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Measures and library of the Koregen marginal abatement cost curve (MACC), with the validator that checks them",
+  "type": "module",
+  "scripts": {
+    "validate": "tsx scripts/validate.ts",
+    "export": "tsx scripts/export-from-macc-online.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.22.4",
+    "yaml": "^2.8.1"
+  }
+}
