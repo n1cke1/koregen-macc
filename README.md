@@ -11,8 +11,11 @@ and where every number comes from. The curve is computed from these files.
 ## What is here
 
 ```
-measures/kz/<id>.yaml        one measure per file; `scope: published` is on the curve, `scope: draft` is not
-library/global/*.yaml        units, unit bridges, checks, formula templates, editor help
+measures/<cc>/<id>.yaml      one measure per file, per country (today only kz); `country: <cc>`, id `<cc>-<n>`;
+                             `scope: published` is on the curve, `scope: draft` is not; optional
+                             `derived_from: <id>` records the measure a clone was made from
+library/global/*.yaml        country-free: units, unit bridges, checks, formula templates, editor help
+library/<cc>/*.yaml          per country (a measure resolves in library/global + its own country only).
 library/kz/*.yaml            resources and prices, technologies, products, reference corridors,
                              indicators, subsectors (BTR1 baselines), globals (scalars; empty since W4b)
 library/kz/platform.yaml     Koregen platform numbers (kgn:kz#<key>: grid EF, discount rate), synced from Koregen main

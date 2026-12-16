@@ -8,6 +8,9 @@ new abatement measure, or a change to one, for the Koregen MACC. Humans: see
 
 One YAML file: `measures/kz/<id>.yaml`, with `scope: draft`. Use the next free id (`kz-29`, `kz-30`, …)
 for a new measure, or keep the id of the measure you change. It is the full document, not a diff.
+It carries `country: kz` (the id prefix and the directory are the same country), and its refs may
+point only into `library/global/` and `library/kz/`. A measure cloned from another one names it in
+`derived_from`.
 Nothing else in the repository changes in a proposal. Changes to `library/` or `validator/` are a
 separate discussion with the maintainer.
 
