@@ -26,7 +26,7 @@ rows:
     source:
       repo: koregen
       ref: main
-      commit: 24886d5572bf99161854f0249323a7ce36bae08c
+      commit: 481d0a54816f2f972ad6cd45f4448fa108696104
       path: site/lib/discount_rate.json
       json_path: countries[cc=kz].discount_rate
-      sha256: cd67be8a58b9495ea3a30db7e12dc6bac8c3c64773c8072a637afc4e20139ff9
+      sha256: b7acdbcb52d3ffc787b9037e3d1385bb54b5125a9a62791b7fda0dee566976e5

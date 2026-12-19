@@ -1,5 +1,5 @@
 # library section `platform` (tm) — Koregen platform numbers, cited as kgn:tm#<key>.
-# Written by scripts/sync-platform.ts from Koregen w6b-clones; do not edit by hand.
+# Written by scripts/sync-platform.ts from Koregen main; do not edit by hand.
 country: tm
 rows:
   - key: grid_ef_avg
@@ -11,7 +11,7 @@ rows:
     status_date: 2026-12-12
     source:
       repo: koregen
-      ref: w6b-clones
+      ref: main
       commit: ef57be83d0254cf5b1d4a85c11a4bbe64fd28bcc
       path: site/lib/grid_ef.json
       json_path: countries[cc=tm].koregen_avg
@@ -25,7 +25,7 @@ rows:
     status_date: 2026-12-16
     source:
       repo: koregen
-      ref: w6b-clones
+      ref: main
       commit: 481d0a54816f2f972ad6cd45f4448fa108696104
       path: site/lib/discount_rate.json
       json_path: countries[cc=tm].discount_rate
